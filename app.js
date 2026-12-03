@@ -8,6 +8,7 @@
     theme: "light",
     lens: "science", // science | psychology | ethics | beginner
     pace: "deep", // quick | deep
+    chapterLang: "en", // en | hi | mr (prototype for Book 1)
     activeView: "dashboard",
     activeChapterId: "ch1",
     activeLab: "anvaya",
@@ -384,7 +385,7 @@
         if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         const p = node.parentElement;
         if (!p) return NodeFilter.FILTER_REJECT;
-        if (p.closest("code, pre, script, style, textarea, input, select, option, svg, .translit, .sanskrit-dev, .dev-script, .dev-explicit")) {
+        if (p.closest("code, pre, script, style, textarea, input, select, option, svg, .translit, .sanskrit-dev, .dev-script, .dev-explicit, .no-dev-annotate, [data-lang='hi'], [data-lang='mr']")) {
           return NodeFilter.FILTER_REJECT;
         }
         return NodeFilter.FILTER_ACCEPT;
@@ -504,6 +505,13 @@
           <button class="secondary-btn" data-go-view="labs">Launch 5 Interactive Visualizers</button>
           <button class="secondary-btn" id="dashPersonalizeBtn">Change Study Lens</button>
         </div>
+        <div style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid var(--border); display:flex; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span class="badge teal">New Experiment</span>
+          <span class="tiny-muted" style="font-size:0.84rem;">Explore <strong>Book 1 (Tattwa Viveka)</strong> in 3 languages:</span>
+          <button class="lang-pill ${state.chapterLang === "en" ? "active" : ""}" data-open-ch1-lang="en">English</button>
+          <button class="lang-pill ${state.chapterLang === "hi" ? "active" : ""}" data-open-ch1-lang="hi">हिन्दी (Hindi)</button>
+          <button class="lang-pill ${state.chapterLang === "mr" ? "active" : ""}" data-open-ch1-lang="mr">मराठी (Marathi)</button>
+        </div>
       </section>
 
       <div class="stat-grid">
@@ -621,12 +629,82 @@
     return (DATA.meta.pdfInventory || []).find(f => f.filename === filename);
   }
 
+  function hasChapterTranslation(chapterId, lang) {
+    if (lang === "en") return true;
+    const all = DATA.chapterTranslations || {};
+    return Boolean(all[chapterId] && all[chapterId][lang]);
+  }
+
+  function getEffectiveChapterLang(chapterId) {
+    return hasChapterTranslation(chapterId, state.chapterLang) ? state.chapterLang : "en";
+  }
+
+  function getLocalizedChapter(baseCh, lang) {
+    if (!lang || lang === "en") return baseCh;
+    const tr = (DATA.chapterTranslations || {})[baseCh.id]?.[lang];
+    if (!tr) return baseCh;
+    return {
+      ...baseCh,
+      ...tr,
+      quickSummary: tr.quickSummary ? { ...baseCh.quickSummary, ...tr.quickSummary } : baseCh.quickSummary,
+      modernContext: tr.modernContext ? { ...baseCh.modernContext, ...tr.modernContext } : baseCh.modernContext,
+      microCheck: tr.microCheck ? { ...baseCh.microCheck, ...tr.microCheck } : baseCh.microCheck
+    };
+  }
+
+  function getChapterUi(lang) {
+    const uiMap = DATA.chapterUiLabels || {};
+    return uiMap[lang] || uiMap.en || {
+      sourceLabel: "Source:",
+      companionLabel: "Text 33 Companion",
+      quickReadSuffix: "quick read",
+      deepReadSuffix: "deep read",
+      markedComplete: "✓ Marked Complete (Undo)",
+      markComplete: "Mark Module Complete",
+      execSummaryTitle: "60-Second Executive Summary",
+      execSummaryBadge: "Self-Contained Plain-English Guide",
+      coreQuestionLabel: "Core Question:",
+      throughLensPrefix: "Through Your",
+      throughLensSuffix: "Lens:",
+      corePrinciplesTitle: "Core Principles to Remember",
+      walkthroughTitle: "Step-by-Step Section Walkthrough & Key Sanskrit Verses",
+      walkthroughHint: "Click any section to expand/collapse",
+      meaningLabel: "Meaning:",
+      quickModeNotice: "Quick Overview Mode Active: Detailed Sanskrit verse breakdowns are collapsed to help you move fast.",
+      showFullWalkthrough: "Show Full Verse Walkthrough",
+      analogiesTitle: "Memorable Analogies (Drishtaantas)",
+      modernTitle: "Modern Context Applications",
+      tabScience: "Science & Philosophy of Mind",
+      tabPsychology: "Psychology & Inner Peace",
+      tabEthics: "Ethics & Society",
+      criticalPausePrefix: "⚖ Critical Pause — Questionable or Debatable Elements in",
+      microCheckBadge: "Quick Micro-Check",
+      correctLabel: "Correct!",
+      reviewLabel: "Review:",
+      notesBadge: "Personal Study Notes",
+      notesHeadingPrefix: "Your Reflections on",
+      notesPlaceholderPrefix: "Jot down insights, questions, or modern parallels for",
+      notesAutoSave: "Auto-saves locally as you type",
+      goLabsLabel: "Practice in Interactive Labs →",
+      lensNames: {
+        science: "Science & Philosophy of Mind",
+        psychology: "Psychology & Inner Wellbeing",
+        ethics: "Ethics, Society & Critique",
+        beginner: "Quick & Clear Overview"
+      }
+    };
+  }
+
   function renderChapters() {
-    const ch = DATA.chapters.find(c => c.id === state.activeChapterId) || DATA.chapters[0];
+    const baseCh = DATA.chapters.find(c => c.id === state.activeChapterId) || DATA.chapters[0];
+    const effectiveLang = getEffectiveChapterLang(baseCh.id);
+    const ch = getLocalizedChapter(baseCh, effectiveLang);
+    const ui = getChapterUi(effectiveLang);
     const pdfMeta = getPdfLinkObj(ch.pdfFile);
     const companionMeta = ch.id === "ch5" ? getPdfLinkObj("33_Mahavakya_Viveka_-_Panchadashi.pdf") : null;
     const isDone = state.completedChapters.includes(ch.id);
     const lens = getLensObj();
+    const localizedLensLabel = (ui.lensNames && ui.lensNames[lens.id]) || lens.label;
     const noteText = state.notes[ch.id] || "";
 
     let lensSnippet = ch.modernContext.science;
@@ -635,40 +713,69 @@
     else if (state.lens === "beginner") lensSnippet = ch.coreTakeaways[0] + " " + ch.coreTakeaways[1];
 
     const microChoice = state.microChecks[ch.id];
+    const supportsMultilingual = ch.id === "ch1";
 
     return `
       <div class="chapter-strip" role="tablist" aria-label="Select Chapter">
         ${DATA.chapters.map(c => `
           <button class="chapter-pill ${c.id === ch.id ? "active" : ""} ${state.completedChapters.includes(c.id) ? "done" : ""}" data-select-chapter="${c.id}">
-            ${escapeHtml(c.number)}: ${escapeHtml(c.title)}
+            ${escapeHtml(c.number)}: ${escapeHtml(c.title)}${c.id === "ch1" ? ` <span class="badge teal" style="font-size:0.68rem; padding:0.05rem 0.35rem;">EN/हि/म</span>` : ""}
           </button>
         `).join("")}
       </div>
 
-      <div class="card" style="margin-bottom:1.25rem;">
+      ${supportsMultilingual ? `
+        <div class="lang-switcher-bar no-dev-annotate" role="group" aria-label="Book 1 Language Selector">
+          <div class="lang-switcher-info">
+            <span class="badge teal">Multilingual Experiment • Book 1</span>
+            <span>${effectiveLang === "hi"
+              ? "अध्याय १ (तत्त्व विवेक) हिन्दी में प्रदर्शित है — भाषा बदलकर तुलना करें:"
+              : effectiveLang === "mr"
+                ? "अध्याय १ (तत्त्व विवेक) मराठीत दाखवला आहे — भाषा बदलून तुलना करा:"
+                : "Exploring Hindi & Marathi prototype on Book 1 — switch language anytime:"}</span>
+          </div>
+          <div class="lang-pill-group">
+            <button class="lang-pill ${effectiveLang === "en" ? "active" : ""}" data-set-lang="en">English</button>
+            <button class="lang-pill ${effectiveLang === "hi" ? "active" : ""}" data-set-lang="hi">हिन्दी (Hindi)</button>
+            <button class="lang-pill ${effectiveLang === "mr" ? "active" : ""}" data-set-lang="mr">मराठी (Marathi)</button>
+          </div>
+        </div>
+      ` : (state.chapterLang !== "en" ? `
+        <div class="lang-notice-banner no-dev-annotate">
+          <span>
+            <strong>${state.chapterLang === "hi" ? "हिन्दी" : "मराठी"} prototype</strong> is currently enabled for <strong>Book 1 (Tattwa Viveka)</strong>. Showing ${escapeHtml(ch.number)} in English.
+          </span>
+          <div class="lang-pill-group">
+            <button class="secondary-btn small" data-open-ch1-lang="${escapeHtml(state.chapterLang)}">Open Book 1 in ${state.chapterLang === "hi" ? "हिन्दी" : "मराठी"}</button>
+            <button class="lang-pill" data-set-lang="en">Switch Preference to English</button>
+          </div>
+        </div>
+      ` : "")}
+
+      <div class="card" style="margin-bottom:1.25rem;" data-lang="${escapeHtml(effectiveLang)}">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
           <div>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;">
               <span class="badge primary">${escapeHtml(ch.number)}</span>
               <span class="badge">${escapeHtml(ch.verses)}</span>
-              ${pdfMeta ? `<a class="badge" style="text-decoration:none; color:var(--primary);" href="${escapeHtml(pdfMeta.sourceUrl)}" target="_blank" rel="noopener noreferrer">Source: <code>${escapeHtml(ch.pdfFile)}</code> ↗</a>` : `<span class="badge">Source: <code>${escapeHtml(ch.pdfFile)}</code></span>`}
-              ${companionMeta ? `<a class="badge" style="text-decoration:none; color:var(--primary);" href="${escapeHtml(companionMeta.sourceUrl)}" target="_blank" rel="noopener noreferrer">Text 33 Companion ↗</a>` : ""}
-              <span class="badge teal">${state.pace === "quick" ? ch.readTimeQuick + " quick read" : ch.readTimeDeep + " deep read"}</span>
+              ${pdfMeta ? `<a class="badge" style="text-decoration:none; color:var(--primary);" href="${escapeHtml(pdfMeta.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.sourceLabel)} <code>${escapeHtml(ch.pdfFile)}</code> ↗</a>` : `<span class="badge">${escapeHtml(ui.sourceLabel)} <code>${escapeHtml(ch.pdfFile)}</code></span>`}
+              ${companionMeta ? `<a class="badge" style="text-decoration:none; color:var(--primary);" href="${escapeHtml(companionMeta.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.companionLabel)} ↗</a>` : ""}
+              <span class="badge teal">${state.pace === "quick" ? escapeHtml(ch.readTimeQuick + " " + ui.quickReadSuffix) : escapeHtml(ch.readTimeDeep + " " + ui.deepReadSuffix)}</span>
             </div>
             <h2 style="margin-bottom:0.2rem;">${escapeHtml(ch.title)} — <span class="muted" style="font-weight:400;">${escapeHtml(ch.subtitle)}</span></h2>
           </div>
           <button id="toggleCompleteBtn" class="${isDone ? "secondary-btn" : "primary-btn"}">
-            ${isDone ? "✓ Marked Complete (Undo)" : "Mark Module Complete"}
+            ${escapeHtml(isDone ? ui.markedComplete : ui.markComplete)}
           </button>
         </div>
 
         <div class="tldr-box" style="margin-top:1rem;">
           <div class="tldr-header">
-            <strong>60-Second Executive Summary</strong>
-            <span class="badge primary">Self-Contained Plain-English Guide</span>
+            <strong>${escapeHtml(ui.execSummaryTitle)}</strong>
+            <span class="badge primary">${escapeHtml(ui.execSummaryBadge)}</span>
           </div>
           ${ch.quickSummary ? `
-            <p class="tldr-question"><strong>Core Question:</strong> <em>${escapeHtml(ch.quickSummary.question)}</em></p>
+            <p class="tldr-question"><strong>${escapeHtml(ui.coreQuestionLabel)}</strong> <em>${escapeHtml(ch.quickSummary.question)}</em></p>
             <div class="tldr-points">
               ${ch.quickSummary.points.map(pt => `
                 <div class="tldr-point">
@@ -682,23 +789,23 @@
         </div>
 
         <div class="lens-banner">
-          <strong>Through Your "${escapeHtml(lens.label)}" Lens:</strong>
+          <strong>${escapeHtml(ui.throughLensPrefix)} "${escapeHtml(localizedLensLabel)}" ${escapeHtml(ui.throughLensSuffix)}</strong>
           <p style="margin:0.35rem 0 0;">${escapeHtml(lensSnippet)}</p>
         </div>
 
-        <h4>Core Principles to Remember</h4>
+        <h4>${escapeHtml(ui.corePrinciplesTitle)}</h4>
         <ul style="padding-left:1.2rem; margin:0.4rem 0 0;">
           ${ch.coreTakeaways.map(t => `<li style="margin-bottom:0.35rem;">${escapeHtml(t)}</li>`).join("")}
         </ul>
       </div>
 
       ${state.pace === "deep" ? `
-        <div class="section-header">
-          <h3>Step-by-Step Section Walkthrough &amp; Key Sanskrit Verses</h3>
-          <span class="tiny-muted">Click any section to expand/collapse</span>
+        <div class="section-header" data-lang="${escapeHtml(effectiveLang)}">
+          <h3>${escapeHtml(ui.walkthroughTitle)}</h3>
+          <span class="tiny-muted">${escapeHtml(ui.walkthroughHint)}</span>
         </div>
         ${ch.sections.map((sec, idx) => `
-          <div class="accordion-item">
+          <div class="accordion-item" data-lang="${escapeHtml(effectiveLang)}">
             <button class="accordion-trigger" data-acc-toggle="sec-${ch.id}-${idx}" aria-expanded="${idx === 0 ? "true" : "false"}">
               <span>${escapeHtml(sec.heading)}</span>
               <span>${idx === 0 ? "−" : "+"}</span>
@@ -706,32 +813,32 @@
             <div class="accordion-panel ${idx === 0 ? "" : "hidden"}" id="sec-${ch.id}-${idx}">
               <p style="margin-top:0.85rem;">${escapeHtml(sec.summary)}</p>
               <div style="margin:0.65rem 0;">
-                ${sec.keyTerms.map(k => `<button class="term-chip" data-term-jump="${escapeHtml(k)}">${escapeHtml(k)}</button>`).join("")}
+                ${sec.keyTerms.map(k => `<button class="term-chip" data-term-jump="${escapeHtml(k.search || k)}">${escapeHtml(k.label || k)}</button>`).join("")}
               </div>
               <div class="verse-card">
                 <div class="badge primary">${escapeHtml(sec.verseHighlight.ref)}</div>
                 <div class="sanskrit-dev">${escapeHtml(sec.verseHighlight.sanskrit)}</div>
                 <div class="translit">${escapeHtml(sec.verseHighlight.translit)}</div>
-                <div><strong>Meaning:</strong> ${escapeHtml(sec.verseHighlight.meaning)}</div>
+                <div><strong>${escapeHtml(ui.meaningLabel)}</strong> ${escapeHtml(sec.verseHighlight.meaning)}</div>
               </div>
             </div>
           </div>
         `).join("")}
       ` : `
-        <div class="card" style="margin-bottom:1.15rem; border-style:dashed;">
+        <div class="card" style="margin-bottom:1.15rem; border-style:dashed;" data-lang="${escapeHtml(effectiveLang)}">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
             <div>
-              <strong>Quick Overview Mode Active:</strong> Detailed Sanskrit verse breakdowns are collapsed to help you move fast.
+              <strong>${escapeHtml(ui.quickModeNotice)}</strong>
             </div>
-            <button id="switchDeepModeBtn" class="secondary-btn small">Show Full Verse Walkthrough</button>
+            <button id="switchDeepModeBtn" class="secondary-btn small">${escapeHtml(ui.showFullWalkthrough)}</button>
           </div>
         </div>
       `}
 
-      <div class="section-header">
-        <h3>Memorable Analogies (<em>Drishtaantas</em>)</h3>
+      <div class="section-header" data-lang="${escapeHtml(effectiveLang)}">
+        <h3>${escapeHtml(ui.analogiesTitle)}</h3>
       </div>
-      <div class="grid-2" style="margin-bottom:1.25rem;">
+      <div class="grid-2" style="margin-bottom:1.25rem;" data-lang="${escapeHtml(effectiveLang)}">
         ${ch.analogies.map(a => `
           <div class="card">
             <h4 style="margin-bottom:0.35rem; color:var(--primary);">${escapeHtml(a.name)}</h4>
@@ -740,28 +847,28 @@
         `).join("")}
       </div>
 
-      <div class="card" style="margin-bottom:1.25rem;">
-        <h3 style="margin-bottom:0.65rem;">Modern Context Applications</h3>
+      <div class="card" style="margin-bottom:1.25rem;" data-lang="${escapeHtml(effectiveLang)}">
+        <h3 style="margin-bottom:0.65rem;">${escapeHtml(ui.modernTitle)}</h3>
         <div class="tab-bar" data-modern-tabs>
-          <button class="tab-btn active" data-ch-mod-tab="science">Science &amp; Philosophy of Mind</button>
-          <button class="tab-btn" data-ch-mod-tab="psychology">Psychology &amp; Inner Peace</button>
-          <button class="tab-btn" data-ch-mod-tab="ethics">Ethics &amp; Society</button>
+          <button class="tab-btn active" data-ch-mod-tab="science">${escapeHtml(ui.tabScience)}</button>
+          <button class="tab-btn" data-ch-mod-tab="psychology">${escapeHtml(ui.tabPsychology)}</button>
+          <button class="tab-btn" data-ch-mod-tab="ethics">${escapeHtml(ui.tabEthics)}</button>
         </div>
         <div id="chModContent">
           <p style="margin:0;">${escapeHtml(ch.modernContext.science)}</p>
         </div>
       </div>
 
-      <div class="critique-box">
-        <h4>⚖ Critical Pause — Questionable or Debatable Elements in ${escapeHtml(ch.number)}</h4>
+      <div class="critique-box" data-lang="${escapeHtml(effectiveLang)}">
+        <h4>${escapeHtml(ui.criticalPausePrefix)} ${escapeHtml(ch.number)}</h4>
         <ul style="padding-left:1.2rem; margin:0;">
           ${ch.criticalPause.map(cp => `<li style="margin-bottom:0.4rem;">${escapeHtml(cp)}</li>`).join("")}
         </ul>
       </div>
 
-      <div class="grid-2" style="margin-top:1.25rem;">
+      <div class="grid-2" style="margin-top:1.25rem;" data-lang="${escapeHtml(effectiveLang)}">
         <div class="card">
-          <span class="badge indigo">Quick Micro-Check</span>
+          <span class="badge indigo">${escapeHtml(ui.microCheckBadge)}</span>
           <h4 style="margin-top:0.45rem;">${escapeHtml(ch.microCheck.question)}</h4>
           <div class="quiz-options">
             ${ch.microCheck.options.map((opt, idx) => {
@@ -775,18 +882,18 @@
           </div>
           ${microChoice !== undefined ? `
             <p class="tiny-muted" style="font-size:0.84rem; color:var(--text);">
-              <strong>${microChoice === ch.microCheck.correctIndex ? "Correct!" : "Review:"}</strong> ${escapeHtml(ch.microCheck.explanation)}
+              <strong>${escapeHtml(microChoice === ch.microCheck.correctIndex ? ui.correctLabel : ui.reviewLabel)}</strong> ${escapeHtml(ch.microCheck.explanation)}
             </p>
           ` : ""}
         </div>
 
         <div class="card">
-          <span class="badge">Personal Study Notes</span>
-          <h4 style="margin-top:0.45rem;">Your Reflections on ${escapeHtml(ch.number)}</h4>
-          <textarea id="chapterNoteArea" class="notes-area" placeholder="Jot down insights, questions, or modern parallels for ${escapeHtml(ch.title)}...">${escapeHtml(noteText)}</textarea>
+          <span class="badge">${escapeHtml(ui.notesBadge)}</span>
+          <h4 style="margin-top:0.45rem;">${escapeHtml(ui.notesHeadingPrefix)} ${escapeHtml(ch.number)}</h4>
+          <textarea id="chapterNoteArea" class="notes-area" placeholder="${escapeHtml(ui.notesPlaceholderPrefix)} ${escapeHtml(ch.title)}...">${escapeHtml(noteText)}</textarea>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.5rem;">
-            <span id="noteSaveStatus" class="tiny-muted">Auto-saves locally as you type</span>
-            <button id="goLabsFromChBtn" class="text-link-btn">Practice in Interactive Labs →</button>
+            <span id="noteSaveStatus" class="tiny-muted">${escapeHtml(ui.notesAutoSave)}</span>
+            <button id="goLabsFromChBtn" class="text-link-btn">${escapeHtml(ui.goLabsLabel)}</button>
           </div>
         </div>
       </div>
@@ -1564,6 +1671,27 @@
       });
     });
 
+    document.querySelectorAll("[data-set-lang]").forEach(el => {
+      el.addEventListener("click", () => {
+        const lang = el.dataset.setLang;
+        if (["en", "hi", "mr"].includes(lang)) {
+          state.chapterLang = lang;
+          saveState();
+          render();
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-open-ch1-lang]").forEach(el => {
+      el.addEventListener("click", () => {
+        const lang = el.dataset.openCh1Lang;
+        if (["en", "hi", "mr"].includes(lang)) {
+          state.chapterLang = lang;
+        }
+        navigateTo("chapters", "ch1");
+      });
+    });
+
     const dashPers = document.getElementById("dashPersonalizeBtn");
     if (dashPers) dashPers.addEventListener("click", openPersonalizeModal);
 
@@ -1610,14 +1738,16 @@
 
     document.querySelectorAll("[data-ch-mod-tab]").forEach(btn => {
       btn.addEventListener("click", () => {
-        const ch = DATA.chapters.find(c => c.id === state.activeChapterId);
-        if (!ch) return;
+        const baseCh = DATA.chapters.find(c => c.id === state.activeChapterId);
+        if (!baseCh) return;
+        const effectiveLang = getEffectiveChapterLang(baseCh.id);
+        const ch = getLocalizedChapter(baseCh, effectiveLang);
         document.querySelectorAll("[data-ch-mod-tab]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const box = document.getElementById("chModContent");
         if (box) {
           box.innerHTML = `<p style="margin:0;">${escapeHtml(ch.modernContext[btn.dataset.chModTab])}</p>`;
-          annotateDevanagariInDom(box);
+          if (effectiveLang === "en") annotateDevanagariInDom(box);
         }
       });
     });
@@ -1975,9 +2105,19 @@
 
   function syncFromHash() {
     const validViews = ["dashboard", "chapters", "labs", "modern", "critiques", "practice"];
-    const h = window.location.hash.replace("#", "").trim();
-    if (validViews.includes(h)) {
-      state.activeView = h;
+    const rawHash = window.location.hash.replace("#", "").trim();
+    const [viewPart, queryPart] = rawHash.split("?");
+    if (validViews.includes(viewPart)) {
+      state.activeView = viewPart;
+    }
+    const params = new URLSearchParams(queryPart || window.location.search);
+    const langParam = params.get("lang");
+    if (["en", "hi", "mr"].includes(langParam)) {
+      state.chapterLang = langParam;
+    }
+    const chParam = params.get("ch");
+    if (chParam && (DATA.chapters || []).some(c => c.id === chParam)) {
+      state.activeChapterId = chParam;
     }
   }
 

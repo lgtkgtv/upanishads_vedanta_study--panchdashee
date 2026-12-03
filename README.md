@@ -23,6 +23,8 @@ The source PDFs are not hosted in this repository; each study module links direc
 ## Features
 
 - **Bilingual Sanskrit & Vedanta Terminology**: Fundamental philosophical terms appear in both Roman script and Devanagari (देवनागरी) throughout tutorials, labs, flashcards, glossary, quizzes, and documentation (e.g., *Anvaya-Vyatireka* अन्वय-व्यतिरेक, *Maya/Avidya* माया/अविद्या, *Pratibandha* प्रतिबन्ध, *Bhaaga-Tyaaga Lakshana* भाग-त्याग लक्षणा).
+- **Multilingual Experiment (Book 1 Prototype)**: *Book 1: Tattwa Viveka (तत्त्वविवेक)* includes an interactive **English / हिन्दी (Hindi) / मराठी (Marathi)** language switcher (`data/chapters-i18n.js`), covering the 60-Second Executive Summary, 12YO-friendly Core Principles, verse walkthroughs, analogies, modern context, critiques, and micro-check.
+- **Recoverable Fallback Baseline**: Saved in git tag `v1-en-baseline` and branch `backup/en-baseline` (exact English baseline prior to the Hindi/Marathi experiment).
 - **Personalized Learning Lenses & Pace**: Switch between *Science & Philosophy of Mind*, *Psychology & Inner Wellbeing*, *Ethics, Society & Critique*, and *Quick & Clear Overview*, plus *Quick* vs. *Deep* reading modes.
 - **7 Interactive Chapter Tutorials**: 60-second TL;DRs, expandable Sanskrit/IAST/English verse highlights, classic and modern *Drishtaantas* (दृष्टान्त — analogies), Modern Context tabs, Critical Pause boxes, micro-checks, and auto-saved study notes (`localStorage`) with JSON export/import.
 - **5 Interactive Concept Labs**:
