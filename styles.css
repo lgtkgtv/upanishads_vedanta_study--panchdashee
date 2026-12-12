@@ -1050,6 +1050,42 @@ textarea.notes-area {
   font-size: 0.86rem;
 }
 
+.sidebar-lang-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.lang-pill-mini {
+  padding: 0.28rem 0.52rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.lang-pill-mini.flex-1 {
+  flex: 1 1 0;
+}
+
+.lang-pill-mini:hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.lang-pill-mini.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
 /* Responsive */
 @media (max-width: 980px) {
   .app-shell {

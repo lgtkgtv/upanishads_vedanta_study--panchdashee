@@ -439,8 +439,129 @@
     document.documentElement.setAttribute("data-theme", state.theme);
   }
 
+  function getLang() {
+    return ["en", "hi", "mr"].includes(state.chapterLang) ? state.chapterLang : "en";
+  }
+
+  function getUi() {
+    const lang = getLang();
+    return (DATA.uiStrings && DATA.uiStrings[lang]) || (DATA.uiStrings && DATA.uiStrings.en) || {};
+  }
+
+  function getLocalizedMeta() {
+    const lang = getLang();
+    const base = DATA.meta;
+    if (lang === "en") return base;
+    const tr = (DATA.metaTranslations || {})[lang];
+    if (!tr) return base;
+    return {
+      ...base,
+      authorsNote: { ...base.authorsNote, chronologyNote: tr.chronologyNote || base.authorsNote.chronologyNote },
+      panchadashiArchitecture: base.panchadashiArchitecture.map((p, i) => ({
+        ...p,
+        ...(tr.panchadashiArchitecture[i] || {})
+      })),
+      lenses: base.lenses.map(l => ({
+        ...l,
+        ...(tr.lenses[l.id] || {})
+      })),
+      pdfInventory: base.pdfInventory.map(f => ({
+        ...f,
+        ...(tr.pdfInventory[f.filename] || {}),
+        isDuplicateOrIncomplete: f.status.includes("Duplicate") || f.status.includes("Incomplete")
+      }))
+    };
+  }
+
+  function getLocalizedCritiques() {
+    const lang = getLang();
+    const base = DATA.critiques;
+    if (lang === "en") return base;
+    const tr = (DATA.critiquesTranslations || {})[lang];
+    if (!tr) return base;
+    return {
+      intro: tr.intro || base.intro,
+      categories: base.categories.map(cat => {
+        const cTr = tr.categories[cat.id];
+        if (!cTr) return cat;
+        return {
+          ...cat,
+          title: cTr.title || cat.title,
+          severity: cTr.severity || cat.severity,
+          summary: cTr.summary || cat.summary,
+          items: cat.items.map((it, idx) => ({
+            ...it,
+            ...(cTr.items[idx] || {})
+          }))
+        };
+      })
+    };
+  }
+
+  function getLocalizedGlossary() {
+    const lang = getLang();
+    const base = DATA.glossary || [];
+    if (lang === "en") return base;
+    const tr = (DATA.glossaryTranslations || {})[lang] || {};
+    return base.map(g => ({
+      ...g,
+      ...(tr[g.term] || {})
+    }));
+  }
+
+  function getLocalizedQuizzes() {
+    const lang = getLang();
+    const base = DATA.quizzes || [];
+    if (lang === "en") return base;
+    const tr = (DATA.quizTranslations || {})[lang] || {};
+    return base.map(q => ({
+      ...q,
+      canonicalCategory: q.category,
+      ...(tr[q.id] || {})
+    }));
+  }
+
   function getLensObj() {
-    return (DATA.meta.lenses || []).find(l => l.id === state.lens) || DATA.meta.lenses[0];
+    const meta = getLocalizedMeta();
+    return (meta.lenses || []).find(l => l.id === state.lens) || meta.lenses[0];
+  }
+
+  function updateShellStrings() {
+    const lang = getLang();
+    document.documentElement.lang = lang;
+    const sh = getUi().shell;
+    if (!sh) return;
+    const setText = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+    setText("mobileBrandTitle", sh.mobileTitle);
+    setText("sidebarBrandSub", sh.brandSub);
+    setText("sidebarLangLabel", sh.langLabel);
+    setText("sidebarLensLabel", sh.activeLensLabel);
+    setText("openPersonalizeBtn", sh.customizeBtn);
+    setText("sidebarProgressLabel", sh.progressLabel);
+    setText("exportNotesBtn", sh.exportBtn);
+    setText("sidebarFooterNote", sh.footerNote);
+    setText("personalizeTitle", sh.modalTitle);
+    setText("personalizeSub", sh.modalSub);
+    setText("modalStep1Label", sh.modalStep1);
+    setText("modalStep2Label", sh.modalStep2);
+    setText("paceQuickTitle", sh.paceQuickTitle);
+    setText("paceQuickDesc", sh.paceQuickDesc);
+    setText("paceDeepTitle", sh.paceDeepTitle);
+    setText("paceDeepDesc", sh.paceDeepDesc);
+    setText("importBtn", sh.importBtn);
+    setText("resetProgressBtn", sh.resetBtn);
+    setText("savePersonalizeBtn", sh.applyBtn);
+
+    document.querySelectorAll("#mainNav .nav-item").forEach(btn => {
+      const labelEl = btn.querySelector(".nav-label");
+      if (labelEl && sh.nav && sh.nav[btn.dataset.view]) {
+        labelEl.textContent = sh.nav[btn.dataset.view];
+      }
+    });
+
+    document.querySelectorAll("[data-set-lang]").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.setLang === lang);
+    });
   }
 
   function updateSidebarProgress() {
@@ -457,6 +578,7 @@
     document.querySelectorAll(".nav-item").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.view === state.activeView);
     });
+    updateShellStrings();
   }
 
   function navigateTo(view, chapterId) {
@@ -486,69 +608,70 @@
 
   // ==================== VIEW 1: DASHBOARD ====================
   function renderDashboard() {
+    const lang = getLang();
+    const dUi = getUi().dashboard;
+    const meta = getLocalizedMeta();
     const lens = getLensObj();
-    const rec = getRecommendedNextChapter();
+    const recBase = getRecommendedNextChapter();
+    const rec = getLocalizedChapter(recBase, lang);
     const totalQuizzes = DATA.quizzes.length;
     const answeredRight = DATA.quizzes.filter(q => state.quizAnswers[q.id] === q.correct).length;
     const totalCritiques = DATA.critiques.categories.reduce((acc, c) => acc + c.items.length, 0);
 
     return `
       <section class="hero-card">
-        <div class="hero-eyebrow">Personalized Study Path • ${escapeHtml(lens.label)} • ${state.pace === "quick" ? "Quick Overview Mode" : "Deep Scholarly Mode"}</div>
-        <h2>Master Swami Vidyaranya's <em>Panchadashi</em> — Fast, Interactive &amp; Critically Grounded</h2>
-        <p class="muted">
-          Synthesizes all 9 original Vedantic study texts (Books 1–6.2 + the 2013 <em>Mahavakya Viveka</em> companion) with direct links to their original Zoho WorkDrive source PDFs.
-          Explore timeless philosophy of consciousness and psychology alongside modern science, social ethics, and candid critical analysis.
-        </p>
+        <div class="hero-eyebrow">${escapeHtml(dUi.eyebrowPrefix)} • ${escapeHtml(lens.label)} • ${escapeHtml(state.pace === "quick" ? dUi.quickMode : dUi.deepMode)}</div>
+        <h2>${escapeHtml(dUi.heroTitle)}</h2>
+        <p class="muted">${escapeHtml(dUi.heroDesc)}</p>
         <div class="hero-actions">
-          <button class="primary-btn" data-go-chapter="${rec.id}">Continue: ${escapeHtml(rec.number)} — ${escapeHtml(rec.title)}</button>
-          <button class="secondary-btn" data-go-view="labs">Launch 5 Interactive Visualizers</button>
-          <button class="secondary-btn" id="dashPersonalizeBtn">Change Study Lens</button>
+          <button class="primary-btn" data-go-chapter="${rec.id}">${escapeHtml(dUi.btnContinue)} ${escapeHtml(rec.number)} — ${escapeHtml(rec.title)}</button>
+          <button class="secondary-btn" data-go-view="labs">${escapeHtml(dUi.btnLabs)}</button>
+          <button class="secondary-btn" id="dashPersonalizeBtn">${escapeHtml(dUi.btnLens)}</button>
         </div>
-        <div style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid var(--border); display:flex; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-          <span class="badge teal">New Experiment</span>
-          <span class="tiny-muted" style="font-size:0.84rem;">Explore <strong>Book 1 (Tattwa Viveka)</strong> in 3 languages:</span>
-          <button class="lang-pill ${state.chapterLang === "en" ? "active" : ""}" data-open-ch1-lang="en">English</button>
-          <button class="lang-pill ${state.chapterLang === "hi" ? "active" : ""}" data-open-ch1-lang="hi">हिन्दी (Hindi)</button>
-          <button class="lang-pill ${state.chapterLang === "mr" ? "active" : ""}" data-open-ch1-lang="mr">मराठी (Marathi)</button>
+        <div class="no-dev-annotate" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid var(--border); display:flex; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span class="badge teal">${escapeHtml(dUi.langBannerBadge)}</span>
+          <span class="tiny-muted" style="font-size:0.84rem;">${escapeHtml(dUi.langBannerText)}</span>
+          <button class="lang-pill ${lang === "en" ? "active" : ""}" data-set-lang="en">English</button>
+          <button class="lang-pill ${lang === "hi" ? "active" : ""}" data-set-lang="hi">हिन्दी (Hindi)</button>
+          <button class="lang-pill ${lang === "mr" ? "active" : ""}" data-set-lang="mr">मराठी (Marathi)</button>
         </div>
       </section>
 
       <div class="stat-grid">
         <div class="stat-box">
           <div class="stat-num">${state.completedChapters.length} / ${DATA.chapters.length}</div>
-          <div class="stat-label">Study Modules Completed</div>
+          <div class="stat-label">${escapeHtml(dUi.stats[0])}</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">5</div>
-          <div class="stat-label">Interactive Logic &amp; Mind Labs</div>
+          <div class="stat-label">${escapeHtml(dUi.stats[1])}</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">${answeredRight} / ${totalQuizzes}</div>
-          <div class="stat-label">Quiz Mastery Score</div>
+          <div class="stat-label">${escapeHtml(dUi.stats[2])}</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">${totalCritiques}</div>
-          <div class="stat-label">Documented Critical Analyses</div>
+          <div class="stat-label">${escapeHtml(dUi.stats[3])}</div>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <span class="badge indigo">Tailored For You</span>
-          <h3 style="margin-top:0.5rem;">Your Active Study Focus: ${escapeHtml(lens.label)}</h3>
+          <span class="badge indigo">${escapeHtml(dUi.tailoredBadge)}</span>
+          <h3 style="margin-top:0.5rem;">${escapeHtml(dUi.activeFocusPrefix)} ${escapeHtml(lens.label)}</h3>
           <p class="muted">${escapeHtml(lens.description)}</p>
-          <p><strong>Recommended Next Module:</strong> ${escapeHtml(rec.number)}: ${escapeHtml(rec.title)} (${escapeHtml(state.pace === "quick" ? rec.readTimeQuick : rec.readTimeDeep)})</p>
-          <button class="secondary-btn small" data-go-chapter="${rec.id}">Open ${escapeHtml(rec.number)} →</button>
+          <p><strong>${escapeHtml(dUi.recNextLabel)}</strong> ${escapeHtml(rec.number)}: ${escapeHtml(rec.title)} (${escapeHtml(state.pace === "quick" ? rec.readTimeQuick : rec.readTimeDeep)})</p>
+          <button class="secondary-btn small" data-go-chapter="${rec.id}">${escapeHtml(dUi.openBtnPrefix)} ${escapeHtml(rec.number)} →</button>
         </div>
 
         <div class="card">
-          <span class="badge teal">60-Second Architecture</span>
-          <h3 style="margin-top:0.5rem;">How the 15-Book <em>Panchadashee</em> Fits Together</h3>
+          <span class="badge teal">${escapeHtml(dUi.archBadge)}</span>
+          <h3 style="margin-top:0.5rem;">${escapeHtml(dUi.archTitle)}</h3>
           <ul style="padding-left:1.15rem; margin:0.5rem 0;">
-            ${DATA.meta.panchadashiArchitecture.map(p => `
+            ${meta.panchadashiArchitecture.map(p => `
               <li style="margin-bottom:0.4rem;">
-                <strong>${escapeHtml(p.part)}</strong> (${p.verses} vv.): ${escapeHtml(p.focus)}
+                <strong>${escapeHtml(p.part)}</strong> (${p.verses} ${escapeHtml(dUi.vvSuffix)}): ${escapeHtml(p.focus)}
                 <div class="tiny-muted">${escapeHtml(p.chapters)}</div>
               </li>
             `).join("")}
@@ -558,25 +681,26 @@
 
       <div class="section-header">
         <div>
-          <h3>All 7 Interactive Study Modules</h3>
-          <p class="tiny-muted">Click any module to read its self-contained 60-second summary, interactive verses, analogies, modern context, and critical pauses.</p>
+          <h3>${escapeHtml(dUi.modulesTitle)}</h3>
+          <p class="tiny-muted">${escapeHtml(dUi.modulesSub)}</p>
         </div>
       </div>
 
       <div class="grid-3">
-        ${DATA.chapters.map(ch => {
+        ${DATA.chapters.map(baseCh => {
+          const ch = getLocalizedChapter(baseCh, lang);
           const isDone = state.completedChapters.includes(ch.id);
           return `
             <div class="card" style="display:flex; flex-direction:column; gap:0.55rem;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <span class="badge ${isDone ? "teal" : "primary"}">${escapeHtml(ch.number)}</span>
-                <span class="tiny-muted">${isDone ? "✓ Completed" : (state.pace === "quick" ? ch.readTimeQuick : ch.readTimeDeep)}</span>
+                <span class="tiny-muted">${isDone ? escapeHtml(dUi.completedBadge) : escapeHtml(state.pace === "quick" ? ch.readTimeQuick : ch.readTimeDeep)}</span>
               </div>
               <h4 style="margin:0;">${escapeHtml(ch.title)}</h4>
               <div class="tiny-muted">${escapeHtml(ch.verses)} • <code>${escapeHtml(ch.pdfFile)}</code></div>
-              <p style="font-size:0.86rem; margin:0.2rem 0; color:var(--text-muted);">${escapeHtml(ch.tldr.slice(0, 145))}...</p>
+              <p style="font-size:0.86rem; margin:0.2rem 0; color:var(--text-muted);">${escapeHtml((ch.tldr || "").slice(0, 145))}...</p>
               <div style="margin-top:auto; padding-top:0.4rem;">
-                <button class="secondary-btn small full-width" data-go-chapter="${ch.id}">${isDone ? "Review Module" : "Start Tutorial"} →</button>
+                <button class="secondary-btn small full-width" data-go-chapter="${ch.id}">${isDone ? escapeHtml(dUi.reviewModuleBtn) : escapeHtml(dUi.startModuleBtn)}</button>
               </div>
             </div>
           `;
@@ -585,8 +709,8 @@
 
       <div class="section-header">
         <div>
-          <h3>Original Source Documents &amp; Audit (9 PDFs)</h3>
-          <p class="tiny-muted">PDFs are not hosted here; click any filename to open the original source document on Zoho WorkDrive.</p>
+          <h3>${escapeHtml(dUi.sourcesTitle)}</h3>
+          <p class="tiny-muted">${escapeHtml(dUi.sourcesSub)}</p>
         </div>
       </div>
 
@@ -594,14 +718,14 @@
         <table>
           <thead>
             <tr>
-              <th>Original Source PDF</th>
-              <th>Text &amp; Scope</th>
-              <th>Status</th>
-              <th>Key Observations</th>
+              <th>${escapeHtml(dUi.thFile)}</th>
+              <th>${escapeHtml(dUi.thScope)}</th>
+              <th>${escapeHtml(dUi.thStatus)}</th>
+              <th>${escapeHtml(dUi.thObs)}</th>
             </tr>
           </thead>
           <tbody>
-            ${DATA.meta.pdfInventory.map(f => `
+            ${meta.pdfInventory.map(f => `
               <tr>
                 <td>
                   <a href="${escapeHtml(f.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; text-decoration:none;">
@@ -610,7 +734,7 @@
                   <div class="tiny-muted">${escapeHtml(f.code)} • ${escapeHtml(f.pages)}</div>
                 </td>
                 <td><strong>${escapeHtml(f.book)}</strong><div class="tiny-muted">${escapeHtml(f.verses)}</div></td>
-                <td><span class="badge ${f.status.includes("Duplicate") || f.status.includes("Incomplete") ? "rose" : "teal"}">${escapeHtml(f.status)}</span></td>
+                <td><span class="badge ${(f.isDuplicateOrIncomplete || f.status.includes("Duplicate") || f.status.includes("Incomplete")) ? "rose" : "teal"}">${escapeHtml(f.status)}</span></td>
                 <td>${escapeHtml(f.notes)}</td>
               </tr>
             `).join("")}
@@ -619,7 +743,7 @@
       </div>
 
       <div class="card" style="margin-top:1rem;">
-        <strong>Authorship &amp; Chronology Note:</strong> ${escapeHtml(DATA.meta.authorsNote.chronologyNote)}
+        <strong>${escapeHtml(dUi.authNoteLabel)}</strong> ${escapeHtml(meta.authorsNote.chronologyNote)}
       </div>
     `;
   }
@@ -713,44 +837,34 @@
     else if (state.lens === "beginner") lensSnippet = ch.coreTakeaways[0] + " " + ch.coreTakeaways[1];
 
     const microChoice = state.microChecks[ch.id];
-    const supportsMultilingual = ch.id === "ch1";
 
     return `
       <div class="chapter-strip" role="tablist" aria-label="Select Chapter">
-        ${DATA.chapters.map(c => `
-          <button class="chapter-pill ${c.id === ch.id ? "active" : ""} ${state.completedChapters.includes(c.id) ? "done" : ""}" data-select-chapter="${c.id}">
-            ${escapeHtml(c.number)}: ${escapeHtml(c.title)}${c.id === "ch1" ? ` <span class="badge teal" style="font-size:0.68rem; padding:0.05rem 0.35rem;">EN/हि/म</span>` : ""}
-          </button>
-        `).join("")}
+        ${DATA.chapters.map(baseC => {
+          const locC = getLocalizedChapter(baseC, getLang());
+          return `
+            <button class="chapter-pill ${baseC.id === ch.id ? "active" : ""} ${state.completedChapters.includes(baseC.id) ? "done" : ""}" data-select-chapter="${baseC.id}">
+              ${escapeHtml(locC.number)}: ${escapeHtml(locC.title)}
+            </button>
+          `;
+        }).join("")}
       </div>
 
-      ${supportsMultilingual ? `
-        <div class="lang-switcher-bar no-dev-annotate" role="group" aria-label="Book 1 Language Selector">
-          <div class="lang-switcher-info">
-            <span class="badge teal">Multilingual Experiment • Book 1</span>
-            <span>${effectiveLang === "hi"
-              ? "अध्याय १ (तत्त्व विवेक) हिन्दी में प्रदर्शित है — भाषा बदलकर तुलना करें:"
-              : effectiveLang === "mr"
-                ? "अध्याय १ (तत्त्व विवेक) मराठीत दाखवला आहे — भाषा बदलून तुलना करा:"
-                : "Exploring Hindi & Marathi prototype on Book 1 — switch language anytime:"}</span>
-          </div>
-          <div class="lang-pill-group">
-            <button class="lang-pill ${effectiveLang === "en" ? "active" : ""}" data-set-lang="en">English</button>
-            <button class="lang-pill ${effectiveLang === "hi" ? "active" : ""}" data-set-lang="hi">हिन्दी (Hindi)</button>
-            <button class="lang-pill ${effectiveLang === "mr" ? "active" : ""}" data-set-lang="mr">मराठी (Marathi)</button>
-          </div>
+      <div class="lang-switcher-bar no-dev-annotate" role="group" aria-label="Chapter Language Selector">
+        <div class="lang-switcher-info">
+          <span class="badge teal">${effectiveLang === "hi" ? "पूर्ण त्रिभाषी समर्थन" : effectiveLang === "mr" ? "संपूर्ण त्रिभाषिक समर्थन" : "Full Trilingual Support"}</span>
+          <span>${effectiveLang === "hi"
+            ? "सभी 7 अध्याय, 5 लैब्स व अभ्यास अब अंग्रेज़ी, हिन्दी और मराठी में उपलब्ध हैं:"
+            : effectiveLang === "mr"
+              ? "सर्व 7 अध्याय, 5 लॅब्स आणि सराव आता इंग्रजी, हिंदी व मराठीत उपलब्ध आहेत:"
+              : "All 7 books, 5 labs, modern context, critiques & quizzes in English, हिन्दी & मराठी:"}</span>
         </div>
-      ` : (state.chapterLang !== "en" ? `
-        <div class="lang-notice-banner no-dev-annotate">
-          <span>
-            <strong>${state.chapterLang === "hi" ? "हिन्दी" : "मराठी"} prototype</strong> is currently enabled for <strong>Book 1 (Tattwa Viveka)</strong>. Showing ${escapeHtml(ch.number)} in English.
-          </span>
-          <div class="lang-pill-group">
-            <button class="secondary-btn small" data-open-ch1-lang="${escapeHtml(state.chapterLang)}">Open Book 1 in ${state.chapterLang === "hi" ? "हिन्दी" : "मराठी"}</button>
-            <button class="lang-pill" data-set-lang="en">Switch Preference to English</button>
-          </div>
+        <div class="lang-pill-group">
+          <button class="lang-pill ${effectiveLang === "en" ? "active" : ""}" data-set-lang="en">English</button>
+          <button class="lang-pill ${effectiveLang === "hi" ? "active" : ""}" data-set-lang="hi">हिन्दी (Hindi)</button>
+          <button class="lang-pill ${effectiveLang === "mr" ? "active" : ""}" data-set-lang="mr">मराठी (Marathi)</button>
         </div>
-      ` : "")}
+      </div>
 
       <div class="card" style="margin-bottom:1.25rem;" data-lang="${escapeHtml(effectiveLang)}">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
@@ -902,19 +1016,20 @@
 
   // ==================== VIEW 3: INTERACTIVE LABS ====================
   function renderLabs() {
+    const lUi = getUi().labs;
     const labs = [
-      { id: "anvaya", label: "1. Anvaya-Vyatireka Scanner" },
-      { id: "kosha", label: "2. Kosha Peeler & Ego Diagnostic" },
-      { id: "cosmo", label: "3. Consciousness & Pancheekarana" },
-      { id: "mahavakya", label: "4. Mahavakya Meaning Stripper" },
-      { id: "dosha", label: "5. Four Doshas & Debate Lab" }
+      { id: "anvaya", label: lUi.tabs.anvaya },
+      { id: "kosha", label: lUi.tabs.kosha },
+      { id: "cosmo", label: lUi.tabs.cosmo },
+      { id: "mahavakya", label: lUi.tabs.mahavakya },
+      { id: "dosha", label: lUi.tabs.dosha }
     ];
 
     return `
       <div class="section-header" style="margin-top:0;">
         <div>
-          <h2>Interactive Vedantic Concept Labs</h2>
-          <p class="muted">Experiment directly with Panchadashi's core logical methods, cognitive maps, and semantic tools.</p>
+          <h2>${escapeHtml(lUi.title)}</h2>
+          <p class="muted">${escapeHtml(lUi.subtitle)}</p>
         </div>
       </div>
 
@@ -939,27 +1054,10 @@
   }
 
   function renderAnvayaLab() {
-    const statesList = [
-      { id: "waking", label: "Waking (Jaagrat)" },
-      { id: "dream", label: "Dream (Svapna)" },
-      { id: "sleep", label: "Deep Sleep (Sushupti)" },
-      { id: "turiya", label: "Turiya / Samadhi" }
-    ];
-
-    const koshaRows = [
-      { name: "1. Annamaya (Gross Body)", vals: { waking: true, dream: false, sleep: false, turiya: false } },
-      { name: "2. Pranamaya (Vital Energy)", vals: { waking: true, dream: true, sleep: false, turiya: false } },
-      { name: "3. Manomaya (Mind)", vals: { waking: true, dream: true, sleep: false, turiya: false } },
-      { name: "4. Vijnanamaya (Intellect/Ego)", vals: { waking: true, dream: true, sleep: false, turiya: false } },
-      { name: "5. Anandamaya (Causal Ignorance)", vals: { waking: true, dream: true, sleep: true, turiya: false } },
-      { name: "6. Witnessing Self (Atman / Chit)", vals: { waking: true, dream: true, sleep: true, turiya: true } }
-    ];
-
-    const dvaitaRows = [
-      { name: "Material Object (Clay Pot / Physical World)", vals: { waking: true, dream: false, sleep: false } },
-      { name: "Mental Object (Thought Pot / Belief)", vals: { waking: true, dream: true, sleep: false } },
-      { name: "Suffering & Elation (Sukha-Duhkha)", vals: { waking: true, dream: true, sleep: false } }
-    ];
+    const l1 = getUi().labs.lab1;
+    const statesList = l1.statesList;
+    const koshaRows = l1.koshaRows;
+    const dvaitaRows = l1.dvaitaRows;
 
     const activeCols = labState.anvayaMode === "koshas"
       ? statesList.filter(s => labState.selectedStates.includes(s.id))
@@ -968,17 +1066,15 @@
     const rows = labState.anvayaMode === "koshas" ? koshaRows : dvaitaRows;
 
     return `
-      <h3>Lab 1: The <em>Anvaya-Vyatireka</em> Invariance Scanner</h3>
-      <p class="muted">
-        Proposed by Sureshwaracharya and central to Books 1, 3, and 4: if a factor is present in some states (<em>Bhaane</em>) and absent in others (<em>Abhaane</em>), it is variable (<em>Vyatireka</em>). Only what remains invariant across all selected states is <em>Anvaya</em>.
-      </p>
+      <h3>${escapeHtml(l1.title)}</h3>
+      <p class="muted">${escapeHtml(l1.desc)}</p>
 
       <div class="tab-bar">
-        <button class="tab-btn ${labState.anvayaMode === "koshas" ? "active" : ""}" data-anvaya-mode="koshas">Book 1 Mode: 5 Koshas vs. Self (4 States)</button>
-        <button class="tab-btn ${labState.anvayaMode === "dvaita" ? "active" : ""}" data-anvaya-mode="dvaita">Book 4 Mode: Clay Pot vs. Thought Pot (3 States)</button>
+        <button class="tab-btn ${labState.anvayaMode === "koshas" ? "active" : ""}" data-anvaya-mode="koshas">${escapeHtml(l1.modeKoshas)}</button>
+        <button class="tab-btn ${labState.anvayaMode === "dvaita" ? "active" : ""}" data-anvaya-mode="dvaita">${escapeHtml(l1.modeDvaita)}</button>
       </div>
 
-      <p class="tiny-muted">Toggle states on/off to see how the invariance verdict updates dynamically:</p>
+      <p class="tiny-muted">${escapeHtml(l1.toggleHint)}</p>
       <div class="state-btn-row">
         ${(labState.anvayaMode === "koshas" ? statesList : statesList.slice(0, 3)).map(st => `
           <button class="state-toggle ${labState.selectedStates.includes(st.id) ? "active" : ""}" data-toggle-state="${st.id}">
@@ -991,25 +1087,25 @@
         <table>
           <thead>
             <tr>
-              <th>Principle Examined</th>
+              <th>${escapeHtml(l1.thPrinciple)}</th>
               ${activeCols.map(c => `<th>${escapeHtml(c.label)}</th>`).join("")}
-              <th>Live Verdict</th>
+              <th>${escapeHtml(l1.thVerdict)}</th>
             </tr>
           </thead>
           <tbody>
             ${rows.map(r => {
               const presentAll = activeCols.length > 0 && activeCols.every(c => r.vals[c.id]);
               const absentAll = activeCols.length > 0 && activeCols.every(c => !r.vals[c.id]);
-              const verdict = activeCols.length === 0 ? "Select ≥1 state" : (presentAll ? "ANVAYA (Invariant)" : (absentAll ? "Absent in selection" : "VYATIREKA (Variable)"));
+              const verdict = activeCols.length === 0 ? l1.vSelect : (presentAll ? l1.vAnvaya : (absentAll ? l1.vAbsent : l1.vVyatireka));
               return `
                 <tr class="${presentAll ? "row-anvaya" : ""}">
                   <td><strong>${escapeHtml(r.name)}</strong></td>
                   ${activeCols.map(c => `
                     <td class="${r.vals[c.id] ? "cell-bhaane" : "cell-abhaane"}">
-                      ${r.vals[c.id] ? "Bhaane (Present)" : "Abhaane (Absent)"}
+                      ${escapeHtml(r.vals[c.id] ? l1.bhaane : l1.abhaane)}
                     </td>
                   `).join("")}
-                  <td><span class="badge ${presentAll ? "teal" : "rose"}">${verdict}</span></td>
+                  <td><span class="badge ${presentAll ? "teal" : "rose"}">${escapeHtml(verdict)}</span></td>
                 </tr>
               `;
             }).join("")}
@@ -1018,38 +1114,23 @@
       </div>
 
       <div class="critique-box" style="margin-top:1rem;">
-        <h4>Critical Observation:</h4>
-        <p style="margin:0; font-size:0.88rem;">
-          Try unchecking <strong>Turiya</strong> in Book 1 mode! Without Turiya, <em>both</em> Anandamaya (Causal Ignorance) and Self appear invariant across Waking, Dream, and Deep Sleep. Book 1 (v. 1.41, PDF pp. 62–63) explicitly admits ordinary seekers cannot verify Turiya themselves and must "take the words of the realised sages for granted." Meanwhile, Book 4 mode cleanly proves without any mystical state that Suffering co-varies with <strong>Mental Objects</strong>, not Physical Objects!
-        </p>
+        <h4>${escapeHtml(l1.critTitle)}</h4>
+        <p style="margin:0; font-size:0.88rem;">${escapeHtml(l1.critBody)}</p>
       </div>
     `;
   }
 
   function renderKoshaLab() {
-    const koshas = [
-      { id: "annamaya", name: "1. Annamaya Kosha (Food Sheath)", guna: "Tamas (Gross)", role: "Physical body sustained by food; absent in dream & deep sleep.", negation: "I exist in dreams without awareness of this physical body; cells change continuously from childhood to old age." },
-      { id: "pranamaya", name: "2. Pranamaya Kosha (Vital Energy Sheath)", guna: "Rajas (Subtle)", role: "5 Pranas (respiration, excretion, circulation, digestion, ejection) + 5 organs of action.", negation: "Insentient by itself (like petrol in a car); we are unaware of it in deep sleep." },
-      { id: "manomaya", name: "3. Manomaya Kosha (Mind Sheath)", guna: "Sattwa + Rajas (Subtle)", role: "5 senses of knowledge + oscillating Mind (Vimarsha) & memory; creates 'I' & 'mine'.", negation: "Fickle and reactive ('good in the morning, furious by evening'); disappears in deep sleep." },
-      { id: "vijnanamaya", name: "4. Vijnanamaya Kosha (Intellect Sheath)", guna: "Sattwa (Subtle)", role: "Decisive Intellect (Nischaya) + Ego-doer (Kartaa); carries reflected awareness (Chidabhasa).", negation: "Cannot analyze or steer dreams while dreaming; shuts down in deep sleep." },
-      { id: "anandamaya", name: "5. Anandamaya Kosha (Bliss / Causal Sheath)", guna: "Sullied Sattwa / Avidya", role: "Priya, Moda, Pramoda joy-thoughts & deep sleep ignorance.", negation: "Episodic and conditional ('Kaadaachitka'); vanishes in clear self-knowledge." }
-    ];
-
-    const thoughts = [
-      { text: "\"I have a terrible backache and I look too old.\"", kosha: "Annamaya Kosha", analysis: "Body-level Taadaatmya ('That is ME'). Cognitive reframe (Book 3 p. 30): shift from 'I am broken' to 'There is pain sensation in the body.'" },
-      { text: "\"My energy is drained and my blood pressure spiked.\"", kosha: "Pranamaya Kosha", analysis: "Identifying with physiological energy/Pranic regulation rather than witnessing physical vitality fluctuations." },
-      { text: "\"I'm furious at what they said—I can't stop replaying it!\"", kosha: "Manomaya Kosha", analysis: "Book 1 calls Manomaya the trickiest sheath: Ego fuses with a transient emotional thought, making us playthings of anger or craving." },
-      { text: "\"I am a lifelong Democrat / Republican / rationalist—my opinion IS me.\"", kosha: "Vijnanamaya Kosha", analysis: "Book 1 (p. 50) explicitly highlights political/ideological tribalism ('We have many political parties inside us!') as Ego hiding in the Intellect." },
-      { text: "\"I slept so deeply last night—I knew nothing!\"", kosha: "Anandamaya Kosha", analysis: "Resting in causal Avidya with a brief reflection of peace, yet still unaware of the underlying Witness." },
-      { text: "\"I observe thoughts rising and passing, without being defined by them.\"", kosha: "Witness (Saakshi / Self)", analysis: "Dis-identification (Viveka): treating the 5 sheaths as observed instruments ('Idam') rather than the observing Subject ('Asmat')." }
-    ];
+    const l2 = getUi().labs.lab2;
+    const koshas = l2.koshas;
+    const thoughts = l2.thoughts;
 
     const currentK = koshas.find(k => k.id === labState.selectedKosha) || koshas[0];
     const activeThought = thoughts[labState.selectedThoughtIdx];
 
     return `
-      <h3>Lab 2: The 5-Kosha Layer Peeler &amp; False-Identity Diagnostic</h3>
-      <p class="muted">Click layers from outside in to inspect and 'peel' them (Book 3's Cave &amp; Book 1's Munja Grass), then diagnose everyday thoughts.</p>
+      <h3>${escapeHtml(l2.title)}</h3>
+      <p class="muted">${escapeHtml(l2.desc)}</p>
 
       <div class="kosha-layout" style="margin-top:1rem;">
         <div>
@@ -1060,19 +1141,19 @@
               <div class="kosha-ring ${isSel ? "selected" : ""} ${isPeeled ? "peeled" : ""}" data-select-kosha="${k.id}">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                   <strong>${escapeHtml(k.name)}</strong>
-                  <span class="badge">${isPeeled ? "Peeled" : "Active"}</span>
+                  <span class="badge">${escapeHtml(isPeeled ? l2.peeled : l2.active)}</span>
                 </div>
                 <div class="tiny-muted">${escapeHtml(k.guna)}</div>
               </div>
             `;
           }).join("")}
           <div class="kosha-ring" style="border-color:var(--teal); background:var(--teal-soft); cursor:default;">
-            <strong>6. Inner Witness (Atman / Brahman)</strong>
-            <div class="tiny-muted">Invariant across all peeled layers (${labState.peeledKoshas.length}/5 peeled)</div>
+            <strong>${escapeHtml(l2.witnessTitle)}</strong>
+            <div class="tiny-muted">${escapeHtml(l2.witnessSubPrefix)} (${labState.peeledKoshas.length}/5 ${escapeHtml(l2.witnessSubSuffix)})</div>
           </div>
           <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
-            <button id="peelNextBtn" class="primary-btn small">Peel Next Outer Layer</button>
-            <button id="resetPeelBtn" class="secondary-btn small">Reset Layers</button>
+            <button id="peelNextBtn" class="primary-btn small">${escapeHtml(l2.peelNextBtn)}</button>
+            <button id="resetPeelBtn" class="secondary-btn small">${escapeHtml(l2.resetBtn)}</button>
           </div>
         </div>
 
@@ -1080,19 +1161,19 @@
           <div class="card" style="background:var(--bg-subtle);">
             <span class="badge primary">${escapeHtml(currentK.guna)}</span>
             <h4 style="margin:0.4rem 0;">${escapeHtml(currentK.name)}</h4>
-            <p style="margin:0.35rem 0;"><strong>Function (Swaroopa):</strong> ${escapeHtml(currentK.role)}</p>
-            <p style="margin:0.35rem 0;"><strong>Why It Isn't the Self (Nishedha):</strong> ${escapeHtml(currentK.negation)}</p>
+            <p style="margin:0.35rem 0;"><strong>${escapeHtml(l2.funcLabel)}</strong> ${escapeHtml(currentK.role)}</p>
+            <p style="margin:0.35rem 0;"><strong>${escapeHtml(l2.negLabel)}</strong> ${escapeHtml(currentK.negation)}</p>
             <button class="secondary-btn small" data-toggle-peel="${currentK.id}">
-              ${labState.peeledKoshas.includes(currentK.id) ? "Restore This Sheath" : "Peel / Negate This Sheath"}
+              ${escapeHtml(labState.peeledKoshas.includes(currentK.id) ? l2.restoreBtn : l2.peelThisBtn)}
             </button>
           </div>
 
           <div class="card">
-            <h4 style="margin-bottom:0.4rem;">"Which Kosha Is Speaking?" — Everyday Thought Classifier</h4>
+            <h4 style="margin-bottom:0.4rem;">${escapeHtml(l2.thoughtTitle)}</h4>
             <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.8rem;">
               ${thoughts.map((t, i) => `
                 <button class="chapter-pill ${labState.selectedThoughtIdx === i ? "active" : ""}" data-pick-thought="${i}">
-                  Thought #${i + 1}
+                  ${escapeHtml(l2.thoughtPrefix)}${i + 1}
                 </button>
               `).join("")}
             </div>
@@ -1108,56 +1189,43 @@
   }
 
   function renderCosmoLab() {
-    const elements = {
-      space: { name: "Space (Aakaasha)", svg: "Sound", skg: "None (first element)", guna: "Max Sattwa, Min Tamas", organ: "Ear / Speech", colors: ["#0f766e", "#2563eb", "#dc2626", "#0284c7", "#ca8a04"] },
-      air: { name: "Air (Vaayu)", svg: "Touch", skg: "Sound", guna: "High Sattwa, Growing Rajas", organ: "Skin / Hands", colors: ["#2563eb", "#0f766e", "#dc2626", "#0284c7", "#ca8a04"] },
-      fire: { name: "Fire (Agni / Tejas)", svg: "Form / Colour", skg: "Sound + Touch", guna: "Max Rajas", organ: "Eye / Feet", colors: ["#dc2626", "#0f766e", "#2563eb", "#0284c7", "#ca8a04"] },
-      water: { name: "Water (Apas / Jalam)", svg: "Taste", skg: "Sound + Touch + Form", guna: "Increasing Tamas", organ: "Tongue / Genitals", colors: ["#0284c7", "#0f766e", "#2563eb", "#dc2626", "#ca8a04"] },
-      earth: { name: "Earth (Prithvee)", svg: "Smell", skg: "Sound + Touch + Form + Taste", guna: "Max Tamas, Min Sattwa", organ: "Nose / Excretion", colors: ["#ca8a04", "#0f766e", "#2563eb", "#dc2626", "#0284c7"] }
-    };
+    const l3 = getUi().labs.lab3;
+    const elements = l3.elements;
     const elKeys = Object.keys(elements);
     const curEl = elements[labState.pancheeElement] || elements.space;
     const otherEls = elKeys.filter(k => k !== labState.pancheeElement);
-
-    const canvasStages = [
-      { stage: 1, label: "1. Clean White Cloth (Dhautah)", vedanta: "Pure Brahman / Chit", desc: "Unconditioned, spotless, unaffected Consciousness before any overlay." },
-      { stage: 2, label: "2. Starched Cloth (Ghattitah)", vedanta: "Antaryami / Ishwara", desc: "Brahman associated with Maya—stiffened and ready as the causal blueprint of cosmic law." },
-      { stage: 3, label: "3. Charcoal/Pencil Sketch (Laanchhitah)", vedanta: "Sootraatmaa / Hiranyagarbha", desc: "The subtle cosmic mind (Tanmatras & Linga Sharira) outlining all potential forms." },
-      { stage: 4, label: "4. Painted Colours (Ranjitah)", vedanta: "Virat (Gross World)", desc: "Quintuplicated gross elements creating visible bodies—stars, oceans, mountains, humans." },
-      { stage: 5, label: "5. Painted Clothes on Humans (Vastraah)", vedanta: "Jeeva / Chidaabhaasa", desc: "Reflected consciousness inside human intellects (not rocks/mountains) creating individual agency." },
-      { stage: 6, label: "6. Changing Hues on Clothes (Varnaah)", vedanta: "Samsara (Karma & Fortune)", desc: "Ever-shifting joys, sorrows, praise, and blame—mistaken by the painted figure for its true nature." }
-    ];
+    const canvasStages = l3.canvasStages;
     const curStage = canvasStages[labState.canvasStage - 1];
 
     return `
-      <h3>Lab 3: Consciousness Architecture, Painted Canvas &amp; <em>Pancheekarana</em></h3>
+      <h3>${escapeHtml(l3.title)}</h3>
       <div class="tab-bar">
-        <button class="tab-btn ${labState.cosmoTab === "fourfold" ? "active" : ""}" data-cosmo-tab="fourfold">Fourfold Consciousness (Book 6.1)</button>
-        <button class="tab-btn ${labState.cosmoTab === "canvas" ? "active" : ""}" data-cosmo-tab="canvas">6-Stage Painted Canvas (Book 6.1)</button>
-        <button class="tab-btn ${labState.cosmoTab === "panchee" ? "active" : ""}" data-cosmo-tab="panchee">Pancheekarana 5-into-5 Mixer (Books 1 &amp; 2)</button>
+        <button class="tab-btn ${labState.cosmoTab === "fourfold" ? "active" : ""}" data-cosmo-tab="fourfold">${escapeHtml(l3.tabFourfold)}</button>
+        <button class="tab-btn ${labState.cosmoTab === "canvas" ? "active" : ""}" data-cosmo-tab="canvas">${escapeHtml(l3.tabCanvas)}</button>
+        <button class="tab-btn ${labState.cosmoTab === "panchee" ? "active" : ""}" data-cosmo-tab="panchee">${escapeHtml(l3.tabPanchee)}</button>
       </div>
 
       ${labState.cosmoTab === "fourfold" ? `
-        <p class="muted">Verse 6.18 &amp; Book 1's Samashti/Vyashti chart map macrocosm and microcosm symmetrically via Space &amp; Reflection:</p>
+        <p class="muted">${escapeHtml(l3.fourfoldDesc)}</p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Standpoint</th>
-                <th>Macrocosm (Samashti / "That")</th>
-                <th>Microcosm (Vyashti / "Thou")</th>
+                <th>${escapeHtml(l3.thStandpoint)}</th>
+                <th>${escapeHtml(l3.thMacro)}</th>
+                <th>${escapeHtml(l3.thMicro)}</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Unconditioned Essence (Lakshyaartha)</strong></td>
-                <td><strong>Brahman</strong> ↔ <em>Maha-akasha</em> (Infinite Sky)<div class="tiny-muted">No Upadhi; pure Sat-Chit-Ananda</div></td>
-                <td><strong>Kootastha</strong> ↔ <em>Ghata-akasha</em> (Pot-Space)<div class="tiny-muted">Unchanging anvil witnessing body/mind</div></td>
+                <td><strong>${escapeHtml(l3.rowUncond)}</strong></td>
+                <td><strong>${escapeHtml(l3.macroUncondTitle)}</strong><div class="tiny-muted">${escapeHtml(l3.macroUncondSub)}</div></td>
+                <td><strong>${escapeHtml(l3.microUncondTitle)}</strong><div class="tiny-muted">${escapeHtml(l3.microUncondSub)}</div></td>
               </tr>
               <tr>
-                <td><strong>Conditioned Appearance (Vaachyaartha)</strong></td>
-                <td><strong>Ishwara</strong> ↔ <em>Megha-akasha</em> (Sky in Cloud Droplets)<div class="tiny-muted">Upadhi: Pure Maya (Causal; Hiranyagarbha subtle; Virat gross)</div></td>
-                <td><strong>Jeeva</strong> ↔ <em>Jala-akasha</em> (Sky in Pot Water)<div class="tiny-muted">Upadhi: Avidya + Intellect (Prajna causal; Taijasa subtle; Vishwa gross)</div></td>
+                <td><strong>${escapeHtml(l3.rowCond)}</strong></td>
+                <td><strong>${escapeHtml(l3.macroCondTitle)}</strong><div class="tiny-muted">${escapeHtml(l3.macroCondSub)}</div></td>
+                <td><strong>${escapeHtml(l3.microCondTitle)}</strong><div class="tiny-muted">${escapeHtml(l3.microCondSub)}</div></td>
               </tr>
             </tbody>
           </table>
@@ -1165,40 +1233,40 @@
       ` : ""}
 
       ${labState.cosmoTab === "canvas" ? `
-        <p class="muted">Drag through the 6 stages of <em>Chitra Deepa</em> (vv. 6.1–6.9) to see how one white cloth appears as a whole world of drama:</p>
+        <p class="muted">${escapeHtml(l3.canvasDesc)}</p>
         <div class="state-btn-row">
           ${canvasStages.map(s => `
-            <button class="state-toggle ${labState.canvasStage === s.stage ? "active" : ""}" data-canvas-stage="${s.stage}">Stage ${s.stage}</button>
+            <button class="state-toggle ${labState.canvasStage === s.stage ? "active" : ""}" data-canvas-stage="${s.stage}">${escapeHtml(l3.stageLabel)} ${s.stage}</button>
           `).join("")}
         </div>
         <div class="card" style="background:var(--bg-subtle);">
-          <span class="badge primary">Stage ${curStage.stage} of 6</span>
+          <span class="badge primary">${escapeHtml(l3.stageLabel)} ${curStage.stage} ${escapeHtml(l3.stageOf)}</span>
           <h4 style="margin:0.4rem 0;">${escapeHtml(curStage.label)} → <span style="color:var(--teal);">${escapeHtml(curStage.vedanta)}</span></h4>
           <p style="margin:0;">${escapeHtml(curStage.desc)}</p>
         </div>
       ` : ""}
 
       ${labState.cosmoTab === "panchee" ? `
-        <p class="muted">Select a Gross Element (v. 1.27) to inspect its 50% + 4×12.5% subtle-element recipe and inherited properties:</p>
+        <p class="muted">${escapeHtml(l3.pancheeDesc)}</p>
         <div class="state-btn-row">
           ${elKeys.map(k => `
             <button class="state-toggle ${labState.pancheeElement === k ? "active" : ""}" data-panchee-el="${k}">${escapeHtml(elements[k].name)}</button>
           `).join("")}
         </div>
         <div class="ratio-bar">
-          <div class="ratio-seg" style="width:50%; background:${curEl.colors[0]};">50% ${escapeHtml(labState.pancheeElement.toUpperCase())}</div>
+          <div class="ratio-seg" style="width:50%; background:${curEl.colors[0]};">50% ${escapeHtml(curEl.short)}</div>
           ${otherEls.map((ok, i) => `
-            <div class="ratio-seg" style="width:12.5%; background:${curEl.colors[i + 1]};">12.5% ${escapeHtml(ok)}</div>
+            <div class="ratio-seg" style="width:12.5%; background:${curEl.colors[i + 1]};">12.5% ${escapeHtml(elements[ok].short)}</div>
           `).join("")}
         </div>
         <div class="grid-2" style="margin-top:0.8rem;">
           <div class="card" style="background:var(--bg-subtle);">
-            <div><strong>Unique Property (Swa-Visesha Guna):</strong> ${escapeHtml(curEl.svg)}</div>
-            <div><strong>Inherited Properties (Swa-Karana):</strong> ${escapeHtml(curEl.skg)}</div>
+            <div><strong>${escapeHtml(l3.lblSvg)}</strong> ${escapeHtml(curEl.svg)}</div>
+            <div><strong>${escapeHtml(l3.lblSkg)}</strong> ${escapeHtml(curEl.skg)}</div>
           </div>
           <div class="card" style="background:var(--bg-subtle);">
-            <div><strong>Guna Profile:</strong> ${escapeHtml(curEl.guna)}</div>
-            <div><strong>Linked Faculties:</strong> ${escapeHtml(curEl.organ)}</div>
+            <div><strong>${escapeHtml(l3.lblGuna)}</strong> ${escapeHtml(curEl.guna)}</div>
+            <div><strong>${escapeHtml(l3.lblOrgan)}</strong> ${escapeHtml(curEl.organ)}</div>
           </div>
         </div>
       ` : ""}
@@ -1206,50 +1274,13 @@
   }
 
   function renderMahavakyaLab() {
-    const mvs = [
-      {
-        title: "1. Prajnanam Brahma",
-        veda: "Rig Veda • Aitareya Upanishad (vv. 5.1–5.2)",
-        type: "Lakshana Vakya (Definition)",
-        literal: "'Prajnanam' = ordinary mental information/sensory acts; 'Brahma' = giant distant Creator.",
-        strip: "Reject sensory instruments and individual ego (Visheshana); treat body-mind as an external limiter (Upadhi like a pot around space).",
-        implied: "The invariant knowing Awareness (Sakshi) behind seeing, hearing, smelling, speaking, and tasting is identical across all beings.",
-        text33Note: "Text 33 distinguishes body consciousness, ego, and group consciousness ('I am an Indian / male') from limitless Brahman."
-      },
-      {
-        title: "2. Aham Brahmasmi",
-        veda: "Yajur Veda • Brihadaranyaka Upanishad (vv. 5.3–5.4)",
-        type: "Anubhava Vakya (Experience)",
-        literal: "'I (this fragile, mortal body-ego) am the Infinite Creator!' — absurd or blasphemous literally.",
-        strip: "Drop the superficial body-mind ego ('Aham Jeevosmi') and trace 'Aham' to the witnessing intellect-illuminator.",
-        implied: "My innermost subjective Awareness ('I') shares the exact same non-dual essence as infinite Reality ('Asmi').",
-        text33Note: "Book 5 warns against 'Jnatritva Bhava' (ego boasting 'I know Brahman!'), while Text 33 notes even Witness-thought is temporary."
-      },
-      {
-        title: "3. Tat Twam Asi",
-        veda: "Sama Veda • Chandogya Upanishad (vv. 5.5–5.6)",
-        type: "Upadesha Vakya (Instruction)",
-        literal: "'That' (omniscient, cosmic Ishwara in Maya) = 'Thou' (ignorant, tiny Jiva in Avidya) — 'David = Goliath!'",
-        strip: "Apply Bhaaga-Tyaaga / Jahad-Ajahal Lakshana (like 'This is that Devadatta'): drop conflicting Upadhis of Maya and Avidya.",
-        implied: "What remains on both sides of 'Asi' ('art') is one indivisible Sat-Chit-Ananda (`1 + 0 = 1`).",
-        text33Note: "Text 33 stresses 'That' cannot mean a sectarian God of a 'chosen race, community, or clan.'"
-      },
-      {
-        title: "4. Ayam Atma Brahman",
-        veda: "Atharva Veda • Mandukya Upanishad (vv. 5.7–5.8)",
-        type: "Anusandhana Vakya (Self-Discovery)",
-        literal: "'This' (perceived ego-body object) is the entire visible universe.",
-        strip: "Look past the sheaths (from ego down to body) and past cosmic labels (Virat/Hiranyagarbha/Ishwara).",
-        implied: "Self-shining (Swaprakasha), directly known (Aparoksha) innermost Awareness is the single essence of the visible world.",
-        text33Note: "Book 5 maps all 4 Mandukya Padas onto A-U-M + Silence (Amaatra) and explains why all 6 Pramanas are indirect compared to Aparoksha."
-      }
-    ];
-
+    const l4 = getUi().labs.lab4;
+    const mvs = l4.mvs;
     const mv = mvs[labState.mahavakyaIdx];
 
     return `
-      <h3>Lab 4: The Mahavakya &amp; <em>Bhaaga-Tyaaga Lakshana</em> Analyzer</h3>
-      <p class="muted">Compare all four Mahavakyas across Books 1, 5, and Text 33 by stepping through literal, stripped, and implied meanings.</p>
+      <h3>${escapeHtml(l4.title)}</h3>
+      <p class="muted">${escapeHtml(l4.desc)}</p>
 
       <div class="state-btn-row">
         ${mvs.map((m, i) => `
@@ -1264,68 +1295,43 @@
         </div>
 
         <div class="tab-bar">
-          <button class="tab-btn ${labState.mahavakyaStep === 1 ? "active" : ""}" data-mv-step="1">Step 1: Literal Contradiction (Vaachyaartha)</button>
-          <button class="tab-btn ${labState.mahavakyaStep === 2 ? "active" : ""}" data-mv-step="2">Step 2: Strip Upadhis (Bhaaga-Tyaaga)</button>
-          <button class="tab-btn ${labState.mahavakyaStep === 3 ? "active" : ""}" data-mv-step="3">Step 3: Implied Identity (Lakshyaartha)</button>
+          <button class="tab-btn ${labState.mahavakyaStep === 1 ? "active" : ""}" data-mv-step="1">${escapeHtml(l4.step1Tab)}</button>
+          <button class="tab-btn ${labState.mahavakyaStep === 2 ? "active" : ""}" data-mv-step="2">${escapeHtml(l4.step2Tab)}</button>
+          <button class="tab-btn ${labState.mahavakyaStep === 3 ? "active" : ""}" data-mv-step="3">${escapeHtml(l4.step3Tab)}</button>
         </div>
 
         <div style="min-height:85px; font-size:0.96rem;">
-          ${labState.mahavakyaStep === 1 ? `<p><strong>Literal Conflict:</strong> ${escapeHtml(mv.literal)}</p>` : ""}
-          ${labState.mahavakyaStep === 2 ? `<p><strong>Semantic Surgery:</strong> ${escapeHtml(mv.strip)}</p>` : ""}
-          ${labState.mahavakyaStep === 3 ? `<p><strong>Direct Implication:</strong> ${escapeHtml(mv.implied)}</p>` : ""}
+          ${labState.mahavakyaStep === 1 ? `<p><strong>${escapeHtml(l4.step1Label)}</strong> ${escapeHtml(mv.literal)}</p>` : ""}
+          ${labState.mahavakyaStep === 2 ? `<p><strong>${escapeHtml(l4.step2Label)}</strong> ${escapeHtml(mv.strip)}</p>` : ""}
+          ${labState.mahavakyaStep === 3 ? `<p><strong>${escapeHtml(l4.step3Label)}</strong> ${escapeHtml(mv.implied)}</p>` : ""}
         </div>
 
         <div style="margin-top:0.8rem; padding-top:0.8rem; border-top:1px solid var(--border); font-size:0.86rem;">
-          <strong>Text 33 (2013) vs. Book 5 (2018) Nuance:</strong> ${escapeHtml(mv.text33Note)}
+          <strong>${escapeHtml(l4.nuanceLabel)}</strong> ${escapeHtml(mv.text33Note)}
         </div>
       </div>
     `;
   }
 
   function renderDoshaLab() {
-    const doshas = [
-      {
-        name: "1. Aatmaa-Aashraya (Self-Dependence)",
-        logic: "Attribute V1 rests on a substrate whose defining attribute is V1 itself (V1 → V1).",
-        football: "One player arrives alone and passes the ball from his right foot to his left foot.",
-        svg: `<circle cx="160" cy="80" r="24" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/><text x="160" y="85" text-anchor="middle" fill="currentColor" font-weight="700">V1</text><path d="M 180 65 C 225 20, 225 140, 180 95" fill="none" stroke="var(--rose)" stroke-width="2.5" marker-end="url(#arr)"/>`
-      },
-      {
-        name: "2. Anyonya-Aashraya (Mutual Dependence)",
-        logic: "V1 depends on substrate with V2, while V2 depends on substrate with V1 (V1 ↔ V2).",
-        football: "Two players pass the ball back and forth to each other with no independent ground.",
-        svg: `<circle cx="95" cy="80" r="22" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/><text x="95" y="85" text-anchor="middle" fill="currentColor" font-weight="700">V1</text><circle cx="225" cy="80" r="22" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/><text x="225" y="85" text-anchor="middle" fill="currentColor" font-weight="700">V2</text><path d="M 118 70 L 200 70" stroke="var(--rose)" stroke-width="2.5"/><path d="M 200 90 L 118 90" stroke="var(--rose)" stroke-width="2.5"/>`
-      },
-      {
-        name: "3. Chakraka Dosha (Circularity)",
-        logic: "V1 rests on V2, V2 rests on V3, and V3 loops back to V1—a closed ring of dependencies.",
-        football: "Three or more players stand in a triangle/hexagon passing the ball in a fixed loop.",
-        svg: `<circle cx="160" cy="30" r="20" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/><text x="160" y="35" text-anchor="middle" fill="currentColor" font-weight="700">V1</text><circle cx="90" cy="125" r="20" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/><text x="90" y="130" text-anchor="middle" fill="currentColor" font-weight="700">V2</text><circle cx="230" cy="125" r="20" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/><text x="230" y="130" text-anchor="middle" fill="currentColor" font-weight="700">V3</text><line x1="145" y1="45" x2="102" y2="107" stroke="var(--rose)" stroke-width="2.5"/><line x1="112" y1="125" x2="208" y2="125" stroke="var(--rose)" stroke-width="2.5"/><line x1="218" y1="107" x2="175" y2="45" stroke="var(--rose)" stroke-width="2.5"/>`
-      },
-      {
-        name: "4. Anavasthaa Dosha (Infinite Regress)",
-        logic: "Every attribute needs a new distinct substrate attribute ad infinitum (V1 → V2 → V3 → ... → Vn).",
-        football: "An infinite line of players passing the ball onward forever—it never reaches a foundation.",
-        svg: `<circle cx="40" cy="80" r="16" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/><text x="40" y="85" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">V1</text><circle cx="105" cy="80" r="16" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/><text x="105" y="85" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">V2</text><circle cx="170" cy="80" r="16" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/><text x="170" y="85" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">V3</text><circle cx="275" cy="80" r="16" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/><text x="275" y="85" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Vn</text><line x1="56" y1="80" x2="88" y2="80" stroke="var(--rose)" stroke-width="2"/><line x1="121" y1="80" x2="153" y2="80" stroke="var(--rose)" stroke-width="2"/><line x1="188" y1="80" x2="257" y2="80" stroke="var(--rose)" stroke-width="2" stroke-dasharray="5,4"/>`
-      }
+    const l5 = getUi().labs.lab5;
+    const svgs = [
+      `<circle cx="160" cy="80" r="24" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/><text x="160" y="85" text-anchor="middle" fill="currentColor" font-weight="700">V1</text><path d="M 180 65 C 225 20, 225 140, 180 95" fill="none" stroke="var(--rose)" stroke-width="2.5" marker-end="url(#arr)"/>`,
+      `<circle cx="95" cy="80" r="22" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/><text x="95" y="85" text-anchor="middle" fill="currentColor" font-weight="700">V1</text><circle cx="225" cy="80" r="22" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/><text x="225" y="85" text-anchor="middle" fill="currentColor" font-weight="700">V2</text><path d="M 118 70 L 200 70" stroke="var(--rose)" stroke-width="2.5"/><path d="M 200 90 L 118 90" stroke="var(--rose)" stroke-width="2.5"/>`,
+      `<circle cx="160" cy="30" r="20" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/><text x="160" y="35" text-anchor="middle" fill="currentColor" font-weight="700">V1</text><circle cx="90" cy="125" r="20" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/><text x="90" y="130" text-anchor="middle" fill="currentColor" font-weight="700">V2</text><circle cx="230" cy="125" r="20" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/><text x="230" y="130" text-anchor="middle" fill="currentColor" font-weight="700">V3</text><line x1="145" y1="45" x2="102" y2="107" stroke="var(--rose)" stroke-width="2.5"/><line x1="112" y1="125" x2="208" y2="125" stroke="var(--rose)" stroke-width="2.5"/><line x1="218" y1="107" x2="175" y2="45" stroke="var(--rose)" stroke-width="2.5"/>`,
+      `<circle cx="40" cy="80" r="16" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/><text x="40" y="85" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">V1</text><circle cx="105" cy="80" r="16" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/><text x="105" y="85" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">V2</text><circle cx="170" cy="80" r="16" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/><text x="170" y="85" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">V3</text><circle cx="275" cy="80" r="16" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/><text x="275" y="85" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Vn</text><line x1="56" y1="80" x2="88" y2="80" stroke="var(--rose)" stroke-width="2"/><line x1="121" y1="80" x2="153" y2="80" stroke="var(--rose)" stroke-width="2"/><line x1="188" y1="80" x2="257" y2="80" stroke="var(--rose)" stroke-width="2" stroke-dasharray="5,4"/>`
     ];
 
-    const debates = [
-      { mode: "VAADA (Sattwic — Truth-Seeking)", desc: "Both speakers hold open minds ('Tattwa Bubhutsu Katha') and collaboratively test ideas to discover what is true—nobody tries to 'win' for ego." },
-      { mode: "JALPA (Rajasic — Competitive Victory)", desc: "Both speakers come with pre-decided camps and argue solely to defeat the rival and defend their own faction ('Vijigeeshu Katha')." },
-      { mode: "VITHANDA (Tamasic — Purely Destructive)", desc: "A debater presents no constructive thesis of their own and seeks only to tear down the other's position—like the critic in v. 1.49." }
-    ];
-
-    const d = doshas[labState.doshaIdx];
-    const deb = debates[labState.debateIdx];
+    const d = l5.doshaMeta[labState.doshaIdx];
+    const deb = l5.debates[labState.debateIdx];
 
     return `
-      <h3>Lab 5: The Four Logical Fallacies (v. 1.50) &amp; Debate Ethics</h3>
-      <p class="muted">Explore Vidyaranya's famous regress argument ('the most difficult verse in Panchadashee') and Book 1's 3 modes of philosophical debate (<em>Katha</em>).</p>
+      <h3>${escapeHtml(l5.title)}</h3>
+      <p class="muted">${escapeHtml(l5.desc)}</p>
 
       <div class="state-btn-row">
-        ${doshas.map((item, i) => `
-          <button class="state-toggle ${labState.doshaIdx === i ? "active" : ""}" data-dosha-idx="${i}">${escapeHtml(item.name.split(" (")[0])}</button>
+        ${l5.doshaMeta.map((item, i) => `
+          <button class="state-toggle ${labState.doshaIdx === i ? "active" : ""}" data-dosha-idx="${i}">${escapeHtml(item.short)}</button>
         `).join("")}
       </div>
 
@@ -1337,21 +1343,21 @@
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rose)"/>
               </marker>
             </defs>
-            ${d.svg}
+            ${svgs[labState.doshaIdx]}
           </svg>
         </div>
         <div class="card" style="background:var(--bg-subtle);">
           <h4 style="margin-bottom:0.4rem;">${escapeHtml(d.name)}</h4>
-          <p><strong>Formal Structure:</strong> ${escapeHtml(d.logic)}</p>
-          <p style="margin:0;"><strong>Football Training Analogy:</strong> ${escapeHtml(d.football)}</p>
+          <p><strong>${escapeHtml(l5.logicLabel)}</strong> ${escapeHtml(d.logic)}</p>
+          <p style="margin:0;"><strong>${escapeHtml(l5.footballLabel)}</strong> ${escapeHtml(d.football)}</p>
         </div>
       </div>
 
       <div class="card" style="margin-top:1rem;">
-        <h4>Debate Mode Classifier (<em>Katha</em>, Book 1 pp. 65–66)</h4>
+        <h4>${escapeHtml(l5.debateTitle)}</h4>
         <div class="state-btn-row">
-          ${debates.map((db, i) => `
-            <button class="chapter-pill ${labState.debateIdx === i ? "active" : ""}" data-debate-idx="${i}">${escapeHtml(db.mode.split(" (")[0])}</button>
+          ${l5.debates.map((db, i) => `
+            <button class="chapter-pill ${labState.debateIdx === i ? "active" : ""}" data-debate-idx="${i}">${escapeHtml(db.short)}</button>
           `).join("")}
         </div>
         <p style="margin:0;"><strong>${escapeHtml(deb.mode)}:</strong> ${escapeHtml(deb.desc)}</p>
@@ -1361,18 +1367,21 @@
 
   // ==================== VIEW 4: MODERN RELEVANCE MATRIX ====================
   function renderModern() {
+    const lang = getLang();
+    const mUi = getUi().modern;
     const domains = [
-      { id: "all", label: "All Domains" },
-      { id: "science", label: "Science & Philosophy of Mind" },
-      { id: "psychology", label: "Psychology & Wellbeing" },
-      { id: "ethics", label: "Ethics, Ecology & Society" }
+      { id: "all", label: mUi.domains.all },
+      { id: "science", label: mUi.domains.science },
+      { id: "psychology", label: mUi.domains.psychology },
+      { id: "ethics", label: mUi.domains.ethics }
     ];
 
     const cards = [];
-    DATA.chapters.forEach(ch => {
-      cards.push({ domain: "science", book: ch.number, chapterId: ch.id, title: `${ch.title} — Mind & Epistemology`, body: ch.modernContext.science });
-      cards.push({ domain: "psychology", book: ch.number, chapterId: ch.id, title: `${ch.title} — Psychology & Habits`, body: ch.modernContext.psychology });
-      cards.push({ domain: "ethics", book: ch.number, chapterId: ch.id, title: `${ch.title} — Ethics & Society`, body: ch.modernContext.ethics });
+    DATA.chapters.forEach(baseCh => {
+      const ch = getLocalizedChapter(baseCh, lang);
+      cards.push({ domain: "science", book: ch.number, chapterId: ch.id, title: `${ch.title} — ${mUi.suffixes.science}`, body: ch.modernContext.science });
+      cards.push({ domain: "psychology", book: ch.number, chapterId: ch.id, title: `${ch.title} — ${mUi.suffixes.psychology}`, body: ch.modernContext.psychology });
+      cards.push({ domain: "ethics", book: ch.number, chapterId: ch.id, title: `${ch.title} — ${mUi.suffixes.ethics}`, body: ch.modernContext.ethics });
     });
 
     const filtered = state.modernFilter === "all" ? cards : cards.filter(c => c.domain === state.modernFilter);
@@ -1380,8 +1389,8 @@
     return `
       <div class="section-header" style="margin-top:0;">
         <div>
-          <h2>Modern Relevance Matrix</h2>
-          <p class="muted">How classical Advaita insights translate into cognitive science, clinical/behavioral psychology, and contemporary ethics.</p>
+          <h2>${escapeHtml(mUi.title)}</h2>
+          <p class="muted">${escapeHtml(mUi.subtitle)}</p>
         </div>
       </div>
 
@@ -1395,13 +1404,13 @@
         ${filtered.map(item => `
           <div class="card" style="display:flex; flex-direction:column; gap:0.5rem;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="badge ${item.domain === "science" ? "indigo" : item.domain === "psychology" ? "teal" : "primary"}">${escapeHtml(item.domain.toUpperCase())}</span>
+              <span class="badge ${item.domain === "science" ? "indigo" : item.domain === "psychology" ? "teal" : "primary"}">${escapeHtml(mUi.domainBadges[item.domain] || item.domain.toUpperCase())}</span>
               <span class="tiny-muted">${escapeHtml(item.book)}</span>
             </div>
             <h4 style="margin:0;">${escapeHtml(item.title)}</h4>
             <p style="margin:0; font-size:0.9rem;">${escapeHtml(item.body)}</p>
             <div style="margin-top:auto; padding-top:0.35rem;">
-              <button class="text-link-btn" data-go-chapter="${item.chapterId}">Explore in ${escapeHtml(item.book)} →</button>
+              <button class="text-link-btn" data-go-chapter="${item.chapterId}">${escapeHtml(mUi.explorePrefix)} ${escapeHtml(item.book)} →</button>
             </div>
           </div>
         `).join("")}
@@ -1411,7 +1420,9 @@
 
   // ==================== VIEW 5: CRITICAL ANALYSIS ====================
   function renderCritiques() {
-    const cats = DATA.critiques.categories;
+    const cUi = getUi().critiques;
+    const critData = getLocalizedCritiques();
+    const cats = critData.categories;
     const query = (state.critiqueSearch || "").trim().toLowerCase();
 
     const visibleCats = cats
@@ -1423,6 +1434,7 @@
           return (
             it.citation.toLowerCase().includes(query) ||
             it.claim.toLowerCase().includes(query) ||
+            it.traditionalContext.toLowerCase().includes(query) ||
             it.modernCritique.toLowerCase().includes(query)
           );
         })
@@ -1432,20 +1444,20 @@
     return `
       <div class="section-header" style="margin-top:0;">
         <div>
-          <h2>Critical Analysis &amp; Questionable Teachings</h2>
-          <p class="muted">${escapeHtml(DATA.critiques.intro)}</p>
+          <h2>${escapeHtml(cUi.title)}</h2>
+          <p class="muted">${escapeHtml(critData.intro)}</p>
         </div>
       </div>
 
       <div class="filter-bar">
-        <input id="critiqueSearchInput" class="input-field" type="search" placeholder="Search citations, claims, caste, gender, Buddhism, science..." value="${escapeHtml(state.critiqueSearch)}" />
+        <input id="critiqueSearchInput" class="input-field" type="search" placeholder="${escapeHtml(cUi.searchPlaceholder)}" value="${escapeHtml(state.critiqueSearch)}" />
         <select id="critiqueCatSelect" class="select-field" aria-label="Filter Critique Category">
-          <option value="all" ${state.critiqueCategory === "all" ? "selected" : ""}>All 6 Critique Categories</option>
+          <option value="all" ${state.critiqueCategory === "all" ? "selected" : ""}>${escapeHtml(cUi.allCategories)}</option>
           ${cats.map(c => `<option value="${c.id}" ${state.critiqueCategory === c.id ? "selected" : ""}>${escapeHtml(c.title)}</option>`).join("")}
         </select>
       </div>
 
-      ${visibleCats.length === 0 ? `<div class="card"><p class="muted">No matching critical entries found. Try clearing your filter.</p></div>` : ""}
+      ${visibleCats.length === 0 ? `<div class="card"><p class="muted">${escapeHtml(cUi.emptyMsg)}</p></div>` : ""}
 
       ${visibleCats.map(cat => `
         <div style="margin-bottom:1.6rem;">
@@ -1461,9 +1473,9 @@
                 <div style="margin-bottom:0.45rem;">
                   <span class="badge primary">${escapeHtml(it.citation)}</span>
                 </div>
-                <p style="margin:0.3rem 0;"><strong>Observed Claim / Passage:</strong> ${escapeHtml(it.claim)}</p>
-                <p style="margin:0.3rem 0; font-size:0.88rem; color:var(--text-muted);"><strong>Traditional Rationale:</strong> ${escapeHtml(it.traditionalContext)}</p>
-                <p style="margin:0.35rem 0 0; font-size:0.9rem;"><strong>Critical Assessment:</strong> ${escapeHtml(it.modernCritique)}</p>
+                <p style="margin:0.3rem 0;"><strong>${escapeHtml(cUi.claimLabel)}</strong> ${escapeHtml(it.claim)}</p>
+                <p style="margin:0.3rem 0; font-size:0.88rem; color:var(--text-muted);"><strong>${escapeHtml(cUi.tradLabel)}</strong> ${escapeHtml(it.traditionalContext)}</p>
+                <p style="margin:0.35rem 0 0; font-size:0.9rem;"><strong>${escapeHtml(cUi.critLabel)}</strong> ${escapeHtml(it.modernCritique)}</p>
               </div>
             `).join("")}
           </div>
@@ -1474,7 +1486,8 @@
 
   // ==================== VIEW 6: GLOSSARY, FLASHCARDS & QUIZ ====================
   function renderPractice() {
-    const cards = DATA.glossary;
+    const pUi = getUi().practice;
+    const cards = getLocalizedGlossary();
     const card = cards[state.cardIndex % cards.length];
     const isKnown = state.knownCards.includes(card.term);
 
@@ -1487,26 +1500,27 @@
       g.detail.toLowerCase().includes(gQuery)
     );
 
-    const quizCats = ["All", "Core Philosophy", "Modern & Psychological", "Critical Thinking", "Corpus Navigation"];
+    const quizCatKeys = ["All", "Core Philosophy", "Modern & Psychological", "Critical Thinking", "Corpus Navigation"];
+    const allQuizzes = getLocalizedQuizzes();
     const filteredQuizzes = state.quizFilter === "All"
-      ? DATA.quizzes
-      : DATA.quizzes.filter(q => q.category === state.quizFilter);
+      ? allQuizzes
+      : allQuizzes.filter(q => (q.canonicalCategory || q.category) === state.quizFilter);
 
-    const rightCount = DATA.quizzes.filter(q => state.quizAnswers[q.id] === q.correct).length;
+    const rightCount = allQuizzes.filter(q => state.quizAnswers[q.id] === q.correct).length;
 
     return `
       <div class="section-header" style="margin-top:0;">
         <div>
-          <h2>Sanskrit Flashcards, Glossary &amp; Adaptive Quiz</h2>
-          <p class="muted">Drill key terms in Roman and Devanagari across all 8 source documents and test conceptual, modern, and critical mastery.</p>
+          <h2>${escapeHtml(pUi.title)}</h2>
+          <p class="muted">${escapeHtml(pUi.subtitle)}</p>
         </div>
       </div>
 
       <div class="grid-2" style="margin-bottom:1.5rem;">
         <div>
-          <h3>Active Recall Flashcards (${state.knownCards.length}/${cards.length} Mastered)</h3>
+          <h3>${escapeHtml(pUi.cardsHeadingPrefix)} (${state.knownCards.length}/${cards.length} ${escapeHtml(pUi.masteredWord)})</h3>
           <div class="flashcard" id="flashcardBox" role="button" tabindex="0" aria-label="Flip flashcard">
-            <span class="badge primary" style="margin-bottom:0.6rem;">${escapeHtml(card.book)} • ${state.cardFlipped ? "Definition" : "Click to Reveal"}</span>
+            <span class="badge primary" style="margin-bottom:0.6rem;">${escapeHtml(card.book)} • ${escapeHtml(state.cardFlipped ? pUi.badgeDef : pUi.badgeReveal)}</span>
             ${!state.cardFlipped ? `
               <h2 class="dev-explicit" style="margin:0.2rem 0;">${escapeHtml(card.term)}</h2>
               <div class="sanskrit-dev" style="margin:0.1rem 0 0.45rem; font-size:1.18rem;">${escapeHtml(card.devanagari || "")}</div>
@@ -1518,21 +1532,21 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-top:0.7rem;">
             <div style="display:flex; gap:0.45rem;">
-              <button id="prevCardBtn" class="secondary-btn small">← Prev</button>
-              <button id="nextCardBtn" class="secondary-btn small">Next →</button>
+              <button id="prevCardBtn" class="secondary-btn small">${escapeHtml(pUi.prevBtn)}</button>
+              <button id="nextCardBtn" class="secondary-btn small">${escapeHtml(pUi.nextBtn)}</button>
             </div>
             <button id="toggleKnownCardBtn" class="${isKnown ? "secondary-btn" : "primary-btn"} small">
-              ${isKnown ? "✓ Mastered (Unmark)" : "Mark Mastered"}
+              ${escapeHtml(isKnown ? pUi.unmarkMastered : pUi.markMastered)}
             </button>
           </div>
         </div>
 
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
-            <h3 style="margin:0;">Glossary Search</h3>
-            <span class="tiny-muted">${filteredGlossary.length} terms</span>
+            <h3 style="margin:0;">${escapeHtml(pUi.glossaryTitle)}</h3>
+            <span class="tiny-muted">${filteredGlossary.length} ${escapeHtml(pUi.termsWord)}</span>
           </div>
-          <input id="glossarySearchInput" class="input-field full-width" style="width:100%; margin-bottom:0.75rem;" type="search" placeholder="Search Sanskrit, Devanagari, or English concept..." value="${escapeHtml(state.glossarySearch)}" />
+          <input id="glossarySearchInput" class="input-field full-width" style="width:100%; margin-bottom:0.75rem;" type="search" placeholder="${escapeHtml(pUi.glossaryPlaceholder)}" value="${escapeHtml(state.glossarySearch)}" />
           <div style="max-height:245px; overflow-y:auto; display:flex; flex-direction:column; gap:0.55rem;">
             ${filteredGlossary.map(g => `
               <div style="padding:0.55rem 0.7rem; background:var(--bg-subtle); border-radius:8px;">
@@ -1550,15 +1564,15 @@
 
       <div class="section-header">
         <div>
-          <h3>Mastery Quiz (${rightCount} / ${DATA.quizzes.length} Correct)</h3>
-          <p class="tiny-muted">Filter by topic to test philosophy, modern context, or critical blind spots.</p>
+          <h3>${escapeHtml(pUi.quizHeadingPrefix)} (${rightCount} / ${allQuizzes.length} ${escapeHtml(pUi.correctWord)})</h3>
+          <p class="tiny-muted">${escapeHtml(pUi.quizSub)}</p>
         </div>
-        <button id="resetQuizBtn" class="secondary-btn small">Reset Quiz Answers</button>
+        <button id="resetQuizBtn" class="secondary-btn small">${escapeHtml(pUi.resetQuizBtn)}</button>
       </div>
 
       <div class="chapter-strip">
-        ${quizCats.map(qc => `
-          <button class="chapter-pill ${state.quizFilter === qc ? "active" : ""}" data-quiz-filter="${escapeHtml(qc)}">${escapeHtml(qc)}</button>
+        ${quizCatKeys.map(qc => `
+          <button class="chapter-pill ${state.quizFilter === qc ? "active" : ""}" data-quiz-filter="${escapeHtml(qc)}">${escapeHtml((pUi.quizCatLabels && pUi.quizCatLabels[qc]) || qc)}</button>
         `).join("")}
       </div>
 
@@ -1569,7 +1583,7 @@
             <div class="card">
               <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
                 <span class="badge indigo">${escapeHtml(q.category)}</span>
-                <span class="tiny-muted">${escapeHtml(q.book)} • Q${idx + 1}</span>
+                <span class="tiny-muted">${escapeHtml(q.book)} • ${escapeHtml(pUi.qPrefix)}${idx + 1}</span>
               </div>
               <h4 style="margin-bottom:0.5rem;">${escapeHtml(q.question)}</h4>
               <div class="quiz-options">
@@ -1584,7 +1598,7 @@
               </div>
               ${picked !== undefined ? `
                 <div style="padding:0.65rem 0.85rem; background:var(--bg-subtle); border-radius:8px; font-size:0.86rem;">
-                  <strong>${picked === q.correct ? "✓ Correct:" : "✗ Explanation:"}</strong> ${escapeHtml(q.explanation)}
+                  <strong>${escapeHtml(picked === q.correct ? pUi.quizCorrectLabel : pUi.quizExplainLabel)}</strong> ${escapeHtml(q.explanation)}
                 </div>
               ` : ""}
             </div>
@@ -1596,9 +1610,11 @@
 
   // ==================== MODAL & GLOBAL EVENTS ====================
   function renderPersonalizeModal() {
+    updateShellStrings();
+    const meta = getLocalizedMeta();
     const lensBox = document.getElementById("lensChoices");
     if (lensBox) {
-      lensBox.innerHTML = DATA.meta.lenses.map(l => `
+      lensBox.innerHTML = meta.lenses.map(l => `
         <button class="choice-chip ${state.lens === l.id ? "selected" : ""}" data-modal-lens="${l.id}">
           <strong>${escapeHtml(l.label)}</strong>
           <span>${escapeHtml(l.badge)}</span>
@@ -1650,11 +1666,13 @@
     else if (state.activeView === "critiques") container.innerHTML = renderCritiques();
     else if (state.activeView === "practice") container.innerHTML = renderPractice();
 
-    annotateDevanagariInDom(container);
-    bindDynamicEvents();
+    if (getLang() === "en") {
+      annotateDevanagariInDom(container);
+    }
+    bindDynamicEvents(container);
   }
 
-  function bindDynamicEvents() {
+  function bindDynamicEvents(container) {
     document.querySelectorAll("[data-go-view]").forEach(el => {
       el.addEventListener("click", () => navigateTo(el.dataset.goView));
     });
@@ -1671,16 +1689,18 @@
       });
     });
 
-    document.querySelectorAll("[data-set-lang]").forEach(el => {
-      el.addEventListener("click", () => {
-        const lang = el.dataset.setLang;
-        if (["en", "hi", "mr"].includes(lang)) {
-          state.chapterLang = lang;
-          saveState();
-          render();
-        }
+    if (container) {
+      container.querySelectorAll("[data-set-lang]").forEach(el => {
+        el.addEventListener("click", () => {
+          const lang = el.dataset.setLang;
+          if (["en", "hi", "mr"].includes(lang)) {
+            state.chapterLang = lang;
+            saveState();
+            render();
+          }
+        });
       });
-    });
+    }
 
     document.querySelectorAll("[data-open-ch1-lang]").forEach(el => {
       el.addEventListener("click", () => {
@@ -2027,6 +2047,17 @@
   function initGlobalEvents() {
     document.querySelectorAll("#mainNav .nav-item").forEach(btn => {
       btn.addEventListener("click", () => navigateTo(btn.dataset.view));
+    });
+
+    document.querySelectorAll(".sidebar [data-set-lang], .mobile-header [data-set-lang]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.setLang;
+        if (["en", "hi", "mr"].includes(lang)) {
+          state.chapterLang = lang;
+          saveState();
+          render();
+        }
+      });
     });
 
     const toggleTheme = () => {

@@ -17,9 +17,16 @@
       <button id="menuToggle" class="icon-btn" aria-label="Toggle Navigation" aria-expanded="false">☰</button>
       <div class="brand-compact">
         <span class="brand-om" aria-hidden="true">ॐ</span>
-        <span>Panchadashi Studio</span>
+        <span id="mobileBrandTitle">Panchadashi Studio</span>
       </div>
-      <button id="themeToggleMobile" class="icon-btn" aria-label="Toggle Theme">◐</button>
+      <div style="display:flex; align-items:center; gap:0.35rem;">
+        <div class="lang-pill-group no-dev-annotate" role="group" aria-label="Language">
+          <button class="lang-pill-mini" data-set-lang="en" title="English">EN</button>
+          <button class="lang-pill-mini" data-set-lang="hi" title="हिन्दी">हि</button>
+          <button class="lang-pill-mini" data-set-lang="mr" title="मराठी">म</button>
+        </div>
+        <button id="themeToggleMobile" class="icon-btn" aria-label="Toggle Theme">◐</button>
+      </div>
     </header>
 
     <!-- Sidebar Navigation -->
@@ -29,22 +36,32 @@
           <div class="brand-badge" aria-hidden="true">ॐ</div>
           <div>
             <h1>Panchadashi <span class="dev-script">पञ्चदशी</span></h1>
-            <p class="brand-sub">Interactive Study Studio</p>
+            <p class="brand-sub" id="sidebarBrandSub">Interactive Study Studio</p>
           </div>
         </div>
         <button id="themeToggle" class="icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">◐</button>
       </div>
 
+      <!-- Global Language Switcher -->
+      <div class="sidebar-lang-box no-dev-annotate" role="group" aria-label="Study Language Selector">
+        <div class="profile-label" id="sidebarLangLabel">Study Language</div>
+        <div class="lang-pill-group" style="margin-top:0.35rem; width:100%;">
+          <button class="lang-pill-mini flex-1" data-set-lang="en">English</button>
+          <button class="lang-pill-mini flex-1" data-set-lang="hi">हिन्दी</button>
+          <button class="lang-pill-mini flex-1" data-set-lang="mr">मराठी</button>
+        </div>
+      </div>
+
       <!-- Personalized Profile Pill -->
       <div class="profile-widget" id="profileWidget">
         <div class="profile-widget-top">
-          <span class="profile-label">Active Study Lens</span>
+          <span class="profile-label" id="sidebarLensLabel">Active Study Lens</span>
           <button id="openPersonalizeBtn" class="text-link-btn">Customize</button>
         </div>
         <div id="activeLensBadge" class="active-lens-pill">Science &amp; Philosophy of Mind</div>
         <div class="progress-wrap">
           <div class="progress-meta">
-            <span>Course Progress</span>
+            <span id="sidebarProgressLabel">Course Progress</span>
             <strong id="sidebarProgressText">0 / 7</strong>
           </div>
           <div class="progress-bar"><div id="sidebarProgressFill" class="progress-fill" style="width: 0%"></div></div>
@@ -54,35 +71,35 @@
       <nav class="nav-list" id="mainNav">
         <button class="nav-item active" data-view="dashboard">
           <span class="nav-icon">◈</span>
-          <span>Overview &amp; Path</span>
+          <span class="nav-label">Overview &amp; Path</span>
         </button>
         <button class="nav-item" data-view="chapters">
           <span class="nav-icon">📖</span>
-          <span>Chapter Tutorials</span>
+          <span class="nav-label">Chapter Tutorials</span>
           <span class="nav-pill">7</span>
         </button>
         <button class="nav-item" data-view="labs">
           <span class="nav-icon">🧪</span>
-          <span>Interactive Labs</span>
+          <span class="nav-label">Interactive Labs</span>
           <span class="nav-pill">5</span>
         </button>
         <button class="nav-item" data-view="modern">
           <span class="nav-icon">🌐</span>
-          <span>Modern Relevance</span>
+          <span class="nav-label">Modern Relevance</span>
         </button>
         <button class="nav-item" data-view="critiques">
           <span class="nav-icon">⚖</span>
-          <span>Critiques &amp; Blind Spots</span>
+          <span class="nav-label">Critiques &amp; Blind Spots</span>
         </button>
         <button class="nav-item" data-view="practice">
           <span class="nav-icon">✦</span>
-          <span>Glossary, Cards &amp; Quiz</span>
+          <span class="nav-label">Glossary, Cards &amp; Quiz</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
         <button id="exportNotesBtn" class="secondary-btn small full-width">Export Progress &amp; Notes</button>
-        <p class="tiny-muted">100% static • Saves locally in browser • GitHub Pages ready</p>
+        <p class="tiny-muted" id="sidebarFooterNote">100% static • Saves locally in browser • GitHub Pages ready</p>
       </div>
     </aside>
 
@@ -98,25 +115,25 @@
       <div class="modal-header">
         <div>
           <h2 id="personalizeTitle">Personalize Your Study Experience</h2>
-          <p class="muted">Tailor chapter highlights, reading pace, and focus areas. Saved automatically in your browser.</p>
+          <p class="muted" id="personalizeSub">Tailor chapter highlights, reading pace, and focus areas. Saved automatically in your browser.</p>
         </div>
         <button id="closePersonalizeBtn" class="icon-btn" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <div class="form-group">
-          <label class="group-label">1. Choose Your Primary Lens</label>
+          <label class="group-label" id="modalStep1Label">1. Choose Your Primary Lens</label>
           <div id="lensChoices" class="choice-grid"></div>
         </div>
         <div class="form-group">
-          <label class="group-label">2. Study Depth &amp; Pace</label>
+          <label class="group-label" id="modalStep2Label">2. Study Depth &amp; Pace</label>
           <div id="paceChoices" class="pace-grid">
             <button class="choice-chip" data-pace="quick">
-              <strong>Quick Overview</strong>
-              <span>TL;DR + Key Takeaways + Analogies (~7–10 min/book)</span>
+              <strong id="paceQuickTitle">Quick Overview</strong>
+              <span id="paceQuickDesc">TL;DR + Key Takeaways + Analogies (~7–10 min/book)</span>
             </button>
             <button class="choice-chip" data-pace="deep">
-              <strong>Deep Scholarly</strong>
-              <span>Full verse walkthroughs, Sanskrit, Modern Context &amp; Critiques</span>
+              <strong id="paceDeepTitle">Deep Scholarly</strong>
+              <span id="paceDeepDesc">Full verse walkthroughs, Sanskrit, Modern Context &amp; Critiques</span>
             </button>
           </div>
         </div>
@@ -136,8 +153,12 @@
   <script src="data/corpus-meta.js"></script>
   <script src="data/chapters.js"></script>
   <script src="data/chapters-i18n.js"></script>
+  <script src="data/chapters-i18n-23.js"></script>
+  <script src="data/chapters-i18n-46.js"></script>
   <script src="data/critiques.js"></script>
   <script src="data/glossary-quizzes.js"></script>
+  <script src="data/extras-i18n.js"></script>
+  <script src="data/i18n-ui.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
