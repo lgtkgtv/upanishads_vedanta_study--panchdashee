@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panchadashi Explained: The Architecture of Experience in One Map — Presentation Deck</title>
+  <meta name="description" content="Phase 1 Audio-Video Slide Presentation on Swami Vidyaranya's Panchadashi: concise 3-flight architecture, logical stress-tests, minimalist vector diagrams, bespoke editorial plates, and spoken narration script." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="slides.css" />
+</head>
+<body>
+  <div class="deck-shell">
+    <!-- Top Studio Header -->
+    <header class="deck-topbar">
+      <div class="topbar-left">
+        <a href="../index.html" class="topbar-back">← Study Studio</a>
+        <div class="topbar-title-group">
+          <span class="topbar-badge">PHASE 1 · SLIDE &amp; SCRIPT DECK</span>
+          <h1>Panchadashi Explained: <em>One Map</em></h1>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button id="viewModeGridBtn" class="tb-btn" title="View all 20 slides (G)">▦ Grid View</button>
+        <button id="toggleSubsBtn" class="tb-btn active" title="Toggle slide subtitles (C)">CC Captions</button>
+        <button id="toggleNotesBtn" class="tb-btn active" title="Toggle narration script & notes (S)">📝 Script &amp; Notes</button>
+        <button id="fullscreenBtn" class="tb-btn" title="Presentation fullscreen (F)">⛶ Fullscreen</button>
+      </div>
+    </header>
+
+    <!-- Single-Slide Presentation Stage Mode -->
+    <main id="stageMode" class="stage-workspace">
+      <div class="stage-wrap">
+        <div id="slideStage" class="slide-stage" tabindex="0" aria-live="polite">
+          <!-- Slide rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Compact Playback / Step Navigation Bar -->
+      <div class="deck-nav-bar">
+        <button id="prevSlideBtn" class="nav-arrow-btn" aria-label="Previous slide">← Prev</button>
+
+        <div class="timeline-wrap">
+          <div id="timelineDots" class="timeline-dots" role="tablist" aria-label="Slide timeline"></div>
+          <div class="timeline-meta">
+            <span id="slideCounterLabel" class="mono-meta">Slide 1 / 20</span>
+            <span id="slideTimeLabel" class="mono-meta">00:00 · Hook</span>
+            <span class="hint-meta">Keys: ← / → or Space · G Grid · C Captions · S Script · F Fullscreen</span>
+          </div>
+        </div>
+
+        <button id="nextSlideBtn" class="nav-arrow-btn primary" aria-label="Next slide">Next →</button>
+      </div>
+
+      <!-- Narration Script & Retention Design Drawer -->
+      <section id="notesDrawer" class="notes-drawer" aria-label="Narration Script and Retention Notes">
+        <div class="notes-grid">
+          <div class="notes-card script-card">
+            <div class="notes-card-head">
+              <span class="notes-eyebrow">NARRATION SCRIPT (READ ALOUD AT ~150 WPM)</span>
+              <span id="scriptStatsBadge" class="mono-meta">~145 words · ~0:58</span>
+            </div>
+            <p id="narrationText" class="narration-body"></p>
+          </div>
+          <div class="notes-card meta-card">
+            <div class="notes-eyebrow">RETENTION &amp; LOGIC DESIGN NOTE</div>
+            <div id="retentionNoteText" class="retention-body"></div>
+            <div class="notes-eyebrow" style="margin-top:0.85rem;">KEY SOURCE BASIS</div>
+            <div id="sourceBasisText" class="source-body"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Storyboard Grid Mode (All 20 Slides at Once) -->
+    <section id="gridMode" class="grid-workspace hidden" aria-label="All 20 Slides Storyboard">
+      <div class="grid-header">
+        <div>
+          <h2>All 20 Slides — Editorial Storyboard</h2>
+          <p class="muted-text">Click any slide thumbnail to inspect it full-size with its narration script and retention notes.</p>
+        </div>
+        <button id="backToStageBtn" class="nav-arrow-btn primary">Return to Active Slide</button>
+      </div>
+      <div id="storyboardGrid" class="storyboard-grid"></div>
+    </section>
+  </div>
+
+  <script src="deck-data.js"></script>
+  <script src="slides.js"></script>
+</body>
+</html>

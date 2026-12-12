@@ -34,6 +34,7 @@ The source PDFs are not hosted in this repository; each study module links direc
   4. *Mahavakya* (महावाक्य) & *Bhaaga-Tyaaga Lakshana* (भाग-त्याग लक्षणा) Meaning Stripper
   5. Four Logical Fallacies (*Doshas* दोष, v. 1.50) Visualizer & *Katha* (कथा) Debate Classifier
 - **Modern Relevance Matrix & Critical Inquiry Explorer**: Connects philosophy to predictive processing, flow states, habit loops, and ecology—while candidly examining caste essentialism, gender tropes, polemics, scriptural dogmatism, scientific mischaracterizations, and metaphysical leaps.
+- **Editorial Slide & Script Deck (`slides/`)**: A 20-slide dark charcoal/gold visual documentary companion (*Panchadashi Explained: One Map*), with bespoke illustrations, inline fine-line vector proof diagrams, top-right 3-Pillar Mini-Map HUD, subtitle bar, storyboard grid view, and full spoken narration script ready for Phase 2 voiceover & animation.
 - **Sanskrit Flashcards, Glossary & Adaptive Quizzes**.
 
 ## Publishing on GitHub Pages

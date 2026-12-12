@@ -70,6 +70,7 @@ window.VEDANTA_DATA.uiStrings = {
         critiques: "Critiques & Blind Spots",
         practice: "Glossary, Cards & Quiz"
       },
+      slidesDeckLabel: "Slide Presentation",
       exportBtn: "Export Progress & Notes",
       footerNote: "100% static • Saves locally in browser • GitHub Pages ready",
       modalTitle: "Personalize Your Study Experience",
@@ -336,6 +337,7 @@ window.VEDANTA_DATA.uiStrings = {
         critiques: "समीक्षा और अंधबिंदु",
         practice: "शब्दकोश, कार्ड और क्विज़"
       },
+      slidesDeckLabel: "स्लाइड प्रस्तुति (20 स्लाइड्स)",
       exportBtn: "प्रगति व नोट्स एक्सपोर्ट करें",
       footerNote: "100% स्टैटिक • ब्राउज़र में सुरक्षित • GitHub Pages तैयार",
       modalTitle: "अपना अध्ययन अनुभव अनुकूलित करें",
@@ -602,6 +604,7 @@ window.VEDANTA_DATA.uiStrings = {
         critiques: "चिकित्सा आणि त्रुटी",
         practice: "शब्दकोश, कार्ड्स व क्विझ"
       },
+      slidesDeckLabel: "स्लाईड सादरीकरण (20 स्लाईड्स)",
       exportBtn: "प्रगती व नोंदी एक्सपोर्ट करा",
       footerNote: "100% स्टॅटिक • ब्राउझरमध्ये जतन • GitHub Pages सज्ज",
       modalTitle: "तुमचा अभ्यास अनुभव सानुकूल करा",

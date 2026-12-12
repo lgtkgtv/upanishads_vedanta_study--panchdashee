@@ -538,6 +538,7 @@
     setText("sidebarLensLabel", sh.activeLensLabel);
     setText("openPersonalizeBtn", sh.customizeBtn);
     setText("sidebarProgressLabel", sh.progressLabel);
+    setText("slidesDeckLabel", sh.slidesDeckLabel);
     setText("exportNotesBtn", sh.exportBtn);
     setText("sidebarFooterNote", sh.footerNote);
     setText("personalizeTitle", sh.modalTitle);
