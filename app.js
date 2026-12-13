@@ -780,8 +780,8 @@
   function getChapterUi(lang) {
     const uiMap = DATA.chapterUiLabels || {};
     return uiMap[lang] || uiMap.en || {
-      sourceLabel: "Source:",
-      companionLabel: "Text 33 Companion",
+      sourceLabel: "Sanskrit Verses:",
+      companionLabel: "Swami Vidyaranya's Verses",
       quickReadSuffix: "quick read",
       deepReadSuffix: "deep read",
       markedComplete: "✓ Marked Complete (Undo)",
@@ -826,7 +826,6 @@
     const ch = getLocalizedChapter(baseCh, effectiveLang);
     const ui = getChapterUi(effectiveLang);
     const pdfMeta = getPdfLinkObj(ch.pdfFile);
-    const companionMeta = ch.id === "ch5" ? getPdfLinkObj("33_Mahavakya_Viveka_-_Panchadashi.pdf") : null;
     const isDone = state.completedChapters.includes(ch.id);
     const lens = getLensObj();
     const localizedLensLabel = (ui.lensNames && ui.lensNames[lens.id]) || lens.label;
@@ -874,7 +873,6 @@
               <span class="badge primary">${escapeHtml(ch.number)}</span>
               <span class="badge">${escapeHtml(ch.verses)}</span>
               ${pdfMeta ? `<a class="badge" style="text-decoration:none; color:var(--primary);" href="${escapeHtml(pdfMeta.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.sourceLabel)} <code>${escapeHtml(ch.pdfFile)}</code> ↗</a>` : `<span class="badge">${escapeHtml(ui.sourceLabel)} <code>${escapeHtml(ch.pdfFile)}</code></span>`}
-              ${companionMeta ? `<a class="badge" style="text-decoration:none; color:var(--primary);" href="${escapeHtml(companionMeta.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.companionLabel)} ↗</a>` : ""}
               <span class="badge teal">${state.pace === "quick" ? escapeHtml(ch.readTimeQuick + " " + ui.quickReadSuffix) : escapeHtml(ch.readTimeDeep + " " + ui.deepReadSuffix)}</span>
             </div>
             <h2 style="margin-bottom:0.2rem;">${escapeHtml(ch.title)} — <span class="muted" style="font-weight:400;">${escapeHtml(ch.subtitle)}</span></h2>
@@ -1501,7 +1499,7 @@
       g.detail.toLowerCase().includes(gQuery)
     );
 
-    const quizCatKeys = ["All", "Core Philosophy", "Modern & Psychological", "Critical Thinking", "Corpus Navigation"];
+    const quizCatKeys = ["All", "Core Philosophy", "Modern & Psychological", "Critical Thinking", "Book Structure"];
     const allQuizzes = getLocalizedQuizzes();
     const filteredQuizzes = state.quizFilter === "All"
       ? allQuizzes

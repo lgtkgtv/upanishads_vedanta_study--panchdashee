@@ -2,152 +2,150 @@ window.VEDANTA_DATA = window.VEDANTA_DATA || {};
 
 window.VEDANTA_DATA.meta = {
   title: "Panchadashi Interactive Study Studio",
-  subtitle: "A Guided, Modern & Critical Companion to Swami Vidyaranya's Vedantic Classic",
+  subtitle: "A Clear, Practical & Logical Study Guide to Swami Vidyaranya's Original Sanskrit Panchadashi",
   authorsNote: {
-    originalAuthor: "Sri Swami Vidyaranya (with Guru Bharati Tirtha credited for Chs. 7–15 in Ch. 1 intro)",
-    commentator: "Swami Gurubhaktananda (Reflections on the Chinmaya International Foundation Webinar & Sandeepany Courses)",
-    lecturer: "Swami Advayanandaji (Director / Acharya, Chinmaya International Foundation, Veliyanad, Kerala)",
-    chronologyNote: "The PDF covers describe Panchadashee as a '13th Century Classic', while interior pages in Ch. 2, Ch. 4, and Ch. 5 refer to the '12th century' (historically Vidyaranya/Madhava flourished in 14th-century Vijayanagara, ~1334–1386 CE, as Ch. 1's biography also notes)."
+    originalAuthor: "Sri Swami Vidyaranya (also known as Madhavacharya, 14th-century scholar-sage of Vijayanagara; tradition also honours his guru Sri Bharati Tirtha).",
+    chronologyNote: "Swami Vidyaranya wrote the Panchadashi (पञ्चदशी — 'The Fifteen Chapters') in Sanskrit during the 14th century (~1334–1386 CE). All chapters, verses, and interpretations on this site follow Swami Vidyaranya's original Sanskrit verses and trustworthy classical translations (such as Swami Swahananda and Swami Krishnananda), written in plain, everyday language."
   },
   pdfInventory: [
     {
-      filename: "pd_ch1.pdf",
-      sourceUrl: "https://workdrive.zohoexternal.in/file/kxdi2009d550641af451c9cb29a5a08de9bc1",
-      code: "Text 47.01",
-      book: "Book 1: Tattwa Viveka",
-      title: "The Differentiation of the Reality",
-      verses: "65 verses (1.1–1.65)",
-      pages: "112 PDF pp.",
-      status: "Complete",
-      dates: "Lectures Nov 2015 – May 2016; Web Ed. July 18, 2016",
-      notes: "Establishes the 3-state invariance test (Anvaya-Vyatireka), Sat-Chit-Ananda, 5 Koshas, Bhaaga-Tyaaga Lakshana, 4 Logical Fallacies (v.50), Sadhana (Sravana-Manana-Nididhyasana-Samadhi), and Dharma."
+      filename: "Ch. 1 · Tattwa Viveka",
+      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_01.html",
+      code: "Part 1 · Sat (Existence)",
+      book: "Chapter 1: Tattwa Viveka (तत्त्वविवेक)",
+      title: "Telling Reality Apart from Temporary Changes",
+      verses: "65 Sanskrit verses (1.1–1.65)",
+      pages: "Module 1",
+      status: "Core Study Guide",
+      dates: "14th-Century Original Sanskrit",
+      notes: "Tests what stays steady across waking, dreaming, and deep sleep (Anvaya-Vyatireka), explains inner obstruction (Pratibandha), 5 layers (Koshas), 4 logic loops (v. 1.50), and step-by-step practice (Sadhana)."
     },
     {
-      filename: "pd_ch2.pdf",
-      sourceUrl: "https://workdrive.zohoexternal.in/file/kxdi2fc4e7428966449e9833d81fd34ced582",
-      code: "Text 47.02",
-      book: "Book 2: Pancha Maha Bhoota Viveka",
-      title: "The Differentiation of the Five Elements",
-      verses: "109 verses (2.1–2.109)",
-      pages: "174 PDF pp.",
-      status: "Complete",
-      dates: "Lectures June 2016 – April 2017; Web Ed. April 11, 2017",
-      notes: "Analyzes the 5 elements, 10 sense/action organs, mind/gunic evolution, non-duality (3 Bhedas), debates with Shunyavadins & Naiyayikas, Maya, and 1/10th cosmic hierarchy."
+      filename: "Ch. 2 · Pancha Maha Bhoota Viveka",
+      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_02.html",
+      code: "Part 1 · Sat (Existence)",
+      book: "Chapter 2: Pancha Maha Bhoota Viveka (पञ्चमहाभूतविवेक)",
+      title: "The Five Elements & Undivided Existence",
+      verses: "109 Sanskrit verses (2.1–2.109)",
+      pages: "Module 2",
+      status: "Core Study Guide",
+      dates: "14th-Century Original Sanskrit",
+      notes: "Shows how body, senses, and thinking mind belong to 'observed things' (Idam), explains why Existence (Sat) has zero inner or outer splits (3 Bhedas), debates Void views (v. 2.31), and tests removing 'exists' from Space (v. 2.68)."
     },
     {
-      filename: "pd_ch3.pdf",
-      sourceUrl: "https://workdrive.zohoexternal.in/file/kxdi29f0865cef0c24c12a6339821f2728a37",
-      code: "Text 47.03",
-      book: "Book 3: Pancha Kosha Viveka",
-      title: "The Differentiation of the Five Sheaths",
-      verses: "43 verses (3.1–3.43)",
-      pages: "100 PDF pp.",
-      status: "Complete",
-      dates: "Lectures April – Nov 2017; Web Ed. Nov 29, 2017",
-      notes: "Peels the 5 Koshas inside the 'Cave of the Heart' (Taittiriya Up.), answers 'what remains after negation?', defines Satyam-Jnanam-Anantam, Aparoksha ('7th Pramana'), and Brahman/Ishwara/Jiva."
+      filename: "Ch. 3 · Pancha Kosha Viveka",
+      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_03.html",
+      code: "Part 1 · Sat (Existence)",
+      book: "Chapter 3: Pancha Kosha Viveka (पञ्चकोशविवेक)",
+      title: "Peeling the Five Sheaths Inside",
+      verses: "43 Sanskrit verses (3.1–3.43)",
+      pages: "Module 3",
+      status: "Core Study Guide",
+      dates: "14th-Century Original Sanskrit",
+      notes: "Examines body, breath, moods, intellect, and sleep-joy, answers the 'peeled onion' objection (v. 3.12), defines Reality as True, Aware, and Unlimited (Satyam-Jnanam-Anantam, v. 3.35), and separates witness from role-labels (v. 3.42)."
     },
     {
-      filename: "pd_ch3_qa.pdf",
-      sourceUrl: "https://workdrive.zohoexternal.in/file/kxdi27c8ec7a0328c46fd812b9df9158d7c1a",
-      code: "Text 47.03 (Duplicate)",
-      book: "Book 3: Pancha Kosha Viveka",
-      title: "Exact Byte-Identical Copy of pd_ch3.pdf",
-      verses: "43 verses (3.1–3.43)",
-      pages: "100 PDF pp.",
-      status: "Duplicate (SHA-256 identical to pd_ch3.pdf)",
-      dates: "Nov 29, 2017",
-      notes: "Verified via SHA-256 checksum (83368228...684C4CC71): identical file size (2,668,641 bytes) and identical pages to pd_ch3.pdf; contains no separate Q&A supplement."
+      filename: "Ch. 4 · Dvaita Viveka",
+      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_04.html",
+      code: "Part 1 · Sat (Existence)",
+      book: "Chapter 4: Dvaita Viveka (द्वैतविवेक)",
+      title: "World Facts vs. Mind Stories",
+      verses: "69 Sanskrit verses (4.1–4.69)",
+      pages: "Module 4",
+      status: "Core Study Guide",
+      dates: "14th-Century Original Sanskrit",
+      notes: "Splits neutral outer facts (Ishwara-Srishti) from painful mental clinging (Jiva-Srishti), compares Clay Pot vs. Thought Pot (vv. 4.31–4.37), shows breath-control only pauses thoughts, and warns against fake detachment (v. 4.52)."
     },
     {
-      filename: "pd_ch4.pdf",
-      sourceUrl: "https://workdrive.zohoexternal.in/file/kxdi22693445c70a44af3a9ef66288b7e41e7",
-      code: "Text 47.04",
-      book: "Book 4: Dvaita Viveka",
-      title: "The Differentiation of Duality",
-      verses: "69 verses (4.1–4.69, incl. 60.1 & 60.2)",
-      pages: "115 PDF pp.",
-      status: "Complete",
-      dates: "Lectures Nov 2017 – April 2018; Web Ed. April 30, 2018",
-      notes: "Distinguishes Ishwara-Srishti (objective world) from Jiva-Srishti (subjective mental creation, Saptaanna, Clay vs. Thought pot), proving mental clinging causes bondage."
+      filename: "Ch. 5 · Mahavakya Viveka",
+      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_05.html",
+      code: "Part 1 · Sat (Existence)",
+      book: "Chapter 5: Mahavakya Viveka (महावाक्यविवेक)",
+      title: "The Four Great Upanishad Sayings",
+      verses: "8 Sanskrit verses (5.1–5.8)",
+      pages: "Module 5",
+      status: "Core Study Guide",
+      dates: "14th-Century Original Sanskrit",
+      notes: "Unpacks one core Sanskrit verse-pair for each Veda's Great Saying (Prajnanam Brahma, Aham Brahmasmi, Tat Twam Asi, Ayam Atma Brahman) using direct un-mediated knowing (Aparoksha)."
     },
     {
-      filename: "pd_ch5.pdf",
-      sourceUrl: "https://workdrive.zohoexternal.in/file/kxdi2169f26553e774f0daa309e3d6a3b34c0",
-      code: "Text 47.05",
-      book: "Book 5: Mahavakya Viveka (Advanced Webinar)",
-      title: "Fixing the Meaning of the Great Sayings",
-      verses: "8 verses (5.1–5.8)",
-      pages: "50 PDF pp.",
-      status: "Complete",
-      dates: "Lectures April – Sept 2018; Web Ed. Oct 2, 2018",
-      notes: "Deep analytical exposition of the 4 Mahavakyas across all 4 Vedas, 5 Routes to Identity, Upadhi vs. Visheshana, Aitareya Ch. 3, Six Pramanas, and Mandukya Om mapping."
+      filename: "Ch. 6 (Part 1) · Chitra Deepa",
+      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_06.html",
+      code: "Part 2 · Chit (Awareness)",
+      book: "Chapter 6 (vv. 1–101): Chitra Deepa (चित्रदीप)",
+      title: "The Painted Canvas & Seven Rival Views",
+      verses: "Sanskrit verses 6.1–6.101",
+      pages: "Module 6",
+      status: "Core Study Guide",
+      dates: "14th-Century Original Sanskrit",
+      notes: "Uses a painted linen cloth (vv. 6.1–6.9) and Fourfold Sky (v. 6.18) to explain individual mind vs. pure Awareness, then tests and answers 7 rival theories of who 'I' am (vv. 6.58–6.101)."
     },
     {
-      filename: "33_Mahavakya_Viveka_-_Panchadashi.pdf",
-      sourceUrl: "https://workdrive.zohoexternal.in/file/kxdi2189c3fc7ae534648800f9447a61dd1c3",
-      code: "Text 33",
-      book: "Book 5: Mahavakya Viveka (Sandeepany Elementary)",
-      title: "The Four Great Vedic Statements",
-      verses: "8 verses (5.1–5.8)",
-      pages: "16 PDF pp.",
-      status: "Complete (Elementary Companion)",
-      dates: "3 Discussions Feb 4–6, 2013; Web Ed. July 16, 2019",
-      notes: "Accessible, concise residential-course summary of the same 8 verses covered in pd_ch5.pdf, framed as an introductory entry point before the advanced webinar series."
+      filename: "Ch. 6 (Part 2) · Chitra Deepa",
+      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_06.html",
+      code: "Part 2 · Chit (Awareness)",
+      book: "Chapter 6 (vv. 102–290): Chitra Deepa (चित्रदीप)",
+      title: "Cosmic Order, Maya & Deep Habits",
+      verses: "Sanskrit verses 6.102–6.290 (deep focus on 102–174)",
+      pages: "Module 7",
+      status: "Core Study Guide",
+      dates: "14th-Century Original Sanskrit",
+      notes: "Compares 6 ideas of God (Ishwara), explains Maya as three different ways people see the same world (v. 6.130), and models latent habits (Vasanas) inside cosmic order (v. 6.165)."
     },
     {
-      filename: "pd_ch6.1.pdf",
-      sourceUrl: "https://workdrive.zohoexternal.in/file/kxdi287a88106bf1945bcbd27165cb762d2de",
-      code: "Text 47.06.1",
-      book: "Book 6: Chitra Deepa (Part 1 of 3)",
-      title: "The Lamp of the Picture (vv. 1–101)",
-      verses: "Verses 1–101 (of 290)",
-      pages: "133 PDF pp.",
-      status: "Complete (Part 1)",
-      dates: "Lectures Sept 2018 – May 2019; Web Ed. June 1, 2019",
-      notes: "Develops the 6-stage Painted Canvas metaphor, 4-fold Consciousness (Brahman/Ishwara/Kootastha/Jeeva), Avarana/Vikshepa, Prarabdha inertia, 7 rival views on Self, Size, and Sentience."
+      filename: "Chs. 7–10 · Rest of Deepa",
+      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_07.html",
+      code: "Part 2 · Chit (Overview)",
+      book: "Chapters 7–10: Tripti, Kutastha, Dhyana & Nataka Deepa",
+      title: "Contentment, Anvil, Meditation & Stage Lamp",
+      verses: "Ch. 7 (298 vv.), Ch. 8 (76), Ch. 9 (158), Ch. 10 (26)",
+      pages: "Overview",
+      status: "Architectural Map",
+      dates: "14th-Century Original Sanskrit",
+      notes: "Completes Part 2 (Chit): inner contentment (Tripti), the unharmed metal anvil witness (Kutastha), steady meditation (Dhyana), and a theater lamp shining equally on actors and empty stage (Nataka)."
     },
     {
-      filename: "pd_ch6.2.pdf",
-      sourceUrl: "https://workdrive.zohoexternal.in/file/kxdi28ba155d0f6824349885157521f0e77d4",
-      code: "Text 47.06.2",
-      book: "Book 6: Chitra Deepa (Part 2 of 3)",
-      title: "The Lamp of the Picture (vv. 102–185)",
-      verses: "Verses 102–174 annotated; 175–185 stubs",
-      pages: "90 PDF pp.",
-      status: "Incomplete after v. 174",
-      dates: "Lectures May – Nov 2019; Web Ed. July 5, 2020",
-      notes: "Surveys 6 viewpoints on Ishwara (Yoga, Nyaya, Hiranyagarbha, Virat, Puranic Deities, Advaita), analyzes Maya as 'wonder', latent seed-vasanas, and Ishwara's Antaryami attributes. Note: vv. 175–185 lack commentary due to lecturer illness."
+      filename: "Chs. 11–15 · Ananda",
+      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_11.html",
+      code: "Part 3 · Ananda (Overview)",
+      book: "Chapters 11–15: Yoga, Atma, Advaita, Vidya & Vishaya Ananda",
+      title: "Five Lenses on Calm Joy (Ananda)",
+      verses: "429 Sanskrit verses total (Chs. 11–15)",
+      pages: "Overview",
+      status: "Architectural Map",
+      dates: "14th-Century Original Sanskrit",
+      notes: "Completes the 15-chapter book: shows that every brief flicker of earthly pleasure (Ch. 15) is only a tiny reflection of quiet, worry-free peace inside awareness itself."
     }
   ],
   panchadashiArchitecture: [
-    { part: "Part 1: SAT (Viveka Prakaranas)", chapters: "Books 1–5 (Covered completely in source texts)", verses: 294, focus: "Discrimination between the Real (Existence) and the unreal (appearances)" },
-    { part: "Part 2: CHIT (Deepa Prakaranas)", chapters: "Books 6–10 (Book 6 vv. 1–174 covered in pd_ch6.1 & pd_ch6.2)", verses: 848, focus: "Awareness/Light aspect of Reality (Chitra, Tripti, Kootastha, Dhyana, Nataka)" },
-    { part: "Part 3: ANANDA (Ananda Prakaranas)", chapters: "Books 11–15 (Reference only; not in source links)", verses: 429, focus: "Bliss aspect of Reality (Yoga, Atma, Advaita, Vidya, Vishaya)" }
+    { part: "Part 1: SAT (Viveka Chapters 1–5)", chapters: "Modules 1–5 (Covered in full verse detail)", verses: 294, focus: "Separating lasting Reality (Existence) from changing bodies, thoughts, and stories" },
+    { part: "Part 2: CHIT (Deepa Chapters 6–10)", chapters: "Ch. 6 (Chitra Deepa) covered in Modules 6–7; Chs. 7–10 mapped", verses: 848, focus: "Understanding how Awareness lights up experience like a canvas, anvil, meditation, or stage lamp" },
+    { part: "Part 3: ANANDA (Ananda Chapters 11–15)", chapters: "Chapters 11–15 mapped in Overview (Yoga, Atma, Advaita, Vidya, Vishaya)", verses: 429, focus: "Why lasting peace comes from inside awareness, not chasing short-lived pleasures" }
   ],
   lenses: [
     {
       id: "science",
       label: "Science & Philosophy of Mind",
-      badge: "Epistemology & Consciousness",
-      description: "Focuses on consciousness vs. cognitive processing, observer-relativity, predictive perception, logical invariance, and where metaphysical claims clash with empirical science."
+      badge: "Logic, Proof & Mind",
+      description: "Focuses on consciousness vs. everyday thinking, observer perspective, clear logical tests, and where ancient metaphysical (beyond-physical) claims stop and science takes over."
     },
     {
       id: "psychology",
       label: "Psychology & Inner Wellbeing",
-      badge: "Mind, Habits & Resilience",
-      description: "Focuses on rumination loops, ego-identification, habit rewiring, flow states, cognitive reframing, and warning signs of spiritual bypassing."
+      badge: "Mind, Habits & Calm",
+      description: "Focuses on worry loops, getting overly attached to labels, changing habits step by step, deep absorption (flow), and avoiding fake detachment."
     },
     {
       id: "ethics",
       label: "Ethics, Society & Critique",
-      badge: "Social Context & Blind Spots",
-      description: "Focuses on interdependence, ecology, civic pluralism, alongside candid evaluation of caste essentialism, patriarchy, polemics, and appeal-to-authority arguments."
+      badge: "Fairness & Critical Look",
+      description: "Focuses on shared responsibility, fair dialogue, caring for nature, plus an honest check of old social assumptions and logic leaps in the original Sanskrit verses."
     },
     {
       id: "beginner",
       label: "Quick & Clear Overview",
       badge: "Fast Core Mastery",
-      description: "Streamlined path through core principles, memorable everyday stories, and plain-English takeaways without getting bogged down in technical Sanskrit."
+      description: "Straightforward path through big ideas, everyday analogies, and simple takeaways—written without heavy jargon."
     }
   ]
 };

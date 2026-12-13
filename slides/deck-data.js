@@ -35,10 +35,10 @@ window.PANCHADASHI_DECK = [
     beatLabel: "Context & Rules",
     eyebrow: "PROLOGUE · CONTEXT & LOGICAL FILTER",
     title: "What <em>Panchadashi</em> Is—And Our Ground Rules",
-    subtitle: "Separating timeless philosophy of mind from medieval baggage and hearsay.",
-    retentionNote: "Establishes epistemic trust early by stating both what this talk includes and what it intentionally filters out.",
-    sourceBasis: "14th-c. Vijayanagara (~1334–1386 CE); Books 1–6.2 + Text 33 corpus",
-    narration: "Written in 14th-century Vijayanagara by Swami Vidyaranya—'Panchadashi' simply means 'the fifteen chapters.' Across our source library covering Books 1 through 6 and Mahavakya Viveka, commentary ranges from brilliant cognitive logic to cultural sermons and occasional period inaccuracies. So before we begin, here are our four promises: first, one coherent staircase map before any jargon. Second, we elevate only ideas that stand up to reason and direct experience. Third, we compare those claims honestly with modern cognitive science. And fourth, we openly mark the boundary where empirical proof ends and personal inquiry begins.",
+    subtitle: "Separating clear philosophy of mind from 14th-century cultural limits.",
+    retentionNote: "Builds trust early by stating both what this talk keeps and what we examine critically.",
+    sourceBasis: "14th-c. Vijayanagara (~1334–1386 CE); Swami Vidyaranya's Original Sanskrit Verses (Chs. 1–6 & 15-Chapter Map)",
+    narration: "Written in 14th-century Vijayanagara by Swami Vidyaranya—'Panchadashi' simply means 'the fifteen chapters.' Across Vidyaranya's original Sanskrit verses, timeless insights into the mind sit alongside 14th-century social ideas and harsh debate attacks. So before we begin, here are our four promises: first, one clear staircase map before any Sanskrit terms. Second, we keep only ideas that pass clear reason and daily observation. Third, we compare those claims honestly with modern psychology. And fourth, we openly mark the line where practical evidence ends and personal inquiry begins.",
     renderBody: () => `
       <div class="slide-split art-left">
         <div class="art-frame">
@@ -53,16 +53,16 @@ window.PANCHADASHI_DECK = [
               <p>See how the whole treatise fits together before unpacking technical terms.</p>
             </div>
             <div class="doc-card">
-              <h4>2. Pure Logic First</h4>
-              <p>Keep arguments that survive invariance tests, regress checks, and daily observation.</p>
+              <h4>2. Clear Logic First</h4>
+              <p>Keep arguments that pass daily tests and avoid endless-chain traps.</p>
             </div>
             <div class="doc-card">
               <h4>3. Science Bridge</h4>
-              <p>Check ancient insights against predictive processing and psychology of emotion.</p>
+              <p>Compare ancient insights fairly with modern psychology and brain science.</p>
             </div>
             <div class="doc-card">
-              <h4>4. Honest Critique</h4>
-              <p>Mark unverified leaps, caste/gender baggage, and outdated biology transparently.</p>
+              <h4>4. Honest Review</h4>
+              <p>Plainly mark scripture-only leaps, harsh debate attacks, and 14th-century limits.</p>
             </div>
           </div>
         </div>
@@ -80,7 +80,7 @@ window.PANCHADASHI_DECK = [
     subtitle: "Panchadashi climbs from Existence (Sat), to Awareness (Chit), to Freedom (Ananda).",
     retentionNote: "Macro-scaffold before micro-details: gives viewers a visual 'handrail' tracked by the HUD across Slides 4–17.",
     sourceBasis: "Part 1 (Viveka, Books 1–5), Part 2 (Deepa, Books 6–10), Part 3 (Ananda, Books 11–15)",
-    narration: "To remember a big book, learn the architecture first. Panchadashi divides 15 chapters into three flights of five, named Sat-Chit-Ananda. Flight One, Sat—Existence—uses sharp discrimination across Books 1 to 5 to peel reality apart from false overlays. Flight Two, Chit—Awareness—turns on the lamps in Book 6, Chitra Deepa, mapping mind, illusion, and rival philosophies. Flight Three, Ananda, explores contemplative peace in Books 11 to 15. Keep your eyes on the top-right mini-map across our slides: our deep dive focuses on Books 1 through 6—the complete logical foundation found in our core study texts.",
+    narration: "To remember a big book, learn the structure first. Panchadashi arranges its 15 Sanskrit chapters into three flights of five: Sat (Being), Chit (Awareness), and Ananda (Peace). Flight One, Sat—Reality—uses clear logic across Chapters 1 to 5 to separate what is steady from changing labels. Flight Two, Chit—Awareness—lights the lamp in Chapter 6, Chitra Deepa, using the painted-cloth picture to explain mind, appearance, and rival schools. Flight Three, Ananda, explores steady inner freedom in Chapters 11 to 15. Keep your eyes on the top-right mini-map across our slides: our deep dive focuses on Chapters 1 through 6—the logical foundation of Swami Vidyaranya's original text.",
     renderBody: () => `
       <div class="svg-stage-box" style="padding:0.9rem 1.1rem;">
         <svg viewBox="0 0 880 300" width="100%" style="max-height:310px;">
@@ -109,9 +109,9 @@ window.PANCHADASHI_DECK = [
           <text x="630" y="86" fill="#b2a691" font-size="11.5">4 Mahāvākyas + Science + Books 11–15</text>
 
           <!-- Baseline floor annotation -->
-          <text x="36" y="48" fill="#a99f8d" font-size="12">Deep-dive corpus covered in full:</text>
-          <text x="36" y="68" fill="#f5efe0" font-size="13.5" font-weight="600">Books 1–6.2 + Text 33 Mahāvākya Companion</text>
-          <text x="36" y="88" fill="#a99f8d" font-size="11.5">(Books 7–15 mapped at overview level so the full 15-book trajectory stays clear.)</text>
+          <text x="36" y="48" fill="#a99f8d" font-size="12">Deep-dive original Sanskrit chapters covered in full:</text>
+          <text x="36" y="68" fill="#f5efe0" font-size="13.5" font-weight="600">Swami Vidyaranya's Chapters 1–6 (Verses in Full)</text>
+          <text x="36" y="88" fill="#a99f8d" font-size="11.5">(Chapters 7–15 mapped at overview level so the full 15-chapter journey stays clear.)</text>
         </svg>
       </div>
     `
@@ -126,7 +126,7 @@ window.PANCHADASHI_DECK = [
     title: "The Three-State Invariance Test (<em>Anvaya-Vyatireka</em> अन्वय-व्यतिरेक)",
     subtitle: "What comes and goes across waking and sleep cannot be your essential self.",
     retentionNote: "Turns metaphysics into an empirical table you can verify every morning—plus transparently flags where Book 1 leans on sage testimony.",
-    sourceBasis: "Book 1, vv. 1.3–1.7 & 1.37–1.42 (PDF pp. 62–63)",
+    sourceBasis: "Chapter 1, vv. 1.3–1.7 & 1.37–1.42",
     narration: "Book One opens with a remarkably clean logical rule called Anvaya-Vyatireka: presence-and-absence testing. Ask yourself what stays present across every state of consciousness. In waking, you experience a solid body and external room. In dreaming, your body and room disappear, yet thoughts remain. In deep sleep, even anxious thoughts vanish—yet memory shows waking awareness never fully switched off. Therefore, fluctuating objects cannot be your invariant Self. Now, here is a fair logical pause: in verse 1.41, the text adds a fourth mystical state, Turiya, to claim ignorance vanishes—while admitting ordinary people haven't verified it and take sages' words on trust. Notice how the 3-state observation already stands firmly on its own!",
     renderBody: () => `
       <div class="svg-stage-box">
@@ -166,8 +166,8 @@ window.PANCHADASHI_DECK = [
         </table>
       </div>
       <div class="caution-callout">
-        <strong>Logical Boundary Flagged (v. 1.41, PDF pp. 62–63)</strong>
-        To eliminate deep sleep's latent ignorance, Book 1 introduces a 4th state (<em>Turīya</em> तुरीय) while openly admitting ordinary seekers cannot verify it yet and take realized sages' reports on trust. The 3-state observation above requires no leap of faith.
+        <strong>Logical Boundary Flagged (v. 1.41)</strong>
+        To remove even deep sleep's quiet dullness, Chapter 1 points to a 4th state (<em>Turīya</em> तुरीय) beyond ordinary experience, relying on realized sages' words. Yet the 3-state observation above already holds on its own without any leap of faith.
       </div>
     `
   },
@@ -218,12 +218,12 @@ window.PANCHADASHI_DECK = [
     hudNode: "b1",
     time: "05:45",
     beatLabel: "Book 1 · Logic v. 1.50",
-    eyebrow: "FLIGHT 1 · BOOK 1 · PURE METAPHYSICAL LOGIC (VERSE 1.50)",
-    title: "The Four Regress Traps: <em>Football Passing Logic</em>",
-    subtitle: "Any metaphysics where every substance needs properties collapses into circularity or endless regress.",
-    retentionNote: "Four crisp visual node graphs + the comical football passing metaphor make Panchadashi's hardest verse crystal clear.",
-    sourceBasis: "Book 1, v. 1.50 (Four Doshas & Analogy to Bradley's Regress)",
-    narration: "Here is the most famous pure-logic puzzle in Panchadashi: verse 1.50. A debater objects: 'You can't talk about an attribute-less reality! Everything real must possess properties.' Vidyaranya flips the trap using the school's own Nyaya logic. Suppose Reality needs Property V1 to exist—what lets V1 attach to it? You need another property, which needs another substrate! Imagine football practice. One player passing to himself? Self-dependence. Two passing only to each other? Mutual dependence. Three in a triangle? Circularity. An infinite line of players passing forever? Infinite regress. Either way, fundamental reality cannot rest on endless stacks of attributes—an insight echoed centuries later in Western philosophy's Bradley's Regress.",
+    eyebrow: "FLIGHT 1 · CHAPTER 1 · EVERYDAY LOGIC PUZZLE (VERSE 1.50)",
+    title: "Four Endless-Chain Traps: <em>Football Passing Logic</em>",
+    subtitle: "If every basic thing must depend on properties (which themselves need properties), explanation loops or runs forever.",
+    retentionNote: "Four simple dot-and-arrow diagrams + the football passing picture make Panchadashi's hardest verse easy to grasp.",
+    sourceBasis: "Chapter 1, v. 1.50 (Four Logical Traps · Compared to Bradley's Endless Chain)",
+    narration: "Here is the most famous logic puzzle in Panchadashi: verse 1.50. A critic objects: 'You cannot have an attribute-free reality! Everything real must carry properties.' Vidyaranya turns that objection upside down. Suppose basic Reality needs Property V1 to exist—then what holds V1 up? You would need another helper property, which needs another base behind it! Think of football practice. One player passing to his own foot? Self-dependence. Two passing only to each other? Mutual dependence. Three in a triangle? A closed circle. An endless line of players passing forward forever? An infinite chain with no solid ground. So deepest reality cannot depend on an endless stack of labels—a point echoed centuries later by philosopher F.H. Bradley.",
     renderBody: () => `
       <div class="card-grid-2">
         <div class="doc-card" style="display:flex; align-items:center; gap:0.9rem;">
@@ -280,8 +280,8 @@ window.PANCHADASHI_DECK = [
             <line x1="51" y1="36" x2="66" y2="36" stroke="#c86d44" stroke-width="1.8" stroke-dasharray="3,2"/>
           </svg>
           <div>
-            <h4>4. Infinite Regress (<em>Anavasthā</em>)</h4>
-            <p>Endless chain passing downstream—never reaches bedrock.</p>
+            <h4>4. Endless Chain (<em>Anavasthā</em> · Infinite Regress)</h4>
+            <p>A never-ending line passing onward—never reaches solid ground.</p>
           </div>
         </div>
       </div>
@@ -428,11 +428,11 @@ window.PANCHADASHI_DECK = [
     time: "10:30",
     beatLabel: "Book 4 · Two Pots",
     eyebrow: "FLIGHT 2 · BOOK 4 · STRESS TEST (vv. 4.31–4.37)",
-    title: "Clay Pot vs. Thought Pot: <em>\"What Happened to Ganesh?\"</em>",
-    subtitle: "Suffering co-varies directly with mental constructs (waking & dream), not physical objects alone.",
-    retentionNote: "Pairs our custom 'Two Pots' artwork with the gripping Ganesh story—making external realism vs. mental bondage unmistakable.",
-    sourceBasis: "Book 4, vv. 4.31–4.37 (Mrinmaya vs. Dheemaya Ghata)",
-    narration: "How do we test whether suffering lives in external matter or inside the mind? Book Four calls them the Clay Pot—Mrinmaya Ghata—and the Thought Pot—Dheemaya Ghata. Unlike extreme solipsism, Vidyaranya explicitly defends external realism in verses 4.36–37: real clay pots exist outside your head. Still, suffering tracks the Thought Pot. Imagine Vijay hears a false rumor that his son Ganesh died abroad: Vijay collapses in grief, even while his son is alive. Later, Ganesh tragically passes away before news arrives, and Vijay greets the morning smiling cheerfully. Grief tracked belief—proving liberation comes from changing our mental relationship to thoughts.",
+    title: "Clay Pot vs. Thought Pot: <em>Father &amp; Son Abroad</em>",
+    subtitle: "Emotional pain follows the story inside your mind, not the outer object alone.",
+    retentionNote: "Pairs our 'Two Pots' artwork with Vidyaranya's original Father & Son verses (vv. 4.34–4.35)—making outer reality vs. inner stress crystal clear.",
+    sourceBasis: "Chapter 4 (Dvaita Viveka), vv. 4.31–4.37",
+    narration: "How do we test whether stress lives in outer objects or inside the mind's story? Chapter Four compares the Clay Pot—Mrinmaya Ghata—with the Thought Pot—Dheemaya Ghata. Unlike a 'dream-only' view that denies the outside world, Vidyaranya explicitly affirms in verses 4.36 and 4.37 that real physical pots exist outside your head. Still, suffering follows the Thought Pot. In verses 4.34 and 4.35, a father hears a false rumor that his son died far away: though the son is safe abroad, the father weeps in agony. Conversely, if true bad news has not reached him yet, he feels no grief at all. Pain tracks mental belief—showing freedom comes from seeing our thoughts clearly.",
     renderBody: () => `
       <div class="slide-split art-left">
         <div class="art-frame">
@@ -449,8 +449,8 @@ window.PANCHADASHI_DECK = [
             <p>External fact: Loss occurred. Mental belief: "Safe." → <strong>Calm Cheer.</strong></p>
           </div>
           <div class="editorial-callout">
-            <strong>Against Solipsism (vv. 4.36–4.37)</strong>
-            Advaita affirms physical reality exists independently as cognitive input—yet locates bondage solely in clingy <em>mental representations</em>.
+            <strong>Not "Everything Is Just a Dream" (vv. 4.36–4.37)</strong>
+            Advaita accepts that outer objects exist as real shared facts—yet locates mental suffering in clingy <em>inner thoughts</em> about them.
           </div>
         </div>
       </div>
@@ -547,7 +547,7 @@ window.PANCHADASHI_DECK = [
           <ul class="slide-points" style="font-size:0.84rem;">
             <li><strong>1–4. Body, Senses, Breath, Moods:</strong> Inert, partial, or fickle.</li>
             <li><strong>5. Flash Mental Moments (Yogācāra):</strong> Like 24-fps film frames—requires a continuous screen.</li>
-            <li><strong>6. Pure Void (v. 6.76):</strong> Illusion needs a substratum; even emptiness needs an observer.</li>
+            <li><strong>6. Pure Void (v. 6.76):</strong> Even claiming "nothing exists" needs a real base and a witness noticing emptiness.</li>
             <li><strong>7. Sleep Blankness:</strong> Merely veiled awareness, not pure absence.</li>
           </ul>
           <p style="font-size:0.8rem; color:var(--muted); margin-top:0.35rem;">Also rejects atom-sized or body-sized separable souls (v. 6.85): anything composed of parts eventually breaks.</p>
@@ -582,13 +582,13 @@ window.PANCHADASHI_DECK = [
     title: "Four Vedic Statements, <em>One Semantic Rule</em>",
     subtitle: "Separating external limiters (Upadhi like pot-space) from intrinsic stains (Visheshana like red cloth).",
     retentionNote: "Demystifies 'Tat Twam Asi' via Devadatta semantics and Book 5's brilliant anti-ego 'Husk vs. Grain' warning.",
-    sourceBasis: "Book 5 (pd_ch5.pdf) & Text 33, vv. 5.1–5.8; Book 1, v. 1.47",
+    sourceBasis: "Chapter 5 (Mahavakya Viveka), vv. 5.1–5.8; Chapter 1, v. 1.47",
     narration: "Now we reach Flight Three: unifying individual experience with wider reality in Book Five, Mahavakya Viveka. How can ancient statements like 'Tat Twam Asi'—'That Thou Art'—equate a tiny anxious human with cosmic order without sounding absurd? Look at Pot-Space versus Red Cloth. Dye stains red cloth intrinsically, while a clay jar merely bounds empty space from outside—Upadhi—without changing the space inside. Apply Bhaga-Tyaga Lakshana: just as recognizing an old friend 'This is that Devadatta' drops young clothes vs. silver hair to spot one person, drop finite ego labels and cosmic ruler costumes to recognize one shared Awareness. And guard against spiritual boasting—celebrating 'I know Brahman!' is selling the empty husk after throwing away the wheat grain.",
     renderBody: () => `
       <div class="slide-split">
         <div class="svg-stage-box" style="padding:0.95rem;">
           <svg viewBox="0 0 360 215" width="100%">
-            <text x="14" y="20" fill="#4f9d8c" font-size="10.5" font-weight="700" letter-spacing="1.2">UPĀDHI vs. VIŚEṢAṆA (pd_ch5)</text>
+            <text x="14" y="20" fill="#4f9d8c" font-size="10.5" font-weight="700" letter-spacing="1.2">OUTER LIMIT (UPĀDHI) vs. INNER STAIN (VIŚEṢAṆA)</text>
             <!-- Pot Space -->
             <path d="M 46 65 L 40 135 Q 78 152 116 135 L 110 65" fill="rgba(79,157,140,0.12)" stroke="#d49b38" stroke-width="2"/>
             <text x="78" y="106" text-anchor="middle" fill="#4f9d8c" font-size="11" font-weight="700">Space Inside</text>
@@ -623,8 +623,8 @@ window.PANCHADASHI_DECK = [
             </div>
           </div>
           <div class="editorial-callout" style="margin-top:0.65rem;">
-            <strong>Equality Note (Book 5 p. 23 · Text 33 p. 8)</strong>
-            Shared Consciousness grounds deep human equality—and rules out any partisan tribal God of a "chosen group."
+            <strong>Shared Worth &amp; Humility (vv. 5.1–5.8)</strong>
+            One shared Consciousness undermines spiritual bragging and treats all beings as sharing the same silent center.
           </div>
         </div>
       </div>
@@ -640,7 +640,7 @@ window.PANCHADASHI_DECK = [
     title: "Dialogue Ethics (<em>Vaada</em> वाद) &amp; Interdependence (<em>Saptaanna</em>)",
     subtitle: "Seeking truth beats scoring ego points—and no human accomplishment is self-made.",
     retentionNote: "Connects non-dual insight directly to modern civil discourse and ecological stewardship.",
-    sourceBasis: "Book 1, pp. 65–66 (Katha); Book 4, vv. 4.10–4.16 (Saptaanna); Book 6.2, v. 6.168",
+    sourceBasis: "Chapter 1 (Katha Dialogue Rule); Chapter 4, vv. 4.10–4.16 (Saptaanna); Chapter 6, v. 6.168",
     narration: "Notice how Panchadashi links inner clarity to public ethics. Book One classifies conversations into three types still recognizable in any newsroom or comment section: Vaada, collaborative truth-seeking where both minds stay open; Jalpa, competitive debate fought merely to defeat a rival; and Vithanda, bad-faith trolling with no positive position of its own. Meanwhile, Book Four cites Saptaanna—the 'sevenfold food'—reminding us every meal and achievement distributes across humanity, ecosystems, and animal life. Far from solitary selfishness, clarity dismantles the myth of the isolated 'self-made' ego.",
     renderBody: () => `
       <div class="card-grid-3" style="margin-bottom:0.85rem;">
@@ -669,29 +669,29 @@ window.PANCHADASHI_DECK = [
     hudNode: "b5",
     time: "16:30",
     beatLabel: "Science Bridge",
-    eyebrow: "FLIGHT 3 · COGNITIVE SCIENCE & ANALYTIC PHILOSOPHY",
+    eyebrow: "FLIGHT 3 · MODERN PSYCHOLOGY & CLEAR THINKING",
     title: "The Laboratory Check: <em>Where Mind Science Agrees</em>",
-    subtitle: "Predictive appraisal, habit loops, flow states, and Bradley's Regress validate Panchadashi's psychology—without overclaiming physics.",
-    retentionNote: "Academic citation card layout mirrors the reference Gita video's laboratory beat while marking empirical boundaries.",
-    sourceBasis: "Books 1–6 cognitive mechanisms vs. F.H. Bradley (1893), Lazarus (1991), Csikszentmihalyi (1990)",
-    narration: "How does Panchadashi hold up inside the modern cognitive laboratory? Strikingly well on psychology and logic—provided we respect empirical limits. Book Four's 'Thought Pot' formula (X plus XYUV) anticipates Predictive Processing and Lazarus's cognitive appraisal theory: emotions track how the brain interprets signals through memory. Verse 1.55's collapse of meditator-and-meditated maps cleanly onto Csikszentmihalyi's Flow states. And verse 1.50's Four Doshas match F.H. Bradley's famous 1893 regress argument. Here is where science stops: neuroscience can map how predictive Thought Pots reduce suffering, even though non-dual metaphysics remains an open philosophical interpretation rather than a lab measurement.",
+    subtitle: "How mental framing, habit loops, deep focus, and endless-chain logic support Panchadashi's psychology—while staying honest about scientific limits.",
+    retentionNote: "Academic citation card layout mirrors the reference Gita video's laboratory beat while marking what science can and cannot test.",
+    sourceBasis: "Swami Vidyaranya's Chs. 1–6 vs. F.H. Bradley (1893), Lazarus (1991), Csikszentmihalyi (1990)",
+    narration: "How does Panchadashi hold up inside modern psychology and logic? Strikingly well on how the mind works—as long as we stay honest about where lab science stops. Chapter Four's 'Thought Pot' matches Lazarus's appraisal theory: stress depends on how our brain interprets events through old habits. Verse 1.55's quiet absorption maps cleanly onto Csikszentmihalyi's Flow states. And verse 1.50's Four Traps match philosopher F.H. Bradley's famous 1893 endless-chain argument. Here is our boundary: brain science confirms that stepping back from reactive thoughts lowers stress, whereas cosmic oneness remains a philosophical view rather than a physics lab measurement.",
     renderBody: () => `
       <div class="card-grid-2">
         <div class="doc-card" style="border-left:3px solid #4f9d8c;">
-          <h4>Predictive Appraisal (<em>Dhīmaya X + XYUV</em>)</h4>
-          <p><strong>Panchadashi Book 4:</strong> Suffering tracks mental valuation overlays.<br/><strong>Cognitive Science:</strong> Lazarus appraisal theory &amp; predictive brain models confirm affect tracks belief.</p>
+          <h4>Mental Framing (<em>Dhīmaya</em> Thought Pot)</h4>
+          <p><strong>Panchadashi Ch. 4:</strong> Suffering follows the mind's added story.<br/><strong>Psychology:</strong> Lazarus appraisal theory confirms emotions follow how we judge events.</p>
         </div>
         <div class="doc-card" style="border-left:3px solid #4f9d8c;">
-          <h4>Attribute Regress (Verse 1.50 · <em>4 Doṣas</em>)</h4>
-          <p><strong>Panchadashi Book 1:</strong> Relations linking qualities to substances regress infinitely.<br/><strong>Analytic Philosophy:</strong> Matches F.H. Bradley's 1893 Regress (<em>Appearance and Reality</em>).</p>
+          <h4>Attribute Chain (Verse 1.50 · <em>4 Doṣas</em>)</h4>
+          <p><strong>Panchadashi Ch. 1:</strong> Stacking endless properties creates circularity or an infinite chain.<br/><strong>Philosophy:</strong> Matches F.H. Bradley's 1893 argument (<em>Appearance and Reality</em>).</p>
         </div>
         <div class="doc-card" style="border-left:3px solid #d49b38;">
           <h4>Habit Rewiring &amp; Flow (vv. 1.55, 2.72)</h4>
-          <p><strong>Panchadashi:</strong> Repetition carves deep grooves (<em>Vāsanās</em>); <em>Triputi</em> dissolves in absorption.<br/><strong>Psychology:</strong> Hebbian habit loops &amp; Csikszentmihalyi's Flow states.</p>
+          <p><strong>Panchadashi:</strong> Repetition deepens habits (<em>Vāsanās</em>); quiet focus softens ego separation.<br/><strong>Psychology:</strong> Hebbian habit loops &amp; Csikszentmihalyi's Flow states.</p>
         </div>
         <div class="doc-card" style="border-left:3px solid #c86d44;">
-          <h4>Scientific Scope Guardrail</h4>
-          <p>Psychology validates cognitive dis-identification (stress relief); cosmic non-duality (<em>Ātman = Brahman</em>) remains philosophy, not quantum physics.</p>
+          <h4>Science Boundary Guardrail</h4>
+          <p>Psychology validates mental step-back for stress relief; cosmic non-duality (<em>Ātman = Brahman</em>) stays philosophy, not lab physics.</p>
         </div>
       </div>
     `
@@ -706,29 +706,29 @@ window.PANCHADASHI_DECK = [
     title: "What Does <em>Not</em> Pass Logic: Keeping Signal Clean",
     subtitle: "Great texts can hold brilliant philosophy alongside pre-modern science and social bias. We separate the two.",
     retentionNote: "Directly fulfills the user's goal of honest critical rigor without throwing away the profound core.",
-    sourceBasis: "Corpus Audit across Books 1–6.2 (Castes, Gender, Polemics, Medical/Physics Slips)",
-    narration: "Any honest study of our source PDFs must apply the exact same critical scrutiny inside the tradition as outside it. Across the lectures and commentaries, real blind spots appear: defenses of fourfold caste hierarchy, medieval patriarchal metaphors, fierce polemics mocking Buddhists and other traditions, insisting logic must always bow to scripture—'Shruti Anusarini Yukti'—and factual slips like confusing Alzheimer's with simple amnesia, repeating 'sweat-born' biology, or misstating quantum wave-particle collapse. By naming these plainly and setting them aside, we honor what is genuinely universal in Panchadashi—clarity, rigor, and freedom from mental clutter—without pretending every cultural artifact was infallible.",
+    sourceBasis: "Honest Review of Swami Vidyaranya's Original Sanskrit Verses (Chs. 1–6)",
+    narration: "Any honest study of a 14th-century classic must apply the exact same critical lens inside the text as outside it. Even in Swami Vidyaranya's original Sanskrit verses, real limits show up: placing scripture automatically above independent reason in verse 2.108, calling Buddhist thinkers 'dull-minded' and 'foolish' in verse 2.31, relying on big unverified jumps like an invisible fourth state or soul rebirth rules, assuming 14th-century gender roles and caste duties in verses 4.18 to 4.23 and 6.163, and repeating pre-modern nature lore like 'sweat-born' creatures. Naming these plainly lets us keep what is universal—clear reasoning and freedom from mental clutter—without pretending ancient verses were perfect.",
     renderBody: () => `
       <div class="card-grid-2">
         <div class="doc-card" style="border-top:3px solid #4f9d8c;">
-          <h4>Keep · Passes Independent Logic</h4>
+          <h4>Keep · Passes Everyday Logic</h4>
           <ul class="slide-points" style="font-size:0.82rem; margin-top:0.4rem;">
-            <li>3-state witnessing invariance (<em>Anvaya-Vyatireka</em>)</li>
-            <li>Peeled onion subject-object proof (v. 3.12)</li>
-            <li>Four Regress Fallacies (v. 1.50)</li>
-            <li>Clay Pot vs. Thought Pot emotional appraisal</li>
-            <li><em>Upādhi</em> vs. <em>Viśeṣaṇa</em> &amp; <em>Manda → Teevra</em> cascade</li>
+            <li>3-state witnessing test (<em>Anvaya-Vyatireka</em>)</li>
+            <li>Peeled onion subject-object check (v. 3.12)</li>
+            <li>Four Endless-Chain Traps (v. 1.50)</li>
+            <li>Clay Pot vs. Thought Pot emotional framing</li>
+            <li><em>Upādhi</em> vs. <em>Viśeṣaṇa</em> &amp; <em>Manda → Teevra</em> steps</li>
             <li>Truth-seeking <em>Vāda</em> ethics &amp; interdependence</li>
           </ul>
         </div>
         <div class="doc-card" style="border-top:3px solid #c86d44;">
-          <h4>Flag &amp; Set Aside · Historical / Logical Baggage</h4>
+          <h4>Question &amp; Contextualize · Verse Limits</h4>
           <ul class="slide-points" style="font-size:0.82rem; margin-top:0.4rem;">
-            <li>Naturalizing caste hierarchy &amp; <em>Manu Smṛti</em> idealization</li>
-            <li>Patriarchal metaphors &amp; ableist wording</li>
-            <li>Ad-hominem polemics against Buddhists &amp; other faiths</li>
-            <li>Dogmatic subordination of reason to scripture</li>
-            <li>Pre-modern biology ("sweat-born"), Alzheimer's = amnesia, &amp; inverted quantum claims</li>
+            <li>Scripture put above open logic (v. 2.108 &amp; v. 6.32)</li>
+            <li>Harsh name-calling against Buddhists (v. 2.31: <em>tamasvinaḥ / maurkhyāt</em>)</li>
+            <li>Unverified jumps (4th state v. 1.41; Karma/rebirth v. 6.85)</li>
+            <li>14th-century family &amp; birth-duty views (vv. 4.18–4.23, 6.163)</li>
+            <li>Pre-modern nature ideas ("sweat-born" creatures &amp; 5-element mixing)</li>
           </ul>
         </div>
       </div>
@@ -762,7 +762,7 @@ window.PANCHADASHI_DECK = [
         </div>
         <div class="doc-card" style="border-left:3px solid #c86d44;">
           <h4>Book 4 · Clay vs. Thought Pot</h4>
-          <p>Stress tracks mental belief (Ganesh test); brooding cascades into anger.</p>
+          <p>Stress tracks mental belief (Father &amp; Son vv. 4.34–35); brooding cascades into anger.</p>
         </div>
         <div class="doc-card" style="border-left:3px solid #c86d44;">
           <h4>Book 6 · The White Canvas</h4>
@@ -814,23 +814,23 @@ window.PANCHADASHI_DECK = [
     title: "Explore the Interactive Studio &amp; <em>Full Texts</em>",
     subtitle: "Ready for Phase 2: Narration Audio, Ambient Bed & Synchronized Animation.",
     retentionNote: "Low-friction final reflection question reinforces viewer synthesis right after finishing.",
-    sourceBasis: "Swami Vidyaranya Panchadashi · CIF Study Texts (Books 1–6.2 & Text 33)",
-    narration: "The book that began by asking who keeps watching while your body and thoughts vanish in sleep leaves us with a clean practical compass: notice what fluctuates, question the stories your mind adds, argue in good faith to learn rather than win, and drop what doesn't pass reason. All nine source PDFs, interactive concept labs, critical notes, flashcards, and full English, Hindi, and Marathi study modules await in our Panchadashi Study Studio. Before you close, ask yourself: which single idea—the Three-State Watcher, the Four Regress Traps, or Clay Pot vs. Thought Pot—changed how you look at your own mind today?",
+    sourceBasis: "Swami Vidyaranya's Original Sanskrit Panchadashi (Chs. 1–6 Deep Dive & 15-Chapter Map)",
+    narration: "The book that began by asking who keeps watching while your body and thoughts vanish in sleep leaves us with a clean practical compass: notice what fluctuates, question the stories your mind adds, argue in good faith to learn rather than win, and drop what doesn't pass reason. Swami Vidyaranya's original Sanskrit chapters, interactive concept labs, critical notes, flashcards, and full English, Hindi, and Marathi study guides await in our Panchadashi Study Studio. Before you close, ask yourself: which single idea—the Three-State Watcher, the Four Endless-Chain Traps, or Clay Pot vs. Thought Pot—changed how you look at your own mind today?",
     renderBody: () => `
       <div class="slide-split">
         <div class="doc-card" style="padding:1rem 1.15rem;">
           <h4>Sources &amp; Study Companion</h4>
           <ul class="slide-points" style="font-size:0.84rem;">
-            <li><strong>Primary Classic:</strong> <em>Panchadashi</em> (पञ्चदशी) by Swami Vidyaranya</li>
-            <li><strong>Study Series:</strong> Books 1–6.2 &amp; Text 33 (<em>Mahavakya Viveka</em>), CIF / Swami Gurubhaktananda lectures</li>
-            <li><strong>Interactive Companion:</strong> 7 Trilingual Books + 5 Logic Labs + 6 Critique Categories in <em>Panchadashi Study Studio</em></li>
+            <li><strong>Primary Classic:</strong> <em>Panchadashi</em> (पञ्चदशी) — Swami Vidyaranya's original Sanskrit verses</li>
+            <li><strong>Study Focus:</strong> Deep study of Chapters 1–6 plus full overview of Chapters 7–15</li>
+            <li><strong>Interactive Companion:</strong> 6 Core Chapters + 5 Logic Labs + 5 Critical Review Themes in <em>Panchadashi Study Studio</em></li>
           </ul>
         </div>
         <div>
           <div class="editorial-callout" style="margin-top:0; padding:1rem 1.15rem;">
             <strong>Closing Question</strong>
             <span style="font-family:var(--font-serif); font-size:1.1rem; color:var(--cream-bright); display:block; margin-top:0.25rem;">
-              "Which idea—the Three-State Watcher, Four Regress Traps, or Clay Pot vs. Thought Pot—challenged your view of the mind most?"
+              "Which idea—the Three-State Watcher, Four Endless-Chain Traps, or Clay Pot vs. Thought Pot—challenged your view of the mind most?"
             </span>
           </div>
           <p class="muted-text" style="margin-top:0.9rem; font-size:0.82rem;">
