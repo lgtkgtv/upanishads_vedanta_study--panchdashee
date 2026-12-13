@@ -3,6 +3,19 @@ window.VEDANTA_DATA = window.VEDANTA_DATA || {};
 window.VEDANTA_DATA.meta = {
   title: "Panchadashi Interactive Study Studio",
   subtitle: "A Clear, Practical & Logical Study Guide to Swami Vidyaranya's Original Sanskrit Panchadashi",
+  whyStudy: {
+    badge: "Why Read This Book?",
+    title: "Why Study the Panchadashi — In Hindu Vedanta & For Any Curious Mind",
+    vedantaTitle: "1. Its Place Inside Hindu Vedanta",
+    vedantaDesc: "Among the three great pillars of Vedanta — the ancient Upanishads (poetic visions), the Bhagavad Gita (life-guidance in action), and the Brahma Sutras (dense logic debates) — beginners often feel lost. Written around 1350 CE by scholar-sage Swami Vidyaranya, the Panchadashi ('Fifteen Chapters') works like an approachable master-class: turning subtle Upanishad ideas into everyday stories, diagrams, and clear step-by-step reasoning organized around Existence (Sat सत्), Awareness (Chit चित्), and Quiet Peace (Ananda आनन्द).",
+    globalTitle: "2. Why Non-Hindus & Global Learners Read It",
+    globalDesc: "You do not need any religious belief or ritual background to use the Panchadashi. Swami Vidyaranya builds almost every argument from universal human experiences — waking, dreaming, deep sleep, anger, worry, and perception — making it rich territory for comparative world philosophy, psychology, and ethics:",
+    pillars: [
+      { label: "Philosophy of Mind & Science", text: "Tests whether anything in consciousness stays steady across brain states, separates outer measurements from the first-person Observer, and spots infinite logic loops (v. 1.50) centuries before modern Western metaphysics." },
+      { label: "Psychology & Emotional Hygiene", text: "Distinguishes neutral physical facts from the emotional stories our minds invent ('Clay Pot vs. Thought Pot'), and unpacks how idle daydreaming snowballs into anger." },
+      { label: "Ethics, Sociology & Fair Debate", text: "Teaches honest truth-seeking dialogue (Vaada वाद) over ego-driven arguing or online nitpicking, defines selfless goodwill (Dharma Megham धर्ममेघ), and lets us critically examine medieval social hierarchies alongside universal insights." }
+    ]
+  },
   authorsNote: {
     originalAuthor: "Sri Swami Vidyaranya (also known as Madhavacharya, 14th-century scholar-sage of Vijayanagara; tradition also honours his guru Sri Bharati Tirtha).",
     chronologyNote: "Swami Vidyaranya wrote the Panchadashi (पञ्चदशी — 'The Fifteen Chapters') in Sanskrit during the 14th century (~1334–1386 CE). All chapters, verses, and interpretations on this site follow Swami Vidyaranya's original Sanskrit verses and trustworthy classical translations (such as Swami Swahananda and Swami Krishnananda), written in plain, everyday language."
@@ -10,7 +23,6 @@ window.VEDANTA_DATA.meta = {
   pdfInventory: [
     {
       filename: "Ch. 1 · Tattwa Viveka",
-      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_01.html",
       code: "Part 1 · Sat (Existence)",
       book: "Chapter 1: Tattwa Viveka (तत्त्वविवेक)",
       title: "Telling Reality Apart from Temporary Changes",
@@ -22,7 +34,6 @@ window.VEDANTA_DATA.meta = {
     },
     {
       filename: "Ch. 2 · Pancha Maha Bhoota Viveka",
-      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_02.html",
       code: "Part 1 · Sat (Existence)",
       book: "Chapter 2: Pancha Maha Bhoota Viveka (पञ्चमहाभूतविवेक)",
       title: "The Five Elements & Undivided Existence",
@@ -34,7 +45,6 @@ window.VEDANTA_DATA.meta = {
     },
     {
       filename: "Ch. 3 · Pancha Kosha Viveka",
-      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_03.html",
       code: "Part 1 · Sat (Existence)",
       book: "Chapter 3: Pancha Kosha Viveka (पञ्चकोशविवेक)",
       title: "Peeling the Five Sheaths Inside",
@@ -46,7 +56,6 @@ window.VEDANTA_DATA.meta = {
     },
     {
       filename: "Ch. 4 · Dvaita Viveka",
-      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_04.html",
       code: "Part 1 · Sat (Existence)",
       book: "Chapter 4: Dvaita Viveka (द्वैतविवेक)",
       title: "World Facts vs. Mind Stories",
@@ -58,7 +67,6 @@ window.VEDANTA_DATA.meta = {
     },
     {
       filename: "Ch. 5 · Mahavakya Viveka",
-      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_05.html",
       code: "Part 1 · Sat (Existence)",
       book: "Chapter 5: Mahavakya Viveka (महावाक्यविवेक)",
       title: "The Four Great Upanishad Sayings",
@@ -70,7 +78,6 @@ window.VEDANTA_DATA.meta = {
     },
     {
       filename: "Ch. 6 (Part 1) · Chitra Deepa",
-      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_06.html",
       code: "Part 2 · Chit (Awareness)",
       book: "Chapter 6 (vv. 1–101): Chitra Deepa (चित्रदीप)",
       title: "The Painted Canvas & Seven Rival Views",
@@ -82,7 +89,6 @@ window.VEDANTA_DATA.meta = {
     },
     {
       filename: "Ch. 6 (Part 2) · Chitra Deepa",
-      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_06.html",
       code: "Part 2 · Chit (Awareness)",
       book: "Chapter 6 (vv. 102–290): Chitra Deepa (चित्रदीप)",
       title: "Cosmic Order, Maya & Deep Habits",
@@ -94,7 +100,6 @@ window.VEDANTA_DATA.meta = {
     },
     {
       filename: "Chs. 7–10 · Rest of Deepa",
-      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_07.html",
       code: "Part 2 · Chit (Overview)",
       book: "Chapters 7–10: Tripti, Kutastha, Dhyana & Nataka Deepa",
       title: "Contentment, Anvil, Meditation & Stage Lamp",
@@ -106,7 +111,6 @@ window.VEDANTA_DATA.meta = {
     },
     {
       filename: "Chs. 11–15 · Ananda",
-      sourceUrl: "https://www.swami-krishnananda.org/panch/panch_11.html",
       code: "Part 3 · Ananda (Overview)",
       book: "Chapters 11–15: Yoga, Atma, Advaita, Vidya & Vishaya Ananda",
       title: "Five Lenses on Calm Joy (Ananda)",
