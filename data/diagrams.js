@@ -130,7 +130,7 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
       ch10lLamp: "Steady Witness Lamp (Sākṣī)",
       ch10lKing: "Patron (Ego 'I')",
       ch10lDancer: "Dancer (Intellect & Moods)",
-      ch10lCrowd: "Musicians & Crowd (Senses & World)",
+      ch10lCrowd: "Musicians (Senses & World)",
       ch10lNote: "Lights the busy show AND the empty stage equally without getting scratched!",
       ch10tTitle: "THREE SHOWTIMES, ONE CALM STAGE LIGHT (v. 10.12)",
       ch10tWake: "Act 1: Waking Drama",
@@ -922,22 +922,22 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
   // ---------- CH 10: NATAKA DEEPA ----------
   if (svgKey === "stagelamp") {
     return `
-      <svg viewBox="0 0 640 232" width="100%" role="img" aria-label="${esc(t.ch10lTitle)}">
+      <svg viewBox="0 0 640 240" width="100%" role="img" aria-label="${esc(t.ch10lTitle)}">
         <text x="320" y="18" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="700">${esc(t.ch10lTitle)}</text>
-        <circle cx="320" cy="64" r="24" fill="rgba(245,158,11,0.25)" stroke="var(--primary)" stroke-width="2.4"/>
-        <text x="320" y="68" text-anchor="middle" fill="var(--primary)" font-size="10" font-weight="700">LAMP</text>
-        <text x="320" y="104" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700">${esc(t.ch10lLamp)}</text>
-        <line x1="302" y1="84" x2="120" y2="132" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3"/>
-        <line x1="320" y1="88" x2="320" y2="132" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3"/>
-        <line x1="338" y1="84" x2="520" y2="132" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3"/>
-        <rect x="20" y="132" width="184" height="52" rx="9" fill="var(--indigo-soft)" stroke="var(--indigo)"/>
-        <text x="112" y="162" text-anchor="middle" fill="var(--indigo)" font-size="10.5" font-weight="700">${esc(t.ch10lKing)}</text>
-        <rect x="228" y="132" width="184" height="52" rx="9" fill="rgba(245,158,11,0.1)" stroke="var(--primary)"/>
-        <text x="320" y="162" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">${esc(t.ch10lDancer)}</text>
-        <rect x="436" y="132" width="184" height="52" rx="9" fill="rgba(13,148,136,0.1)" stroke="var(--teal)"/>
-        <text x="528" y="162" text-anchor="middle" fill="var(--teal)" font-size="10.5" font-weight="700">${esc(t.ch10lCrowd)}</text>
-        <rect x="20" y="196" width="600" height="26" rx="6" fill="var(--bg-subtle)" stroke="var(--border)"/>
-        <text x="320" y="213" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="600">${esc(t.ch10lNote)}</text>
+        <text x="320" y="38" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700">${esc(t.ch10lLamp)}</text>
+        <circle cx="320" cy="70" r="24" fill="rgba(245,158,11,0.25)" stroke="var(--primary)" stroke-width="2.4"/>
+        <text x="320" y="74" text-anchor="middle" fill="var(--primary)" font-size="10" font-weight="700">LAMP</text>
+        <line x1="300" y1="88" x2="120" y2="136" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="320" y1="94" x2="320" y2="136" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="340" y1="88" x2="520" y2="136" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <rect x="20" y="136" width="184" height="52" rx="9" fill="var(--indigo-soft)" stroke="var(--indigo)"/>
+        <text x="112" y="166" text-anchor="middle" fill="var(--indigo)" font-size="10.5" font-weight="700">${esc(t.ch10lKing)}</text>
+        <rect x="228" y="136" width="184" height="52" rx="9" fill="rgba(245,158,11,0.1)" stroke="var(--primary)"/>
+        <text x="320" y="166" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">${esc(t.ch10lDancer)}</text>
+        <rect x="436" y="136" width="184" height="52" rx="9" fill="rgba(13,148,136,0.1)" stroke="var(--teal)"/>
+        <text x="528" y="166" text-anchor="middle" fill="var(--teal)" font-size="10" font-weight="700">${esc(t.ch10lCrowd)}</text>
+        <rect x="20" y="202" width="600" height="26" rx="6" fill="var(--bg-subtle)" stroke="var(--border)"/>
+        <text x="320" y="219" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="600">${esc(t.ch10lNote)}</text>
       </svg>
     `;
   }

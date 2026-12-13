@@ -1468,11 +1468,11 @@ window.VEDANTA_DATA.chapters = [
         points: [
           {
             label: "Meet the Cast Inside Your Own Head",
-            text: "Swami Vidyaranya walks you into a candlelit classical theatre hall and assigns roles cleanly (v. 10.14): your bossy ego-sense ('I want praise! Me first!' = Ahamkara अहङ्कार) is the **Patron** sitting in the front row; your quick-shifting intellect and moods (Mati / Buddhi मति) are the **Dancer** spinning on stage; and your eyes, ears, and outer sights (Akshani अक्षणि) are the **Musicians & Audience**."
+            text: "Swami Vidyaranya walks you into a candlelit classical theatre hall and assigns roles cleanly (v. 10.14): your bossy ego-sense ('I want praise! Me first!' = Ahamkara अहङ्कार) is the Patron sitting in the front row; your quick-shifting intellect and moods (Mati / Buddhi मति) are the Dancer spinning on stage; and your eyes, ears, and outer sights (Akshani अक्षणि) are the Musicians & Audience."
           },
           {
             label: "The One Cast Member Nobody Mentions",
-            text: "Without one strong **Stage Lamp** (Nataka Deepa नाटकदीप) hanging silently above the center of the stage, the Patron wouldn't see a single step, the Dancer couldn't spot her props, and the musicians wouldn't read a note!"
+            text: "Without one strong Stage Lamp (Nataka Deepa नाटकदीप) hanging silently above the center of the stage, the Patron wouldn't see a single step, the Dancer couldn't spot her props, and the musicians wouldn't read a note!"
           },
           {
             label: "Equal Light With Zero Sides Taken",
@@ -1617,7 +1617,7 @@ window.VEDANTA_DATA.chapters = [
         points: [
           {
             label: "The Three-Way Happiness Map (v. 11.11)",
-            text: "Opening Part 3 of the Panchadashi (Ananda आनन्द), Swami Vidyaranya divides all human happiness into three connected layers: (1) **Brahmananda** (ब्रह्मानन्द — built-in, worry-free Awareness itself), (2) **Vasanananda** (वासनानन्द — the gentle leftover peace experienced during deep rest or quiet absorption), and (3) **Vishayananda** (विषयानन्द — fleeting thrill when getting an outer object you wished for)."
+            text: "Opening Part 3 of the Panchadashi (Ananda आनन्द), Swami Vidyaranya divides all human happiness into three connected layers: (1) Brahmananda (ब्रह्मानन्द — built-in, worry-free Awareness itself), (2) Vasanananda (वासनानन्द — the gentle leftover peace experienced during deep rest or quiet absorption), and (3) Vishayananda (विषयानन्द — fleeting thrill when getting an outer object you wished for)."
           },
           {
             label: "Why the Exact Same Treat Stops Thrilling You",
@@ -1669,7 +1669,7 @@ window.VEDANTA_DATA.chapters = [
         points: [
           {
             label: "Bhrigu Peels Deeper Layers (v. 11.12)",
-            text: "Citing young Bhrigu learning from his father Varuna in the Taittiriya Upanishad, Verse 11.12 traces how inquiry sets aside body, breath, busy moods, and analytical intellect until it notices how peaceful awareness turns **inward** (Antarmukha अन्तःमुख, v. 11.65)."
+            text: "Citing young Bhrigu learning from his father Varuna in the Taittiriya Upanishad, Verse 11.12 traces how inquiry sets aside body, breath, busy moods, and analytical intellect until it notices how peaceful awareness turns inward (Antarmukha अन्तःमुख, v. 11.65)."
           },
           {
             label: "Two Mirrors of One Reality",
