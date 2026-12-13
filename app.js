@@ -825,231 +825,372 @@
   function renderCh1Diagram(svgKey, lang) {
     const L = {
       en: {
-        cLoud: "LOUD EGO NOISE: 'I need more! Worry! Status!'",
+        cTitle: "INSIDE ONE HALL · FATHER WATCHING THE CHOIR",
+        cLoud: "Choir Noise: 'NEED MORE!' · 'WORRY!'",
+        cFather: "Father sees lips move",
         cSon: "Quiet Child",
-        cLips: "Lips moving = Singing exists!",
-        cMasked: "Drowned out ≠ Stopped singing",
-        cNote: "Quiet inner peace is hidden by noise, not missing.",
+        cMasked: "Noise hides song ≠ Song stopped",
+        cNote: "Quiet peace is already inside you—reactive noise just drowns it out.",
         lSource: "One Pure Awareness (Chit चित्) · Like Electricity",
-        lMaya: "Clear Glass (Māyā माया)",
-        lIshwara: "Cosmic Order (Īśwara)",
-        lAvidya: "Dusty Glass (Avidyā अविद्या)",
-        lJiva: "Worried Ego (Jīva)",
-        lRecipe: "50% + 4×12.5% Element Model",
-        lLadder: "Training Ladder: Step up, then fold away!",
-        mStrip: "1. PEEL THE 5 OUTER LAYERS (MUNJA GRASS)",
-        mLayers: ["Food Body", "Energy", "Moods", "Intellect", "Sleep Fog"],
-        mCore: "Untouched Witness",
-        mDevTitle: "2. DROP CLASHING SURFACE TAGS ('DEVADATTA')",
+        lMaya: "Clean Bulb · Māyā (माया)",
+        lIshwara: "Cosmic Order (Īśwara ईश्वर)",
+        lAvidya: "Dusty Bulb · Avidyā (अविद्या)",
+        lJiva: "Foggy Ego (Jīva जीव)",
+        lRecipe: "Space, Air, Fire, Water, Earth · 50% + 4×12.5%",
+        lLadder: "Training Ladder: Learn, then fold away!",
+        mWhirl: "Whirlpools",
+        mStrip: "1. PEEL THE 5 NESTED LAYERS AROUND ONE REED (MUNJA GRASS)",
+        mLayers: ["1. Food", "2. Energy", "3. Moods", "4. Intellect", "5. Sleep"],
+        mCore: "Inner Reed: Steady Witness",
+        mDevTitle: "2. CROSS OUT CLASHING OUTER LABELS ('DEVADATTA' → 'TAT TWAM ASI')",
         mDev1: "1996 · Black Hair",
-        mDev2: "2026 · Grey Hair",
-        mDrop: "Drop changing labels →",
-        mSame: "Same Witness Inside!",
+        mDev2: "2026 · Silver Hair",
+        mTag1: "Youth & Hostel",
+        mTag2: "Suit & Airport",
+        mSame: "Same Friend Inside",
+        mSameSub: "(= Shared Awareness!)",
+        fHead: "Suppose nothing exists without a Helper Property V1 — what holds V1 up?",
         f1: "1. Self (Ātmā-āśraya)",
-        f1s: "Left foot → Right foot",
+        f1s: "Passes to own foot",
         f2: "2. Mutual (Anyonya)",
         f2s: "2 players · No ground",
         f3: "3. Circle (Chakraka)",
-        f3s: "Closed loop forever",
+        f3s: "Loops round forever",
         f4: "4. Endless Chain (Anavasthā)",
-        f4s: "No bedrock underneath!"
+        f4s: "Never hits solid ground!",
+        dSun: "Clarity (Sun)",
+        dCloud: "Dharma Megham (Rain-Cloud)",
+        dRain: "Natural fairness & kindness — no applause needed!",
+        dGreen: "Dry fields nourished"
       },
       hi: {
-        cLoud: "तेज़ मन-शोर: 'मुझे और चाहिए! चिंता! पद!'",
+        cTitle: "एक ही हॉल में · समूह-गान देखते पिता",
+        cLoud: "तेज़ शोर: 'और चाहिए!' · 'चिंता!'",
+        cFather: "पिता होंठ हिलते देखते हैं",
         cSon: "शांत बच्चा",
-        cLips: "होंठ हिल रहे हैं = गाना मौजूद!",
-        cMasked: "सुनाई न देना ≠ गाना रुक गया",
-        cNote: "भीतर की शांति शोर से ढकी है, खोई नहीं है।",
+        cMasked: "शोर से दबा ≠ गाना बंद हुआ",
+        cNote: "भीतरी शांति पहले से मौजूद है—मन का शोर बस उसे दबा देता है।",
         lSource: "एक शुद्ध चेतना (चित्) · बिजली के समान",
-        lMaya: "साफ़ काँच (माया)",
+        lMaya: "साफ़ बल्ब · माया",
         lIshwara: "सृष्टि-नियम (ईश्वर)",
-        lAvidya: "धूल भरा काँच (अविद्या)",
+        lAvidya: "धूल भरा बल्ब · अविद्या",
         lJiva: "सीमित जीव (जीव)",
-        lRecipe: "50% + 4×12.5% तत्त्व मॉडल",
+        lRecipe: "आकाश, वायु, अग्नि, जल, पृथ्वी · 50% + 4×12.5%",
         lLadder: "प्रशिक्षण सीढ़ी: समझकर हटा दें!",
-        mStrip: "1. 5 बाहरी परतें छीलें (मूंज घास)",
-        mLayers: ["अन्न-शरीर", "प्राण", "मन-भाव", "बुद्धि", "नींद-आवरण"],
-        mCore: "अखंड साक्षी तिनका",
-        mDevTitle: "2. विरोधी ऊपरी लेबल छोड़ें ('देवदत्त')",
+        mWhirl: "भँवर",
+        mStrip: "1. एक तिनके के चारों ओर लिपटी 5 परतें छीलें (मूंज घास)",
+        mLayers: ["1. अन्न", "2. प्राण", "3. मन", "4. बुद्धि", "5. नींद"],
+        mCore: "भीतरी तिनका: अचल साक्षी",
+        mDevTitle: "2. विरोधी ऊपरी लेबल काटें ('देवदत्त' → 'तत्त्वमसि')",
         mDev1: "1996 · काले बाल",
         mDev2: "2026 · सफेद बाल",
-        mDrop: "बदलते रूप छोड़ें →",
-        mSame: "दोनों में वही चेतना!",
+        mTag1: "युवा व हॉस्टल",
+        mTag2: "सूट व एयरपोर्ट",
+        mSame: "दोनों में वही मित्र",
+        mSameSub: "(= एक ही चेतना!)",
+        fHead: "मान लें हर वस्तु को सहायक गुण V1 चाहिए — तो V1 को कौन टिकाएगा?",
         f1: "1. आत्माश्रय (खुद को)",
-        f1s: "बायाँ → दायाँ पैर",
+        f1s: "खुद अपने पैर को पास",
         f2: "2. अन्योन्याश्रय",
-        f2s: "2 खिलाड़ी · कोई आधार नहीं",
+        f2s: "2 खिलाड़ी · कोई ज़मीन नहीं",
         f3: "3. चक्रक (गोल घेरा)",
         f3s: "बंद चक्कर कभी न टूटे",
         f4: "4. अनवस्था (अनंत कतार)",
-        f4s: "कभी ठोस ज़मीन न मिले!"
+        f4s: "कभी ठोस ज़मीन न मिले!",
+        dSun: "स्पष्ट समझ",
+        dCloud: "धर्ममेघ (वर्षा-बादल)",
+        dRain: "सहज न्याय व करुणा — बिना किसी प्रशंसा की चाह के!",
+        dGreen: "सूखे खेत हरियाले हुए"
       },
       mr: {
-        cLoud: "मनाचा गोंगाट: 'मला आणखी हवे! चिंता! मान!'",
+        cTitle: "एकाच सभागृहात · गायक-समूह पाहणारे वडील",
+        cLoud: "मोठा गोंगाट: 'आणखी हवे!' · 'चिंता!'",
+        cFather: "वडिलांना ओठ हलताना दिसतात",
         cSon: "शांत मुलगा",
-        cLips: "ओठ हलतात = गाणे सुरू आहे!",
-        cMasked: "ऐकू न येणे ≠ गाणे थांबले",
-        cNote: "आतील शांतता गोंगाटात लपली आहे, हरवलेली नाही.",
+        cMasked: "गोंगाटात दडले ≠ गाणे थांबले",
+        cNote: "आतील शांतता आधीच आहे—मनाचा गोंगाट फक्त तिला झाकतो.",
         lSource: "एक शुद्ध जाणीव (चित्) · विजेप्रमाणे",
-        lMaya: "स्वच्छ काच (माया)",
+        lMaya: "स्वच्छ बल्ब · माया",
         lIshwara: "विश्वनियम (ईश्वर)",
-        lAvidya: "धुळीचा काच (अविद्या)",
+        lAvidya: "धुळीचा बल्ब · अविद्या",
         lJiva: "मर्यादित जीव (जीव)",
-        lRecipe: "50% + 4×12.5% तत्त्व रचना",
+        lRecipe: "आकाश, वायू, अग्नी, जल, पृथ्वी · 50% + 4×12.5%",
         lLadder: "शिकवण्याची शिडी: समजून बाजूला ठेवा!",
-        mStrip: "1. 5 बाहेरील थर सोला (मुंजा गवत)",
-        mLayers: ["अन्न-देह", "प्राण", "मन-भाव", "बुद्धी", "झोप-पडदा"],
-        mCore: "अखंड साक्षी गाभा",
-        mDevTitle: "2. विरोधी लेबल सोडा ('देवदत्त')",
+        mWhirl: "भोवरे",
+        mStrip: "1. एका गाभ्याभोवतीचे 5 थर सोला (मुंजा गवत)",
+        mLayers: ["1. अन्न", "2. प्राण", "3. मन", "4. बुद्धी", "5. झोप"],
+        mCore: "आतील गाभा: अचल साक्षी",
+        mDevTitle: "2. विरोधी बाह्य लेबले खोडून काढा ('देवदत्त' → 'तत्त्वमसि')",
         mDev1: "1996 · काळे केस",
         mDev2: "2026 · पांढरे केस",
-        mDrop: "बदलते वेष सोडा →",
-        mSame: "दोन्हींत तोच साक्षी!",
+        mTag1: "तरुण व हॉस्टेल",
+        mTag2: "सूट व विमानतळ",
+        mSame: "दोन्हींत तोच मित्र",
+        mSameSub: "(= एकच जाणीव!)",
+        fHead: "समजा प्रत्येक गोष्टीला गुण V1 हवा — तर V1 ला खाली कोण सावरणार?",
         f1: "1. आत्माश्रय (स्वतःलाच)",
-        f1s: "डावा → उजवा पाय",
+        f1s: "स्वतःच्याच पायाला पास",
         f2: "2. अन्योन्याश्रय",
         f2s: "2 खेळाडू · आधार नाही",
         f3: "3. चक्रक (गोलाकार)",
         f3s: "बंद वर्तुळ कायमचे",
         f4: "4. अनवस्था (अंतहीन रांग)",
-        f4s: "कधीच स्थिर जमीन नाही!"
+        f4s: "कधीच स्थिर जमीन नाही!",
+        dSun: "स्पष्ट जाणीव",
+        dCloud: "धर्ममेघ (पावसाळी ढग)",
+        dRain: "सहज प्रामाणिकपणा व दया — कोणत्याही कौतुकाविना!",
+        dGreen: "सुकलेली शेते बहरली"
       }
     }[lang] || {};
 
     const t = L.cLoud ? L : {
-      cLoud: "LOUD EGO NOISE", cSon: "Child", cLips: "Lips moving", cMasked: "Masked", cNote: "",
-      lSource: "Awareness", lMaya: "Maya", lIshwara: "Ishwara", lAvidya: "Avidya", lJiva: "Jiva", lRecipe: "50%+4x12.5%", lLadder: "Ladder",
-      mStrip: "Peel 5 layers", mLayers: ["1","2","3","4","5"], mCore: "Witness", mDevTitle: "Devadatta", mDev1: "1996", mDev2: "2026", mDrop: "Drop →", mSame: "Same Witness",
-      f1: "1. Self", f1s: "", f2: "2. Mutual", f2s: "", f3: "3. Circle", f3s: "", f4: "4. Chain", f4s: ""
+      cTitle: "CHORUS", cLoud: "LOUD NOISE", cFather: "Father watches", cSon: "Child", cMasked: "Masked", cNote: "",
+      lSource: "Awareness", lMaya: "Maya", lIshwara: "Ishwara", lAvidya: "Avidya", lJiva: "Jiva", lRecipe: "5 Elements", lLadder: "Ladder",
+      mWhirl: "Cravings", mStrip: "Peel 5 layers", mLayers: ["1","2","3","4","5"], mCore: "Witness", mDevTitle: "Devadatta", mDev1: "1996", mDev2: "2026", mTag1: "Youth", mTag2: "Suit", mSame: "Same Friend", mSameSub: "One Awareness",
+      fHead: "What supports V1?", f1: "1. Self", f1s: "", f2: "2. Mutual", f2s: "", f3: "3. Circle", f3s: "", f4: "4. Chain", f4s: "",
+      dSun: "Clarity", dCloud: "Dharma Megham", dRain: "Natural kindness", dGreen: "Nourished"
     };
+
+    const markerDef = `
+      <defs>
+        <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--primary)"/>
+        </marker>
+        <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--teal)"/>
+        </marker>
+      </defs>
+    `;
 
     if (svgKey === "chorus") {
       return `
-        <svg viewBox="0 0 640 215" width="100%" role="img" aria-label="${escapeHtml(t.cSon)}">
-          <rect x="10" y="12" width="380" height="122" rx="10" fill="rgba(220,38,38,0.08)" stroke="var(--primary)" stroke-width="1.5"/>
-          <text x="200" y="34" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">${escapeHtml(t.cLoud)}</text>
-          <path d="M 32 76 L 54 48 L 76 105 L 98 44 L 122 108 L 146 50 L 170 104 L 194 46 L 218 106 L 242 52 L 266 104 L 290 48 L 314 104 L 338 56 L 368 78" fill="none" stroke="var(--primary)" stroke-width="2.4" opacity="0.85"/>
-          <text x="200" y="124" text-anchor="middle" fill="var(--muted)" font-size="11">${escapeHtml(t.cMasked)}</text>
+        <svg viewBox="0 0 640 232" width="100%" role="img" aria-label="${escapeHtml(t.cSon)}">
+          ${markerDef}
+          <rect x="8" y="8" width="624" height="166" rx="12" fill="var(--bg-subtle)" stroke="var(--border)"/>
+          <text x="20" y="27" fill="var(--muted)" font-size="10.5" font-weight="700" letter-spacing="0.04em">${escapeHtml(t.cTitle)}</text>
 
-          <rect x="415" y="12" width="215" height="122" rx="10" fill="rgba(13,148,136,0.10)" stroke="var(--teal)" stroke-width="1.8"/>
-          <circle cx="522" cy="54" r="18" fill="rgba(13,148,136,0.18)" stroke="var(--teal)" stroke-width="2"/>
-          <ellipse cx="522" cy="60" rx="6" ry="3.5" fill="var(--teal)"/>
-          <text x="522" y="92" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">${escapeHtml(t.cSon)}</text>
-          <text x="522" y="112" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="600">${escapeHtml(t.cLips)}</text>
+          <!-- Father watching from left with dotted sightline -->
+          <circle cx="52" cy="90" r="14" fill="var(--indigo-soft)" stroke="var(--indigo)" stroke-width="2"/>
+          <path d="M 32 132 C 32 112, 72 112, 72 132" fill="var(--indigo-soft)" stroke="var(--indigo)" stroke-width="2"/>
+          <text x="58" y="152" text-anchor="middle" fill="var(--indigo)" font-size="10.5" font-weight="700">${escapeHtml(t.cFather)}</text>
 
-          <rect x="10" y="150" width="620" height="48" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
-          <text x="320" y="179" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="600">${escapeHtml(t.cNote)}</text>
+          <!-- Loud Chorus Stage Box containing BOTH noisy singers AND the quiet child inside -->
+          <rect x="148" y="34" width="468" height="126" rx="10" fill="rgba(220,38,38,0.06)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="382" y="53" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="700">${escapeHtml(t.cLoud)}</text>
+
+          <!-- Shouting Choir Figures & Sound Waves -->
+          ${[192, 250, 495, 558].map(cx => `
+            <circle cx="${cx}" cy="84" r="12" fill="rgba(220,38,38,0.14)" stroke="var(--primary)" stroke-width="1.5"/>
+            <ellipse cx="${cx}" cy="88" rx="4.5" ry="3.5" fill="var(--primary)"/>
+            <path d="M ${cx - 18} 68 Q ${cx} 54 ${cx + 18} 68" fill="none" stroke="var(--primary)" stroke-width="1.6" opacity="0.7"/>
+          `).join("")}
+          <path d="M 164 118 Q 210 92 260 118 T 355 118 T 450 118 T 598 118" fill="none" stroke="var(--primary)" stroke-width="2" opacity="0.45"/>
+
+          <!-- Quiet Child standing INSIDE the crowd -->
+          <rect x="315" y="64" width="134" height="84" rx="10" fill="var(--bg-elevated)" stroke="var(--teal)" stroke-width="2"/>
+          <circle cx="382" cy="92" r="15" fill="rgba(13,148,136,0.18)" stroke="var(--teal)" stroke-width="2"/>
+          <ellipse cx="382" cy="98" rx="5" ry="3" fill="var(--teal)"/>
+          <text x="412" y="88" fill="var(--teal)" font-size="18" font-weight="700">♪</text>
+          <text x="382" y="124" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">${escapeHtml(t.cSon)}</text>
+          <text x="382" y="140" text-anchor="middle" fill="var(--muted)" font-size="9.5">${escapeHtml(t.cMasked)}</text>
+
+          <!-- Father's eye-line cutting past noise to son's lips -->
+          <line x1="70" y1="90" x2="358" y2="96" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arr-t)"/>
+
+          <rect x="8" y="182" width="624" height="42" rx="8" fill="rgba(13,148,136,0.09)" stroke="var(--teal)"/>
+          <text x="320" y="208" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600">${escapeHtml(t.cNote)}</text>
         </svg>
       `;
     }
 
     if (svgKey === "ladder") {
       return `
-        <svg viewBox="0 0 640 225" width="100%" role="img" aria-label="${escapeHtml(t.lSource)}">
-          <rect x="95" y="10" width="450" height="36" rx="8" fill="rgba(217,119,6,0.14)" stroke="var(--primary)" stroke-width="1.8"/>
-          <text x="320" y="33" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">${escapeHtml(t.lSource)}</text>
+        <svg viewBox="0 0 640 245" width="100%" role="img" aria-label="${escapeHtml(t.lSource)}">
+          ${markerDef}
+          <!-- Top Power Source -->
+          <rect x="110" y="8" width="420" height="36" rx="10" fill="rgba(217,119,6,0.16)" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="320" y="31" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">${escapeHtml(t.lSource)}</text>
+          <path d="M 225 44 L 155 76" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#arr-t)"/>
+          <path d="M 415 44 L 485 76" fill="none" stroke="var(--indigo)" stroke-width="2"/>
 
-          <line x1="220" y1="46" x2="155" y2="82" stroke="var(--muted)" stroke-width="2"/>
-          <line x1="420" y1="46" x2="485" y2="82" stroke="var(--muted)" stroke-width="2"/>
+          <!-- Left Clean Lightbulb (Maya -> Ishwara) -->
+          <rect x="18" y="78" width="275" height="84" rx="10" fill="rgba(13,148,136,0.08)" stroke="var(--teal)" stroke-width="1.8"/>
+          <circle cx="64" cy="112" r="20" fill="rgba(250,204,21,0.25)" stroke="var(--teal)" stroke-width="2"/>
+          <path d="M 56 128 L 72 128 L 70 138 L 58 138 Z" fill="var(--muted)"/>
+          <path d="M 56 112 Q 64 100 72 112" fill="none" stroke="var(--primary)" stroke-width="2"/>
+          <line x1="36" y1="100" x2="42" y2="104" stroke="var(--primary)" stroke-width="1.8"/>
+          <line x1="92" y1="100" x2="86" y2="104" stroke="var(--primary)" stroke-width="1.8"/>
+          <line x1="64" y1="84" x2="64" y2="90" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="188" y="110" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">${escapeHtml(t.lMaya)}</text>
+          <text x="188" y="132" text-anchor="middle" fill="var(--text)" font-size="11.5">${escapeHtml(t.lIshwara)}</text>
 
-          <rect x="20" y="84" width="265" height="72" rx="10" fill="rgba(13,148,136,0.10)" stroke="var(--teal)" stroke-width="1.8"/>
-          <circle cx="62" cy="120" r="18" fill="rgba(13,148,136,0.22)" stroke="var(--teal)" stroke-width="2"/>
-          <text x="172" y="113" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">${escapeHtml(t.lMaya)}</text>
-          <text x="172" y="135" text-anchor="middle" fill="var(--text)" font-size="12">${escapeHtml(t.lIshwara)}</text>
+          <!-- Right Dusty Lightbulb (Avidya -> Jiva) -->
+          <rect x="347" y="78" width="275" height="84" rx="10" fill="rgba(99,102,241,0.08)" stroke="var(--indigo)" stroke-width="1.8"/>
+          <circle cx="393" cy="112" r="20" fill="rgba(100,116,139,0.24)" stroke="var(--indigo)" stroke-dasharray="4,3" stroke-width="2"/>
+          <path d="M 385 128 L 401 128 L 399 138 L 387 138 Z" fill="var(--muted)"/>
+          <circle cx="387" cy="106" r="3" fill="var(--muted)" opacity="0.6"/>
+          <circle cx="399" cy="117" r="3.5" fill="var(--muted)" opacity="0.6"/>
+          <text x="515" y="110" text-anchor="middle" fill="var(--indigo)" font-size="12" font-weight="700">${escapeHtml(t.lAvidya)}</text>
+          <text x="515" y="132" text-anchor="middle" fill="var(--text)" font-size="11.5">${escapeHtml(t.lJiva)}</text>
 
-          <rect x="355" y="84" width="265" height="72" rx="10" fill="rgba(99,102,241,0.10)" stroke="var(--indigo)" stroke-width="1.8"/>
-          <circle cx="397" cy="120" r="18" fill="rgba(99,102,241,0.22)" stroke="var(--indigo)" stroke-dasharray="4,3" stroke-width="2"/>
-          <text x="505" y="113" text-anchor="middle" fill="var(--indigo)" font-size="12.5" font-weight="700">${escapeHtml(t.lAvidya)}</text>
-          <text x="505" y="135" text-anchor="middle" fill="var(--text)" font-size="12">${escapeHtml(t.lJiva)}</text>
+          <!-- Bottom Row: 5 Elements Recipe + Visual Folding Ladder -->
+          <rect x="18" y="178" width="320" height="54" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
+          <text x="178" y="210" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">${escapeHtml(t.lRecipe)}</text>
 
-          <rect x="20" y="170" width="285" height="42" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
-          <text x="162" y="196" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">${escapeHtml(t.lRecipe)}</text>
-
-          <rect x="320" y="170" width="300" height="42" rx="8" fill="rgba(217,119,6,0.10)" stroke="var(--primary)"/>
-          <text x="470" y="196" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">${escapeHtml(t.lLadder)}</text>
+          <rect x="352" y="178" width="270" height="54" rx="8" fill="rgba(217,119,6,0.10)" stroke="var(--primary)"/>
+          <!-- Mini Ladder Icon -->
+          <line x1="370" y1="224" x2="386" y2="186" stroke="var(--primary)" stroke-width="2.4"/>
+          <line x1="388" y1="224" x2="404" y2="186" stroke="var(--primary)" stroke-width="2.4"/>
+          <line x1="374" y1="214" x2="392" y2="214" stroke="var(--primary)" stroke-width="2"/>
+          <line x1="379" y1="202" x2="397" y2="202" stroke="var(--primary)" stroke-width="2"/>
+          <line x1="384" y1="190" x2="402" y2="190" stroke="var(--primary)" stroke-width="2"/>
+          <text x="512" y="209" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="700">${escapeHtml(t.lLadder)}</text>
         </svg>
       `;
     }
 
     if (svgKey === "munja") {
       return `
-        <svg viewBox="0 0 640 235" width="100%" role="img" aria-label="${escapeHtml(t.mCore)}">
-          <text x="16" y="22" fill="var(--primary)" font-size="11.5" font-weight="700">${escapeHtml(t.mStrip)}</text>
+        <svg viewBox="0 0 640 278" width="100%" role="img" aria-label="${escapeHtml(t.mCore)}">
+          ${markerDef}
+          <!-- Top Panel: Whirlpools + Nested Munja Grass Sheaths -->
+          <text x="16" y="20" fill="var(--primary)" font-size="11" font-weight="700">${escapeHtml(t.mStrip)}</text>
+
+          <!-- River Whirlpool Spiral on far left -->
+          <path d="M 48 64 C 48 52, 66 52, 66 64 C 66 78, 36 78, 36 62 C 36 42, 76 42, 76 64" fill="none" stroke="var(--indigo)" stroke-width="2"/>
+          <text x="56" y="96" text-anchor="middle" fill="var(--indigo)" font-size="10" font-weight="700">${escapeHtml(t.mWhirl)}</text>
+
+          <!-- Concentric Peeled Grass Blades wrapped around center stalk -->
           ${t.mLayers.map((lbl, idx) => {
-            const x = 16 + idx * 92;
+            const x = 98 + idx * 72;
             return `
-              <rect x="${x}" y="32" width="84" height="46" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" stroke-dasharray="3,2"/>
-              <text x="${x + 42}" y="59" text-anchor="middle" fill="var(--muted)" font-size="11">${escapeHtml(lbl)}</text>
-              <line x1="${x + 12}" y1="40" x2="${x + 72}" y2="70" stroke="var(--primary)" stroke-width="1.5" opacity="0.6"/>
+              <path d="M ${x + 12} 84 Q ${x + 34} 58 ${x + 60} 84 L ${x + 66} 44 Q ${x + 34} 28 ${x + 6} 44 Z" fill="rgba(16,185,129,0.10)" stroke="var(--teal)" stroke-width="1.3" stroke-dasharray="3,2"/>
+              <text x="${x + 36}" y="62" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="600">${escapeHtml(lbl)}</text>
+              <line x1="${x + 14}" y1="40" x2="${x + 56}" y2="82" stroke="var(--primary)" stroke-width="1.5" opacity="0.65"/>
             `;
           }).join("")}
-          <rect x="480" y="30" width="146" height="50" rx="8" fill="rgba(13,148,136,0.14)" stroke="var(--teal)" stroke-width="2"/>
-          <text x="553" y="59" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">${escapeHtml(t.mCore)}</text>
 
-          <line x1="16" y1="98" x2="624" y2="98" stroke="var(--border)"/>
-          <text x="16" y="122" fill="var(--indigo)" font-size="11.5" font-weight="700">${escapeHtml(t.mDevTitle)}</text>
+          <rect x="466" y="34" width="160" height="58" rx="10" fill="rgba(13,148,136,0.15)" stroke="var(--teal)" stroke-width="2"/>
+          <rect x="478" y="54" width="18" height="18" rx="4" fill="#ffffff" stroke="var(--teal)" stroke-width="1.5"/>
+          <text x="560" y="60" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">${escapeHtml(t.mCore)}</text>
 
-          <rect x="16" y="134" width="150" height="82" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
-          <circle cx="91" cy="158" r="14" fill="var(--text)" opacity="0.85"/>
-          <text x="91" y="192" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">${escapeHtml(t.mDev1)}</text>
+          <line x1="16" y1="112" x2="624" y2="112" stroke="var(--border)"/>
+          <text x="16" y="134" fill="var(--indigo)" font-size="11" font-weight="700">${escapeHtml(t.mDevTitle)}</text>
 
-          <rect x="184" y="134" width="150" height="82" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
-          <circle cx="259" cy="158" r="14" fill="var(--muted)" opacity="0.5"/>
-          <text x="259" y="192" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">${escapeHtml(t.mDev2)}</text>
+          <!-- Bottom Panel: Devadatta 1996 vs 2026 with clear strikethrough on surface tags -->
+          <rect x="16" y="146" width="164" height="114" rx="10" fill="var(--bg-subtle)" stroke="var(--border)"/>
+          <circle cx="98" cy="176" r="14" fill="var(--text)" opacity="0.88"/>
+          <path d="M 76 208 C 76 192, 120 192, 120 208" fill="var(--text)" opacity="0.3"/>
+          <text x="98" y="226" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">${escapeHtml(t.mDev1)}</text>
+          <text x="98" y="244" text-anchor="middle" fill="var(--muted)" font-size="10">${escapeHtml(t.mTag1)}</text>
+          <line x1="36" y1="220" x2="160" y2="246" stroke="var(--primary)" stroke-width="2.2"/>
 
-          <text x="394" y="179" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="600">${escapeHtml(t.mDrop)}</text>
+          <rect x="196" y="146" width="164" height="114" rx="10" fill="var(--bg-subtle)" stroke="var(--border)"/>
+          <circle cx="278" cy="176" r="14" fill="var(--muted)" opacity="0.55"/>
+          <path d="M 256 208 C 256 192, 300 192, 300 208" fill="var(--muted)" opacity="0.25"/>
+          <text x="278" y="226" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">${escapeHtml(t.mDev2)}</text>
+          <text x="278" y="244" text-anchor="middle" fill="var(--muted)" font-size="10">${escapeHtml(t.mTag2)}</text>
+          <line x1="216" y1="220" x2="340" y2="246" stroke="var(--primary)" stroke-width="2.2"/>
 
-          <rect x="456" y="134" width="170" height="82" rx="8" fill="rgba(13,148,136,0.14)" stroke="var(--teal)" stroke-width="2"/>
-          <circle cx="541" cy="160" r="13" fill="var(--teal)"/>
-          <text x="541" y="196" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">${escapeHtml(t.mSame)}</text>
+          <line x1="366" y1="204" x2="430" y2="204" stroke="var(--teal)" stroke-width="2.2" marker-end="url(#arr-t)"/>
+
+          <rect x="440" y="146" width="184" height="114" rx="10" fill="rgba(13,148,136,0.14)" stroke="var(--teal)" stroke-width="2"/>
+          <circle cx="532" cy="178" r="15" fill="var(--teal)"/>
+          <text x="532" y="222" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">${escapeHtml(t.mSame)}</text>
+          <text x="532" y="242" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="600">${escapeHtml(t.mSameSub)}</text>
         </svg>
       `;
     }
 
     if (svgKey === "football") {
+      const ball = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="5.5" fill="#ffffff" stroke="var(--text)" stroke-width="1.4"/><circle cx="${cx}" cy="${cy}" r="2" fill="var(--text)"/>`;
       return `
-        <svg viewBox="0 0 640 160" width="100%" role="img" aria-label="${escapeHtml(t.f4)}">
-          <rect x="8" y="10" width="148" height="140" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
-          <circle cx="72" cy="70" r="16" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="2"/>
-          <text x="72" y="75" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">V1</text>
-          <path d="M 88 58 C 122 36, 122 104, 88 82" fill="none" stroke="var(--primary)" stroke-width="2"/>
-          <text x="82" y="118" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">${escapeHtml(t.f1)}</text>
-          <text x="82" y="136" text-anchor="middle" fill="var(--muted)" font-size="9.5">${escapeHtml(t.f1s)}</text>
+        <svg viewBox="0 0 640 195" width="100%" role="img" aria-label="${escapeHtml(t.f4)}">
+          ${markerDef}
+          <text x="320" y="18" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">${escapeHtml(t.fHead)}</text>
 
-          <rect x="166" y="10" width="148" height="140" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
-          <circle cx="206" cy="70" r="14" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="2"/>
-          <text x="206" y="74" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">V1</text>
-          <circle cx="274" cy="70" r="14" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="2"/>
-          <text x="274" y="74" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">V2</text>
-          <line x1="221" y1="62" x2="259" y2="62" stroke="var(--primary)" stroke-width="2"/>
-          <line x1="259" y1="78" x2="221" y2="78" stroke="var(--primary)" stroke-width="2"/>
-          <text x="240" y="118" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">${escapeHtml(t.f2)}</text>
-          <text x="240" y="136" text-anchor="middle" fill="var(--muted)" font-size="9.5">${escapeHtml(t.f2s)}</text>
+          <!-- 1. Self -->
+          <rect x="8" y="28" width="148" height="156" rx="8" fill="rgba(16,185,129,0.06)" stroke="var(--border)"/>
+          <line x1="16" y1="126" x2="148" y2="126" stroke="var(--teal)" stroke-width="1.5" opacity="0.5"/>
+          <circle cx="62" cy="78" r="14" fill="rgba(217,119,6,0.18)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="62" y="82" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">V1</text>
+          <path d="M 78 66 C 118 42, 118 114, 80 90" fill="none" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-p)"/>
+          ${ball(106, 78)}
+          <text x="82" y="150" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">${escapeHtml(t.f1)}</text>
+          <text x="82" y="168" text-anchor="middle" fill="var(--muted)" font-size="9.5">${escapeHtml(t.f1s)}</text>
 
-          <rect x="324" y="10" width="148" height="140" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
-          <circle cx="398" cy="40" r="12" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="2"/>
-          <text x="398" y="44" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700">V1</text>
-          <circle cx="362" cy="88" r="12" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="2"/>
-          <text x="362" y="92" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700">V2</text>
-          <circle cx="434" cy="88" r="12" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="2"/>
-          <text x="434" y="92" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700">V3</text>
-          <line x1="389" y1="50" x2="369" y2="77" stroke="var(--primary)" stroke-width="1.8"/>
-          <line x1="375" y1="88" x2="421" y2="88" stroke="var(--primary)" stroke-width="1.8"/>
-          <line x1="426" y1="77" x2="407" y2="50" stroke="var(--primary)" stroke-width="1.8"/>
-          <text x="398" y="118" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">${escapeHtml(t.f3)}</text>
-          <text x="398" y="136" text-anchor="middle" fill="var(--muted)" font-size="9.5">${escapeHtml(t.f3s)}</text>
+          <!-- 2. Mutual -->
+          <rect x="166" y="28" width="148" height="156" rx="8" fill="rgba(16,185,129,0.06)" stroke="var(--border)"/>
+          <circle cx="204" cy="84" r="14" fill="rgba(217,119,6,0.18)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="204" y="88" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">V1</text>
+          <circle cx="276" cy="84" r="14" fill="rgba(217,119,6,0.18)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="276" y="88" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">V2</text>
+          <path d="M 220 74 L 258 74" fill="none" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-p)"/>
+          <path d="M 260 94 L 222 94" fill="none" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-p)"/>
+          ${ball(240, 64)}
+          <text x="240" y="150" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">${escapeHtml(t.f2)}</text>
+          <text x="240" y="168" text-anchor="middle" fill="var(--muted)" font-size="9.5">${escapeHtml(t.f2s)}</text>
 
-          <rect x="482" y="10" width="150" height="140" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
-          <circle cx="506" cy="70" r="11" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="1.8"/>
-          <text x="506" y="74" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="700">V1</text>
-          <circle cx="546" cy="70" r="11" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="1.8"/>
-          <text x="546" y="74" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="700">V2</text>
-          <circle cx="598" cy="70" r="11" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="1.8"/>
-          <text x="598" y="74" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="700">V∞</text>
-          <line x1="518" y1="70" x2="534" y2="70" stroke="var(--primary)" stroke-width="1.8"/>
-          <line x1="558" y1="70" x2="586" y2="70" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="3,2"/>
-          <text x="557" y="118" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700">${escapeHtml(t.f4)}</text>
-          <text x="557" y="136" text-anchor="middle" fill="var(--muted)" font-size="9.5">${escapeHtml(t.f4s)}</text>
+          <!-- 3. Circle -->
+          <rect x="324" y="28" width="148" height="156" rx="8" fill="rgba(16,185,129,0.06)" stroke="var(--border)"/>
+          <circle cx="398" cy="54" r="12" fill="rgba(217,119,6,0.18)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="398" y="58" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700">V1</text>
+          <circle cx="360" cy="108" r="12" fill="rgba(217,119,6,0.18)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="360" y="112" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700">V2</text>
+          <circle cx="436" cy="108" r="12" fill="rgba(217,119,6,0.18)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="436" y="112" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700">V3</text>
+          <line x1="388" y1="65" x2="368" y2="94" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arr-p)"/>
+          <line x1="374" y1="108" x2="420" y2="108" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arr-p)"/>
+          <line x1="428" y1="95" x2="408" y2="66" stroke="var(--primary)" stroke-width="1.8" marker-end="url(#arr-p)"/>
+          ${ball(398, 92)}
+          <text x="398" y="150" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">${escapeHtml(t.f3)}</text>
+          <text x="398" y="168" text-anchor="middle" fill="var(--muted)" font-size="9.5">${escapeHtml(t.f3s)}</text>
+
+          <!-- 4. Endless Chain off cliff -->
+          <rect x="482" y="28" width="150" height="156" rx="8" fill="rgba(220,38,38,0.06)" stroke="var(--primary)"/>
+          <circle cx="502" cy="84" r="10" fill="rgba(217,119,6,0.18)" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="502" y="88" text-anchor="middle" fill="var(--text)" font-size="9" font-weight="700">V1</text>
+          <circle cx="536" cy="84" r="10" fill="rgba(217,119,6,0.18)" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="536" y="88" text-anchor="middle" fill="var(--text)" font-size="9" font-weight="700">V2</text>
+          <circle cx="570" cy="84" r="10" fill="rgba(217,119,6,0.18)" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="570" y="88" text-anchor="middle" fill="var(--text)" font-size="9" font-weight="700">V3</text>
+          <circle cx="608" cy="84" r="10" fill="rgba(217,119,6,0.18)" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="608" y="88" text-anchor="middle" fill="var(--text)" font-size="9" font-weight="700">∞</text>
+          <line x1="513" y1="84" x2="524" y2="84" stroke="var(--primary)" stroke-width="1.6" marker-end="url(#arr-p)"/>
+          <line x1="547" y1="84" x2="558" y2="84" stroke="var(--primary)" stroke-width="1.6" marker-end="url(#arr-p)"/>
+          <line x1="581" y1="84" x2="596" y2="84" stroke="var(--primary)" stroke-width="1.6" stroke-dasharray="2,2" marker-end="url(#arr-p)"/>
+          <line x1="490" y1="126" x2="568" y2="126" stroke="var(--teal)" stroke-width="2"/>
+          <line x1="568" y1="126" x2="622" y2="126" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4,3"/>
+          ${ball(608, 108)}
+          <text x="557" y="150" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700">${escapeHtml(t.f4)}</text>
+          <text x="557" y="168" text-anchor="middle" fill="var(--muted)" font-size="9.5">${escapeHtml(t.f4s)}</text>
+        </svg>
+      `;
+    }
+
+    if (svgKey === "dharma") {
+      return `
+        <svg viewBox="0 0 640 165" width="100%" role="img" aria-label="${escapeHtml(t.dCloud)}">
+          ${markerDef}
+          <!-- Warm Sun -->
+          <circle cx="78" cy="64" r="24" fill="rgba(250,204,21,0.32)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="78" y="106" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="700">${escapeHtml(t.dSun)}</text>
+          <path d="M 110 64 L 185 64" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-t)"/>
+
+          <!-- Rain Cloud -->
+          <path d="M 225 78 C 206 78, 200 54, 218 48 C 224 28, 256 24, 272 40 C 292 34, 314 54, 304 78 Z" fill="rgba(13,148,136,0.18)" stroke="var(--teal)" stroke-width="2"/>
+          <text x="256" y="100" text-anchor="middle" fill="var(--teal)" font-size="11.5" font-weight="700">${escapeHtml(t.dCloud)}</text>
+
+          <!-- Falling Rain -->
+          ${[228, 246, 264, 282].map(rx => `<line x1="${rx}" y1="108" x2="${rx - 6}" y2="128" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/>`).join("")}
+
+          <!-- Sprouting Earth -->
+          <line x1="196" y1="142" x2="316" y2="142" stroke="var(--teal)" stroke-width="2"/>
+          <text x="256" y="158" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="600">${escapeHtml(t.dGreen)}</text>
+
+          <!-- Explanation Pill -->
+          <rect x="342" y="34" width="286" height="92" rx="10" fill="var(--bg-subtle)" stroke="var(--teal)"/>
+          <text x="485" y="84" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600">${escapeHtml(t.dRain)}</text>
         </svg>
       `;
     }
@@ -1096,12 +1237,7 @@
 
       <div class="lang-switcher-bar no-dev-annotate" role="group" aria-label="Chapter Language Selector">
         <div class="lang-switcher-info">
-          <span class="badge teal">${effectiveLang === "hi" ? "पूर्ण त्रिभाषी समर्थन" : effectiveLang === "mr" ? "संपूर्ण त्रिभाषिक समर्थन" : "Full Trilingual Support"}</span>
-          <span>${effectiveLang === "hi"
-            ? "सभी अध्याय (1–6), 5 लैब्स व अभ्यास अब अंग्रेज़ी, हिन्दी और मराठी में उपलब्ध हैं:"
-            : effectiveLang === "mr"
-              ? "सर्व अध्याय (1–6), 5 लॅब्स आणि सराव आता इंग्रजी, हिंदी व मराठीत उपलब्ध आहेत:"
-              : "Chapters 1–6, 5 labs, modern context, critiques & quizzes in English, हिन्दी & मराठी:"}</span>
+          <strong>${effectiveLang === "hi" ? "अध्ययन भाषा:" : effectiveLang === "mr" ? "अभ्यास भाषा:" : "Study Language:"}</strong>
         </div>
         <div class="lang-pill-group">
           <button class="lang-pill ${effectiveLang === "en" ? "active" : ""}" data-set-lang="en">English</button>
@@ -1116,7 +1252,7 @@
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;">
               <span class="badge primary">${escapeHtml(ch.number)}</span>
               <span class="badge">${escapeHtml(ch.verses)}</span>
-              ${pdfMeta ? `<a class="badge" style="text-decoration:none; color:var(--primary);" href="${escapeHtml(pdfMeta.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.sourceLabel)} <code>${escapeHtml(ch.pdfFile)}</code> ↗</a>` : `<span class="badge">${escapeHtml(ui.sourceLabel)} <code>${escapeHtml(ch.pdfFile)}</code></span>`}
+              ${pdfMeta ? `<a class="badge" style="text-decoration:none; color:var(--primary);" href="${escapeHtml(pdfMeta.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.sourceLabel)} ${escapeHtml(ch.pdfFile)} ↗</a>` : `<span class="badge">${escapeHtml(ui.sourceLabel)} ${escapeHtml(ch.pdfFile)}</span>`}
               <span class="badge teal">${state.pace === "quick" ? escapeHtml(ch.readTimeQuick + " " + ui.quickReadSuffix) : escapeHtml(ch.readTimeDeep + " " + ui.deepReadSuffix)}</span>
             </div>
             <h2 style="margin-bottom:0.2rem;">${escapeHtml(ch.title)} — <span class="muted" style="font-weight:400;">${escapeHtml(ch.subtitle)}</span></h2>
@@ -1130,7 +1266,6 @@
           <div class="lens-cue-strip">
             <span class="badge indigo">${escapeHtml(localizedLensLabel)}</span>
             <span>${escapeHtml(ch.lensCues[state.lens] || ch.lensCues.science)}</span>
-            <button class="text-link-btn" data-jump-modern="chModSection" style="font-size:0.84rem; margin-left:auto;">↓</button>
           </div>
         ` : ""}
 
@@ -1185,10 +1320,10 @@
       ${isVisualFlow ? `
         <div class="section-header" data-lang="${escapeHtml(effectiveLang)}">
           <div>
-            <h3>${escapeHtml(ui.modulesTitle || "4 Visual Logic Modules")}</h3>
-            <span class="tiny-muted">${escapeHtml(ui.modulesHint || "")}</span>
+            <h3>${escapeHtml(ui.modulesTitle || "Core Ideas With Pictures & Quick Checks")}</h3>
+            ${ui.modulesHint ? `<span class="tiny-muted">${escapeHtml(ui.modulesHint)}</span>` : ""}
           </div>
-          <span class="badge ${solvedModChecks === totalModChecks ? "teal" : "indigo"}">${escapeHtml(ui.checkpointsLabel || "Checkpoints:")} ${solvedModChecks} / ${totalModChecks}</span>
+          <span class="badge ${solvedModChecks === totalModChecks ? "teal" : "indigo"}">${escapeHtml(ui.checkpointsLabel || "Checks Solved:")} ${solvedModChecks} / ${totalModChecks}</span>
         </div>
 
         ${ch.modules.map((mod, mIdx) => {
@@ -1202,7 +1337,13 @@
               </div>
 
               <div class="skeptic-q-box">
-                <strong>${escapeHtml(ui.skepticLabel || "Question:")}</strong> <em>${escapeHtml(mod.skepticQuestion)}</em>
+                <strong>${escapeHtml(ui.skepticLabel || "Key Question:")}</strong> <em>${escapeHtml(mod.skepticQuestion)}</em>
+              </div>
+
+              <div class="module-logic-deep">
+                <ul style="margin:0.45rem 0 0.75rem; padding-left:1.2rem;">
+                  ${(mod.logicPoints || []).map(lp => `<li style="margin-bottom:0.35rem; font-size:0.93rem;">${escapeHtml(lp)}</li>`).join("")}
+                </ul>
               </div>
 
               <div class="module-visual-panel">
@@ -1212,6 +1353,11 @@
                   </div>
                 ` : ""}
                 ${(mod.analogies || []).map(a => `
+                  ${a.svgKey ? `
+                    <div class="svg-diagram-wrap">
+                      ${renderCh1Diagram(a.svgKey, effectiveLang)}
+                    </div>
+                  ` : ""}
                   <div class="analogy-deep-box">
                     <h4 style="margin:0 0 0.35rem; color:var(--primary); font-size:0.96rem;">${escapeHtml(a.title)}</h4>
                     <p style="margin:0 0 0.5rem; font-size:0.93rem;">${escapeHtml(a.story)}</p>
@@ -1221,16 +1367,13 @@
                         ${(a.mapping || []).map(mp => `<li style="margin-bottom:0.22rem;">${escapeHtml(mp)}</li>`).join("")}
                       </ul>
                     </div>
-                    <p style="margin:0.45rem 0 0; font-size:0.9rem;"><strong>${escapeHtml(ui.takeawayLabel || "Takeaway:")}</strong> ${escapeHtml(a.takeaway)}</p>
+                    <p style="margin:0.45rem 0 0; font-size:0.9rem;"><strong>${escapeHtml(ui.takeawayLabel || "What This Shows:")}</strong> ${escapeHtml(a.takeaway)}</p>
                   </div>
                 `).join("")}
               </div>
 
               ${showDeep ? `
-                <div class="module-logic-deep">
-                  <ul style="margin:0.5rem 0 0.65rem; padding-left:1.2rem;">
-                    ${(mod.logicPoints || []).map(lp => `<li style="margin-bottom:0.35rem; font-size:0.93rem;">${escapeHtml(lp)}</li>`).join("")}
-                  </ul>
+                <div>
                   <div style="margin:0.5rem 0;">
                     ${(mod.keyTerms || []).map(k => `<button class="term-chip" data-term-jump="${escapeHtml(k.search || k)}">${escapeHtml(k.label || k)}</button>`).join("")}
                   </div>
@@ -1248,7 +1391,7 @@
               ${state.pace === "quick" ? `
                 <div style="margin-top:0.65rem;">
                   <button class="secondary-btn small" data-mod-verse-toggle="${mod.id}">
-                    ${escapeHtml(showDeep ? (ui.verseToggleHide || "Hide Sanskrit Verse") : (ui.verseToggleShow || "Show Sanskrit Verse & Detailed Logic"))}
+                    ${escapeHtml(showDeep ? (ui.verseToggleHide || "Hide Sanskrit Verse") : (ui.verseToggleShow || "Show Sanskrit Verse"))}
                   </button>
                 </div>
               ` : ""}
@@ -1332,7 +1475,6 @@
       <div class="card" id="chModSection" style="margin-bottom:1.25rem;" data-lang="${escapeHtml(effectiveLang)}">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
           <h3 style="margin:0;">${escapeHtml(ui.modernTitle)}</h3>
-          ${isVisualFlow && !labState.chModTab[ch.id] ? `<span class="badge indigo">${escapeHtml(ui.modernNoteActiveLens || "Matched to Lens")}</span>` : ""}
         </div>
         <div class="tab-bar" data-modern-tabs>
           <button class="tab-btn ${activeModTab === "science" ? "active" : ""}" data-ch-mod-tab="science">${escapeHtml(ui.tabScience)}</button>

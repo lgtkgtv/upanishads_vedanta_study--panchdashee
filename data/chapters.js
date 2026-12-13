@@ -6,59 +6,59 @@ window.VEDANTA_DATA.chapters = [
     number: "Chapter 1",
     pdfFile: "Ch. 1 · Tattwa Viveka",
     title: "Tattwa Viveka",
-    subtitle: "Telling Reality Apart from Temporary Changes",
+    subtitle: "Telling Steady Reality Apart from Changing Appearances",
     verses: "65 Sanskrit Verses (1.1–1.65)",
     readTimeQuick: "3 min",
     readTimeDeep: "10 min",
-    tldr: "Shows how an unchanging witnessing Awareness stays steady across waking, dreaming, and deep sleep, why noisy cravings hide inner peace, and how pictures and clear logic peel away false body-mind labels.",
+    tldr: "Examines waking, dream, and deep sleep to uncover what stays constant behind shifting experiences, why noisy desires hide inner peace, and how to separate witnessing awareness from changing body-mind habits.",
     lensCues: {
-      science: "Does anything in your mind pass an invariant test across sleep states—just like conservation laws in physics? Jump to Section 3 for the Sleep & Logic check.",
-      psychology: "Why do hurt pride and feeling incomplete feel baked into 'who I am' even when life is safe? Jump to Section 3 for the Habit & Flow check.",
-      ethics: "Why does Vidyaranya link clear thinking to fair, non-defensive debate (Vaada)? Jump to Section 3 for the Public Dialogue & Goodness check.",
-      beginner: "New to Vedanta? Follow the 4 pictures below (Chorus, Two Bulbs, Munja Grass, and Football Passing)—no Sanskrit background needed."
+      science: "Focus question: Does anything in awareness stay invariant across sleep states, and why do purely attribute-based explanations run into infinite loops? (Matched below in Modern Applications.)",
+      psychology: "Focus question: Why do passing setbacks or hurt pride feel like 'I am broken', and how can old reactive habits loosen? (Matched below in Modern Applications.)",
+      ethics: "Focus question: Why does clear thinking require fair, constructive conversation rather than trying to crush opponents? (Matched below in Modern Applications.)",
+      beginner: "New to Vedanta (Upanishad philosophy)? Start with the simple 3-State chart below, then walk step-by-step through the four ideas and visual stories."
     },
     quickSummary: {
-      question: "Who stays constant underneath constant change—and why do I still feel restless or incomplete?",
+      question: "What stays steady inside me underneath constant change—and why do I still feel restless or incomplete?",
       stateTable: {
-        headers: ["Part of Experience", "Waking (जाग्रत्)", "Dream (स्वप्न)", "Deep Sleep (सुषुप्ति)", "What This Proves"],
+        headers: ["Part of Experience", "Waking (Jāgrat जाग्रत्)", "Dream (Swapna स्वप्न)", "Deep Sleep (Suṣupti सुषुप्ति)", "Logical Verdict"],
         rows: [
-          ["Body & Outside Room", "Present", "Gone", "Gone", "Temporary (Vyatireka व्यतिरेक)"],
-          ["Thoughts, Pride & Worry", "Present", "Present", "Gone", "Temporary (Vyatireka व्यतिरेक)"],
-          ["Quiet Witness (Sākṣī साक्षी)", "Present", "Present", "Stayed lit ('I knew nothing')", "Constant (Anvaya अन्वय)"]
+          ["Body & Room Around You", "Present", "Absent", "Absent", "Temporary (comes & goes)"],
+          ["Thoughts, Worry & Pride", "Present", "Present", "Absent", "Temporary (comes & goes)"],
+          ["Quiet Watcher (Sākṣī साक्षी)", "Present", "Present", "Remembered rest ('I knew nothing')", "Constant across all three states"]
         ]
       },
       points: [
-        { label: "1. Constant Observer (vv. 1.3–1.14)", text: "Because you remember dreamless sleep ('I knew nothing'), quiet Awareness stayed awake while thoughts slept; restlessness is noisy static hiding peace." },
-        { label: "2. Training Ladder (vv. 1.15–1.28)", text: "Creation (5 elements & 5 layers) is taught strictly as a temporary scaffolding to separate changing body-mind tools from witnessing Awareness." },
-        { label: "3. Strip Labels & Loop Check (vv. 1.29–1.52)", text: "Drop whatever disappears in sleep, drop clashing surface tags ('Tat Twam Asi'), and see why attribute-chains loop forever (v. 1.50)." },
-        { label: "4. Unlearn Habits & Live Fairly (vv. 1.53–1.65)", text: "Test ideas with calm reason, unlearn old small-ego habits (Nididhyasana), and let clear seeing flower into natural kindness (Dharma Megham)." }
+        { label: "1. Constant Observer (vv. 1.3–1.14)", text: "Because you wake from dreamless sleep remembering 'I knew nothing,' quiet awareness stayed active while thoughts rested; restlessness is mental noise hiding calm." },
+        { label: "2. Temporary Teaching Model (vv. 1.15–1.28)", text: "Swami Vidyaranya explains matter, senses, and five body-mind layers solely as a temporary ladder to help separate your tools from the Watcher inside." },
+        { label: "3. Elimination & Label-Stripping (vv. 1.29–1.52)", text: "Anything missing in dreams or sleep isn't your permanent self, dropping clashing outer tags reconciles cosmic-vs-individual unity, and Verse 1.50 avoids infinite property loops." },
+        { label: "4. Habit Training & Fair Living (vv. 1.53–1.65)", text: "Clear doubts through honest debate, practice unlearning old small-ego habits, and act with natural kindness rather than anxious ego defense." }
       ],
       bottomLine: "Bottom Line: Whatever comes and goes (body, mood, status) cannot be your permanent core—freedom comes from seeing clearly and quieting reactive mental noise."
     },
     modules: [
       {
         id: "m1",
-        heading: "1. Three States & Why Peace Feels Hidden (vv. 1.1–1.14)",
-        skepticQuestion: "If calm contentment is already built into Awareness, why do I constantly feel bored, anxious, or incomplete?",
+        heading: "1. Three States, Existence-Awareness-Calm & Hidden Peace (vv. 1.1–1.14)",
+        skepticQuestion: "If calm peace is already built into awareness, why do I constantly feel bored, anxious, or incomplete—and how do we know deep sleep isn't just blank unconsciousness?",
         logicPoints: [
-          "Every serious study needs 4 basics (Anubandha Chatushtaya अनुबन्धचतुष्टय): genuine curiosity, knowing the topic is inner unity, wanting to clear confusion, and clear reasoning.",
-          "Across waking, dream, and deep sleep, outer rooms and anxious thoughts vanish—yet waking up saying 'I slept well and knew nothing' proves self-shining Awareness (Swayam Prabha स्वयम्प्रभा) never switched off.",
-          "Everyone naturally clings to existence ('May I continue' — Sat सत्) and loves things for the joy they bring (Ananda आनन्द). Loud desire creates Pratibandha (प्रतिबन्ध — Obstruction), hiding that built-in calm."
+          "Tattwa Viveka (तत्त्वविवेक) means telling steady essential reality (Tattwa) apart (Viveka) from shifting labels. Before studying, Vedanta—philosophical inquiry based on the Upanishads—sets 4 starting conditions (Anubandha Chatushtaya अनुबन्धचतुष्टय): a curious seeker, inner unity as subject, a clear link showing how study serves life (Sambandha सम्बन्ध), and freedom from restlessness.",
+          "Across waking, dream, and deep sleep, rooms and thoughts vanish—yet waking up saying 'I slept well and knew nothing' suggests self-shining Awareness (Swayam Prabha स्वयम्प्रभा) never turned off. (Skeptic check: critics note we can infer sleep duration from a clock rather than direct awareness; Vidyaranya treats sleep-rest as direct recollection, and we revisit this test in Critical Check.)",
+          "Notice three pointers in experience (vv. 1.7–1.10): we instinctively want to go on existing ('May I continue' = Existence, Sat सत्), we know every experience through conscious Awareness (Chit चित्), and we love people and things for the joy they bring (Ananda आनन्द)—together called Sat-Chit-Ananda (सच्चिदानन्द). Restless cravings create Pratibandha (प्रतिबन्ध — interference), blocking quiet peace right in plain sight."
         ],
         svgKey: "chorus",
         analogies: [
           {
-            title: "Picture & Analogy: Chanting Chorus vs. One Child's Voice (vv. 1.11–1.14)",
-            story: "Picture a father standing at the back of a school hall watching his young son sing inside a 50-child Vedic chorus. The father clearly sees his son's lips moving—so he knows for certain the boy is singing—yet he cannot hear a single note of his son's voice because dozens of louder children drown it out.",
+            title: "Chanting Chorus vs. One Child's Voice (vv. 1.11–1.14)",
+            story: "A father stands at the back of a hall watching his young son sing inside a loud 50-child Vedic chorus. The father clearly sees his son's lips moving inside the crowd—so he knows for sure the boy is singing—yet he cannot hear a single note of his son's voice because dozens of louder shouting voices drown it out.",
             mapping: [
-              "Son quietly singing → Calm inner contentment (Ananda आनन्द) already present inside you",
-              "Loud shouting chorus → Restless craving & worry ('I need more! Look at me!')",
-              "Can't hear voice ≠ Boy stopped singing → Feeling dissatisfied ≠ Peace was lost"
+              "Son singing inside the crowd → Quiet inner contentment (Ananda आनन्द) already present inside you",
+              "Loud shouting choir → Noisy ego cravings & worries ('I need more! Look at me!')",
+              "Can't hear voice ≠ Boy stopped singing → Feeling incomplete ≠ Inner peace was lost"
             ],
-            takeaway: "You do not manufacture calm from outside objects—turning down mental noise lets you notice what was quietly playing all along."
+            takeaway: "You do not create calm out of external things—lowering reactive mental noise reveals the quiet contentment already underneath."
           }
         ],
-        keyTerms: ["Anubandha Chatushtaya", "Swayam Prabha", "Pratibandha", "Sat-Chit-Ananda"],
+        keyTerms: ["Tattwa Viveka", "Anubandha Chatushtaya", "Sakshi", "Swayam Prabha", "Sat-Chit-Ananda", "Pratibandha"],
         verseHighlight: {
           ref: "Verse 1.13–1.14",
           sanskrit: "प्रतिबन्धोऽस्ति भातीति व्यवहारार्हवस्तुनि । तन्निरास्य विरुद्धस्य तस्योत्पादनमुच्यते ॥",
@@ -68,38 +68,38 @@ window.VEDANTA_DATA.chapters = [
         check: {
           question: "In Swami Vidyaranya's Chorus analogy (vv. 1.11–1.14), how does the father know his son is singing even though he cannot hear him?",
           options: [
-            "Because the chorus stops every five seconds",
-            "He sees his son's lips moving, proving the song is present even while louder noise hides it",
-            "Because nobody in the room is singing at all",
-            "Because peace only exists in deep sleep and vanishes while awake"
+            "Because the entire chorus goes completely silent every five seconds",
+            "He sees his son's lips moving inside the chorus, proving the song is happening even while louder noise masks it",
+            "Because nobody in the hall is actually singing",
+            "Because inner peace only exists in deep sleep and vanishes upon waking"
           ],
           correctIndex: 1,
-          explanation: "Just as moving lips prove the boy is singing underneath the loud chorus, our quiet contentment during dreamless sleep and brief moments of joy shows inner peace is blocked by ego-noise (Pratibandha प्रतिबन्ध)—not missing."
+          explanation: "Just as moving lips show the child is singing inside the loud chorus, moments of restful clarity show peace is already there—blocked by ego-noise (Pratibandha प्रतिबन्ध), not absent."
         }
       },
       {
         id: "m2",
-        heading: "2. The Creation Training Ladder: Maya, Avidya & 5 Elements (vv. 1.15–1.28)",
-        skepticQuestion: "If Reality is one undivided Awareness, where did solid bodies, feelings, and separate people come from?",
+        heading: "2. The Temporary Training Ladder: Maya, Avidya & 5 Elements (vv. 1.15–1.28)",
+        skepticQuestion: "If fundamental Reality is undivided Awareness, how do solid bodies, varied elements, and separate individuals appear?",
         logicPoints: [
-          "Unlike dualist schools that treat physical matter as forever split from mind, Vidyaranya offers creation strictly as a temporary teaching ladder (Adhyaropa–Apavada अध्यारोप-अपवाद): build the model to learn, then put the ladder away.",
-          "One Awareness viewed through pure cosmic order (Maya माया) functions as Cosmic Mind (Ishwara ईश्वर); viewed through personal habit-fog (Avidya अविद्या), it feels like a small finite individual (Jiva जीव).",
-          "Five subtle element features build the 17-part subtle mind-body toolkit (Linga Sharira लिङ्गशरीर: 5 senses, 5 action organs, 5 vital energies, doubting Manas मनस्, and deciding Buddhi बुद्धि), then blend via a 50% + 4×12.5% conceptual recipe (Pancheekarana पञ्चीकरण) into perceived matter and 5 layers (Pancha Koshas पञ्चकोश)."
+          "Unlike dualist systems that keep matter permanently separate from mind, Vidyaranya uses creation via Adhyaropa–Apavada (अध्यारोप-अपवाद): first build a temporary teaching model (Adhyaropa) to explain the everyday world, then set that model aside (Apavada) once the core point is clear.",
+          "One Awareness viewed through clean cosmic order (Maya माया — creative ordering power) runs the universe as Cosmic Ruler (Ishwara ईश्वर); viewed through cloudy personal habits (Avidya अविद्या — individual ignorance), it feels like a small limited person (Jiva जीव).",
+          "Five subtle physical elements—Space (Ākāśa), Air (Vāyu), Fire (Agni), Water (Apas), and Earth (Pṛthvī)—build the 17-part subtle mind-body toolkit (Linga Sharira लिङ्गशरीर: 5 knowing senses, 5 action organs, 5 vital energies, hesitant Manas मनस् weighing options, and decisive Buddhi बुद्धि). Next, Pancheekarana (पञ्चीकरण) models perceived matter as 50% of one element plus 12.5% each of the other four (e.g., physical Earth = 50% Earth + 12.5% each of Water, Fire, Air, Space), forming 5 outer-to-inner layers (Pancha Koshas पञ्चकोश)."
         ],
         svgKey: "ladder",
         analogies: [
           {
-            title: "Pictures & Analogies: One Electricity / Two Bulbs + The Folding Ladder",
-            story: "Think of one unseen electric current feeding two fixtures: one spotless clear glass globe lighting the whole stage steadily, and one dusty, cracked colored bulb flickering in a corner. Meanwhile, a painter uses a tall wooden ladder to reach the ceiling—then folds the ladder away once the ceiling is painted.",
+            title: "One Electricity, Two Lightbulbs & The Folding Step-Ladder (vv. 1.15–1.28)",
+            story: "Picture one hidden power generator feeding two glass bulbs: one spotless clear globe illuminating the whole room steadily, and one dusty, mud-stained bulb casting dim shadows in a corner. Meanwhile, an artist climbs a tall step-ladder to paint a ceiling—and once the ceiling is finished, folds the ladder and puts it away.",
             mapping: [
-              "Same electric current → One Awareness (Chit चित्) powering everything without splitting",
-              "Clear globe vs. dusty colored bulb → Maya (cosmic order / Ishwara) vs. Avidya (foggy personal ego / Jiva)",
-              "Folding wooden ladder → Adhyaropa–Apavada (50% + 4×12.5% element story taught first, then dropped)"
+              "Same electric current → One Awareness (Chit चित्) powering every experience without splitting",
+              "Clear globe vs. dusty bulb → Maya (cosmic order / Ishwara) vs. Avidya (personal habit-fog / Jiva)",
+              "Folding wooden ladder → Adhyaropa–Apavada (naming elements and creation temporarily, then putting the model away)"
             ],
-            takeaway: "The 5-element mixing recipe (v. 1.27) is a mental teaching ladder to organize your 5 senses—not a replacement for modern chemistry."
+            takeaway: "The 5-element 50% + 4×12.5% model (v. 1.27) organizes sensory experience conceptually for meditation—it is not meant to replace modern periodic-table chemistry."
           }
         ],
-        keyTerms: ["Adhyaropa & Apavada", "Maya & Avidya", "Linga Sharira (17 parts)", "Pancheekarana"],
+        keyTerms: ["Adhyaropa & Apavada", "Maya & Avidya", "Linga Sharira (17 parts)", "Pancheekarana", "Pancha Kosha"],
         verseHighlight: {
           ref: "Verse 1.27",
           sanskrit: "द्विधा विधाय चैकेकं चतुर्धा प्रथमं पुनः । स्वस्वेतरद्वितीयांशैर्योजनात्पञ्च पञ्च ते ॥",
@@ -107,50 +107,50 @@ window.VEDANTA_DATA.chapters = [
           meaning: "Dividing each subtle element in two, splitting one half into four quarters, and mixing each with the other four yields the five perceived gross elements."
         },
         check: {
-          question: "Why does Chapter 1 introduce creation (Maya, Avidya, and 50% + 4×12.5% Pancheekarana) as an Adhyaropa–Apavada 'training ladder'?",
+          question: "According to the 50% + 4×12.5% Pancheekarana model (v. 1.27), how should a science-minded reader understand Chapter 1's creation story?",
           options: [
-            "To compete with modern atomic chemistry textbooks",
-            "As a temporary teaching step to account for our everyday world before guiding attention back to the Witness",
-            "To prove physical matter is heavier than space",
-            "To show Ishwara and Jiva run on two completely different kinds of Consciousness"
+            "As a literal substitute for modern molecular chemistry",
+            "As a temporary teaching ladder (Adhyaropa–Apavada) to account for sensory experience before focusing back on Awareness",
+            "As proof that Space is chemically heavier than Earth",
+            "As proof that Ishwara and Jiva run on completely unrelated sources of energy"
           ],
           correctIndex: 1,
-          explanation: "Adhyaropa–Apavada (अध्यारोप-अपवाद) temporarily explains how appearances arise from one source, then drops the scaffolding once you recognize Awareness is untouched by the shapes."
+          explanation: "Adhyaropa–Apavada (अध्यारोप-अपवाद) temporarily models how varied experiences arise from one Awareness, then folds the ladder away once you spot the unstained Witness."
         }
       },
       {
         id: "m3",
-        heading: "3. Stripping the 5 Sheaths & Dropping Clashing Labels (vv. 1.29–1.48)",
-        skepticQuestion: "Why do small insults hurt so deeply—and how can 'Tat Twam Asi' ('That Thou Art') equate a tiny human with Cosmic Reality?",
+        heading: "3. Stripping the 5 Sheaths & Dropping Clashing Surface Tags (vv. 1.29–1.48)",
+        skepticQuestion: "Why do small insults hurt so deeply—and how can 'Tat Twam Asi' ('That Thou Art') equate a tiny human with Cosmic Reality without sounding absurd?",
         logicPoints: [
-          "Confusing identity with any changing layer ('That body/anger is ME' = Taadaatmya तादात्म्य) locks us into constant defensive stress across the 5 Sheaths (body, energy, mood, intellect, sleep-blankness).",
-          "Anvaya-Vyatireka (अन्वय-व्यतिरेक) filters truth with one clean rule: if something vanishes in dream or deep sleep, it cannot be your unchanging core.",
-          "To solve 'Tat Twam Asi' ('That Thou Art') without absurdity, Bhaaga-Tyaaga Lakshana (भाग-त्याग लक्षणा) discards clashing outer tags (Upadhi उपाधि — infinite cosmic power vs. tiny mortal frame) and points to the shared Consciousness in both."
+          "Mistaking any changing layer for 'ME' (Taadaatmya तादात्म्य) locks us into constant stress across 5 nested layers (Pancha Koshas पञ्चकोश): (1) Annamaya (अन्नमय — physical food-body), (2) Pranamaya (प्राणमय — breath & vital energy), (3) Manomaya (मनोमय — shifting moods & wishes), (4) Vijnanamaya (विज्ञानमय — deciding intellect/ego), and (5) Anandamaya (आनन्दमय — deep-sleep restful joy that still wraps awareness in morning dullness/fog).",
+          "To tell self from sheath, Anvaya-Vyatireka (अन्वय-व्यतिरेक) uses co-presence and co-absence: whatever stays present across states belongs to the Witness (Anvaya = co-present); whatever vanishes in dream or deep sleep (Vyatireka = absent) cannot be your unchanging core. Even sleep's fog drops away in the fourth pure-witness perspective called Turiya (तुरीय, v. 1.41)—though ordinary beginners have not verified Turiya directly yet.",
+          "Next, in the Upanishad statement 'Tat Twam Asi' ('That Thou Art'), 'Tat' ('That') points to Cosmic Reality (Ishwara), while 'Twam' ('Thou') points to you, the inner observer (Jiva). Literally equating an infinite cosmos with a small anxious body fails—so Bhaaga-Tyaaga Lakshana (भाग-त्याग लक्षणा) drops conflicting outer frames called Upadhi (उपाधि — outer limiting condition like a clay pot bounding air) while keeping the shared Consciousness inside both."
         ],
         svgKey: "munja",
         analogies: [
           {
-            title: "Picture 1: Peeling Munja Grass (v. 1.42) — Plus Worms in River Whirlpools (vv. 1.30–1.32)",
-            story: "Imagine pulling a stalk of tough wild munja grass from a riverbank. Inside coarse, layered green blades hides one tender white inner reed. If you yank carelessly, it snaps; if you gently peel off one sheath at a time, only the intact core remains. Earlier verses (vv. 1.30–1.32) warn that before this peeling, restless senses toss us like tiny worms caught from river whirlpool to whirlpool until careful teaching pulls us onto dry land.",
+            title: "Peeling Munja Grass (v. 1.42) & River Whirlpools (vv. 1.30–1.32)",
+            story: "Pull a tough stalk of wild munja grass from a riverbank. Wrapped tightly around one tender white inner reed are five coarse, layered outer leaves. Pull carelessly and everything tears; gently peel off one sheath at a time and the intact core emerges untouched. Earlier verses (vv. 1.30–1.32) warn that before doing this sorting, chasing sensory highs tosses us like tiny worms caught from river whirlpool to whirlpool until steady guidance pulls us onto calm ground.",
             mapping: [
-              "5 tough outer grass blades → 5 changing Sheaths (Annamaya body up to Anandamaya sleep-fog)",
-              "Untouched tender white core stalk → Witnessing Awareness left after every changing layer is set aside",
-              "River whirlpools → Compulsive craving habits looping without rest"
+              "River whirlpools → Compulsive craving and anger loops pulling attention outward",
+              "5 concentric tough leaves → 5 changeable sheaths (Annamaya body through Anandamaya sleep-fog)",
+              "Intact white core reed → Quiet Witnessing Awareness untouched by aging, mood, or sleep"
             ],
-            takeaway: "Whatever you can observe changing—your body in a mirror, a passing mood, an opinion—is an outer blade you can notice without snapping your core peace."
+            takeaway: "Whatever you can watch shifting—weight, energy, anger, ideas—is a peelable outer sheath, not the steady Watcher."
           },
           {
-            title: "Picture 2: 'This Is That Devadatta!' (v. 1.47)",
-            story: "You spot a friend named Devadatta at an airport 30 years after college. Thirty years ago he had thick black hair, wore a campus jacket, and stood in your hostel. Today he has silver hair, wears a business suit, and stands in another city. Yet you instantly say: 'Hey—this IS that Devadatta!' How can 'this 52-year-old' equal 'that 22-year-old'?",
+            title: "'This Is That Devadatta!' (v. 1.47)",
+            story: "At an airport in 2026, you bump into your college friend Devadatta thirty years after graduation. Back in 1996 he had thick black hair, wore a hostel jacket, and was twenty-two. Today he has silver hair, wears a business coat, and stands in another city. Instantly you say: 'Hey—this IS that Devadatta!' Logically, how can 52-year-old Devadatta equal 22-year-old Devadatta?",
             mapping: [
-              "Black hair + 1996 vs. Silver hair + 2026 → Conflicting surface tags (small Jiva body vs. Cosmic Ishwara)",
-              "Dropping age, clothes & city → Bhaaga-Tyaaga Lakshana (dropping clashing outer parts)",
-              "The one living person you recognize → The single shared Consciousness inside both"
+              "1996 youth & black hair vs. 2026 silver hair & coat → Clashing surface frames (Upadhi उपाधि: cosmic power vs. small human frame)",
+              "Crossing out clashing dates, hair, and clothes → Bhaaga-Tyaaga Lakshana (discarding incompatible outer labels)",
+              "The one friend you still recognize → The single shared Consciousness shining in both"
             ],
-            takeaway: "Equating 'That' and 'You' does NOT mean your tiny body creates galaxies—it means once surface costumes are set aside, both shine with the exact same Awareness."
+            takeaway: "'Tat Twam Asi' never claims a human body can create galaxies—it says once cosmic vs. personal costumes are dropped, the exact same Awareness shines inside both."
           }
         ],
-        keyTerms: ["Taadaatmya", "Anvaya-Vyatireka", "Upadhi", "Bhaaga-Tyaaga Lakshana"],
+        keyTerms: ["Taadaatmya", "Anvaya-Vyatireka", "Upadhi vs. Visheshana", "Bhaaga-Tyaaga Lakshana", "Turiya"],
         verseHighlight: {
           ref: "Verse 1.47",
           sanskrit: "सोऽयमित्यादिवाक्येषु विरोधात्तदिदन्तयोः । त्यागेन भागयोरेक आश्रयो लक्ष्यते यथा ॥",
@@ -158,50 +158,51 @@ window.VEDANTA_DATA.chapters = [
           meaning: "Just as in 'This is that Devadatta', discarding conflicting details ('then' vs. 'now') points directly to the one underlying person."
         },
         check: {
-          question: "In the 'This is that Devadatta' example (v. 1.47), what does Bhaaga-Tyaaga Lakshana tell us to drop so 'Tat Twam Asi' makes logical sense?",
+          question: "In 'This is that Devadatta' (v. 1.47), why can't you take 'That Thou Art' literally without Bhaaga-Tyaaga Lakshana?",
           options: [
-            "Drop Consciousness completely and keep only the physical body",
-            "Drop clashing outer conditions (cosmic power vs. limited body) while keeping the shared Consciousness present in both",
-            "Assume a human body can physically grow as large as a planet",
-            "Ignore the statement altogether because words have only literal meanings"
+            "Because 'That' (cosmic creator) and 'Thou' (small limited person) carry clashing outer frames (Upadhis) that must be dropped to see one shared Awareness",
+            "Because Devadatta forgot his own name after 30 years",
+            "Because words in Sanskrit never refer to real objects",
+            "Because deep sleep permanently destroys Awareness"
           ],
-          correctIndex: 1,
-          explanation: "Just as recognizing an old friend drops 'young clothes / old grey hair' to identify the same person, Bhaaga-Tyaaga drops cosmic vs. limited costumes (Upadhi उपाधि) to point to one shared Awareness."
+          correctIndex: 0,
+          explanation: "Just as '1996 hostel student' and '2026 traveler' clash literally yet name one person once outer age/clothes are dropped, Bhaaga-Tyaaga drops cosmic vs. limited frames (Upadhi) to point to one Awareness."
         }
       },
       {
         id: "m4",
-        heading: "4. Four Logic Traps (v. 1.50), Habit Rewiring & Everyday Goodness (vv. 1.49–1.65)",
-        skepticQuestion: "Wait—can something with zero attributes even exist? And if you drop ego labels, doesn't ethics collapse into 'nothing matters'?",
+        heading: "4. Four Logic Traps (v. 1.50), Habit Training & Everyday Goodness (vv. 1.49–1.65)",
+        skepticQuestion: "Can something without qualities even exist—and if you loosen ego labels, why wouldn't morality collapse into laziness?",
         logicPoints: [
-          "When a critic says 'Words can only describe things with properties!', Verse 1.50 flips the trap: if basic Reality needs a property V1, what holds V1 up? Asking for helper properties under every base breaks logic in Four Traps (Four Doshas).",
-          "Real growth needs 4 steps: Sravana (श्रवण — clear listening), Manana (मनन — open Vaada वाद truth-seeking questioning rather than competitive Jalpa जल्प or destructive Vithanda वितण्डा), Nididhyasana (निदिध्यासन — patiently overwriting old 'I am small' habits called Viparita Bhavana विपरीत भावना), and calm Samadhi (समाधि).",
-          "Clarity never excuses selfishness: when anxious grasping fades, ethics flows naturally as Dharma Megham (धर्म मेघम् — a rain-cloud of goodness)."
+          "A debater objects: 'Nothing real can exist without carrying qualifying properties!' In Verse 1.50, Vidyaranya turns this demand back on itself. Call the required property V1 (Vikalpa विकल्प — an attached quality). If nothing can exist without a property, what links V1 itself to Reality? You need another helper property V2 underneath V1, which needs V3 underneath it—triggering Four Logic Traps (Four Doshas चतुर्विध दोष, where Dosha means logical flaw).",
+          "How does clear thinking move into daily life (Sadhana साधना — steady practice)? Through four stages: (1) Sravana (श्रवण — clear listening), (2) Manana (मनन — testing doubts through Vaada वाद, fair truth-seeking conversation, rather than Jalpa जल्प debating just to win or Vithanda वितण्डा attacking others without offering any positive thesis of your own), (3) Nididhyasana (निदिध्यासन — steadily unlearning deeply grooved 'I am fragile and incomplete' habits called Viparita Bhavana विपरीत भावना), and (4) calm, undistracted focus (Samadhi समाधि, where in v. 1.55 even the self-conscious meditator-vs-object split settles quietly).",
+          "Far from abandoning responsibility, losing defensive fear frees natural fairness and kindness—what vv. 1.64–1.65 call Dharma Megham (धर्ममेघ — a rain-cloud of goodness)."
         ],
         svgKey: "football",
         analogies: [
           {
-            title: "Modern Picture for Verse 1.50: Football Passing Practice (Four Logic Traps)",
-            story: "Suppose Reality cannot stand on its own without a Helper Property (Player 1) attached to it—and that property needs another Helper Property underneath it to stick. Look at what happens on the practice field:",
+            title: "Football Passing Practice: Verse 1.50's Four Logic Traps",
+            story: "Suppose someone insists basic Reality cannot stand on its own—it needs a Helper Property (Player V1) attached to it, and every player needs another helper underneath to stay upright. Look at what happens to the ball on the field:",
             mapping: [
-              "1. Ātmā-āśraya (Self-Dependence) → One lonely player passing from his left foot to his right foot forever",
-              "2. Anyonya-āśraya (Mutual Dependence) → Two players passing only back and forth with nobody anchoring the play",
-              "3. Chakraka (Circular Loop) → Three+ players trapped passing in a closed triangle forever",
-              "4. Anavasthā (Endless Chain) → An infinite line of players passing onward forever—the ball never hits solid ground!"
+              "1. Ātmā-āśraya (Self-Dependence) → 1 lonely player passes the ball back and forth between his own feet forever (V1 rests on V1)",
+              "2. Anyonya-āśraya (Mutual Dependence) → 2 players hover with no ground underneath, passing only to each other (V1 ↔ V2)",
+              "3. Chakraka (Closed Circle) → 3+ players pass round and round in a closed triangle forever (V1 → V2 → V3 → V1)",
+              "4. Anavasthā (Endless Chain) → An infinite line of players passes off a cliff—the ball never touches solid ground! (V1 → V2 → V3 → ...∞)"
             ],
-            takeaway: "Every system of knowledge needs an unstacked bedrock. For Advaita, fundamental Awareness does not sit on top of another stack of traits."
+            takeaway: "Any chain of helper properties eventually needs an unstacked bedrock. For Vedanta, fundamental Awareness does not sit on top of another stack of traits."
           },
           {
-            title: "Closing Picture: Rain-Cloud of Goodness (Dharma Megham, v. 1.65)",
-            story: "A heavy monsoon cloud does not ask for praise or keep score before watering dry fields below; once clouds gather cleanly, rain falls wherever it is needed.",
+            svgKey: "dharma",
+            title: "Rain-Cloud of Goodness (Dharma Megham, vv. 1.64–1.65)",
+            story: "Under warm sunlight, clean vapor rises and forms a heavy monsoon cloud. That cloud never demands praise, checks status, or bargains before watering dry fields below—once full, gentle rain falls naturally wherever soil is dry.",
             mapping: [
-              "Dry anxious grasping → Trying to be kind only for reward or fear of punishment",
-              "Gentle rain-cloud (Dharma Megham धर्ममेघ) → Effortless fairness, patience, and goodwill once ego defense fades"
+              "Anxious score-keeping kindness → Helping only for reward, image, or fear of punishment",
+              "Cloud watered naturally (Dharma Megham धर्ममेघ) → Steady fairness, patience, and goodwill once ego fear dissolves"
             ],
-            takeaway: "Real non-dual clarity shows up in everyday fairness and steadiness—not running away from duties."
+            takeaway: "Realizing you are not a fragile ego does not make you cold or passive—it removes the anxiety that makes people selfish."
           }
         ],
-        keyTerms: ["Four Doshas (v. 1.50)", "Vaada / Jalpa / Vithanda", "Viparita Bhavana", "Dharma Megham"],
+        keyTerms: ["Four Doshas (v. 1.50)", "Vaada / Jalpa / Vithanda", "Sravana / Manana / Nididhyasana", "Viparita Bhavana", "Dharma Megham"],
         verseHighlight: {
           ref: "Verse 1.50",
           sanskrit: "विकल्पो निर्विकल्पस्य सविकल्पस्य वा भवेत् । आद्ये व्याहतिरन्यत्रानवस्थात्माश्रयादयः ॥",
@@ -209,22 +210,22 @@ window.VEDANTA_DATA.chapters = [
           meaning: "Does a property sit inside what has no properties (self-contradiction) or inside what already has properties (leading to endless chains, self-dependence, mutual dependence, or circles)?"
         },
         check: {
-          question: "In Verse 1.50 (and our Football Passing picture), why does Swami Vidyaranya argue basic Reality cannot depend on a stack of properties resting on other properties?",
+          question: "In Verse 1.50, why does Swami Vidyaranya compare requiring helper properties under every reality to endless passing traps—and which dialogue style fits true Manana?",
           options: [
-            "Because properties only appear inside night dreams",
-            "Because every helper property needing another base underneath causes self-dependence, mutual loops, circles, or an endless chain",
-            "Because Sanskrit grammar forbids describing anything",
+            "Because requiring properties under properties causes self-, mutual-, circular-, or endless-chain traps; Manana uses calm truth-seeking Vaada rather than defensive Jalpa or nitpicking Vithanda",
+            "Because properties only appear inside night dreams and Manana uses Vithanda",
+            "Because Sanskrit forbids adjectives and requires competitive Jalpa",
             "Because football players cannot pass in triangles"
           ],
-          correctIndex: 1,
-          explanation: "Verse 1.50 shows that if every basic thing needs a helper property to hold properties, those helpers need another base—leading to self-dependence, two-way loops, circles, or an endless chain."
+          correctIndex: 0,
+          explanation: "Verse 1.50 shows stacked attributes always collapse into one of four logic defects (Four Doshas), while honest philosophical reflection uses open Vaada (वाद) truth-seeking instead of point-scoring or pure destruction."
         }
       }
     ],
     experiment: {
-      title: "Tonight's 10-Second Experiment (Test Chapter 1 Yourself)",
-      prompt: "When you wake up tomorrow morning and think 'I slept well' (or 'I slept restlessly'), pause for 10 seconds before checking your phone. Notice two things: (1) Your body, bed, and yesterday's worries turned off during deep sleep—and (2) something quiet remembered that gap.",
-      whyItWorks: "Turning passive reading into one real morning check turns Anvaya-Vyatireka (अन्वय-व्यतिरेक) from textbook philosophy into first-hand observation."
+      title: "Practical Check — Tonight's 10-Second Sleep Observation",
+      prompt: "When you wake up tomorrow morning and think 'I slept well' (or 'I woke up groggy'), pause for 10 seconds before checking your phone. Notice two simple facts: (1) your physical room, phone, and yesterday's anxieties turned off in deep sleep—and (2) your mind naturally treats that gap as rest you came out of.",
+      whyItWorks: "Checking one real morning transition tests Anvaya-Vyatireka (अन्वय-व्यतिरेक — co-presence vs. co-absence) first-hand instead of accepting ancient claims on faith."
     },
     coreTakeaways: [
       "3-State Witnessing (vv. 1.3–1.7): Body and thoughts come and go across sleep; witnessing Awareness never turns off.",
@@ -236,26 +237,26 @@ window.VEDANTA_DATA.chapters = [
     sections: [],
     analogies: [],
     modernContext: {
-      science: "Anvaya-Vyatireka acts like a steady-state check across brain states (waking, dreaming REM sleep, and deep non-REM sleep). Splitting mind between uncertain weighing (Manas) and clear decision-making (Buddhi) mirrors modern executive-attention science, while Verse 1.50 matches F.H. Bradley's 1893 logical regress puzzle in philosophy.",
-      psychology: "Taadaatmya explains why people tie their whole self-worth to appearance, temporary anger, or tribal political labels. Nididhyasana works like cognitive habit-rewiring to undo long-standing inferiority loops, and v. 1.55's quiet absorption mirrors joyful 'flow states' in art, music, and sport.",
-      ethics: "The classical debate rules (Vaada open truth-seeking vs. Jalpa ego-winning vs. Vithanda pure attacking) offer an evergreen model for honest public dialogue. Dharma Megham frames goodness not as fear of punishment, but as natural kindness when selfishness fades."
+      science: "Anvaya-Vyatireka (अन्वय-व्यतिरेक) works like an elimination experiment across brain states: change the condition—waking, dreaming (REM), or deep sleep (non-REM)—and watch sensory sights and worried stories disappear while baseline awareness persists. (Anesthesia shows why scientists debate whether we detect sleep rest directly or infer elapsed time from external clocks.) Meanwhile, splitting the mind into hesitant option-weighing (Manas मनस्—asking 'tea or coffee?') vs. decisive commitment (Buddhi बुद्धि—choosing 'tea') parallels prefrontal executive control. In logic, Verse 1.50 anticipates philosopher F.H. Bradley's 1893 puzzle: if property V1 needs connector R1 to attach to an object, what connects V1 to R1? You end up needing R2, R3, and so on forever.",
+      psychology: "Taadaatmya (तादात्म्य) explains why we turn temporary events into permanent shame—saying 'I am a failure' instead of 'My talk went badly,' or tying our entire self-worth to appearance, anger, or group labels. Nididhyasana (निदिध्यासन) works like cognitive behavioral practice: spotting an automatic thought ('I am never enough') and stepping back until that groove weakens. When anxious self-judgment settles down in quiet focus (as in v. 1.55), it feels much like psychological 'flow'—when a musician or athlete is deeply absorbed without worrying how they look.",
+      ethics: "The three debate rules in Chapter 1 map directly onto modern communication: Vaada (वाद) is two scientists or colleagues testing evidence openly to find what is true; Jalpa (जल्प) is arguing solely to score points and beat an opponent; and Vithanda (वितण्डा) is tearing down everyone else's ideas online without offering any constructive alternative of your own. Dharma Megham (धर्ममेघ) describes ethics not as obeying rules out of fear of punishment, but as calm steadiness—like a focused doctor or parent helping effectively because they aren't distracted by defending their ego."
     },
     criticalPause: [
-      "The 4th State Relies on Teacher Testimony (v. 1.41): The 3-state test (waking, dream, sleep) is open to anyone's observation, but eliminating deep sleep's ignorance in the 4th state (Turiya तुरीय) asks beginners to trust experienced teachers' reports before verifying it personally.",
-      "Direct Jump from Existence to Bliss (vv. 1.7–1.10): Linking 'it exists' (Sat) straight to 'it is conscious' (Chit) and 'supreme joy' (Ananda) makes sense inside Upanishad philosophy, yet non-Vedantins ask why mere physical existence must automatically feel conscious.",
-      "Pre-Modern Element Mixing (v. 1.27): Mixing 5 subtle elements 50% + 4×12.5% (Pancheekarana) is a helpful 14th-century teaching ladder for sensory experience, not a literal substitute for modern chemistry's atoms and elements.",
-      "Traditional Social Duties Preserved (Ch. 1 & 6): While inner Awareness is taught as universal, the medieval verses take traditional social order and rebirth-based grades of life for granted."
+      "The 4th State & Clock-Inference Debate (v. 1.41): Critics rightly point out that after dreamless sleep or anesthesia we often know time passed from a clock, not from feeling conscious inside sleep—and removing sleep-fog completely via the 4th state (Turiya तुरीय) asks beginners to trust experienced teachers' reports before verifying it personally.",
+      "Direct Jump from Existence to Bliss (vv. 1.7–1.10): Linking 'it exists' (Sat सत्) straight to 'it is conscious' (Chit चित्) and 'calm joy' (Ananda आनन्द) fits Upanishad philosophy, yet skeptics ask why mere physical things (like rocks) that exist must automatically feel conscious.",
+      "Pre-Modern 5-Element Recipe (v. 1.27): Blending Space, Air, Fire, Water, and Earth as 50% + 4×12.5% (Pancheekarana पञ्चीकरण) is a helpful 14th-century teaching ladder for sensory experience, not a literal substitute for modern chemistry's atoms and elements.",
+      "Traditional Social Duties Taken for Granted (Ch. 1 & 6): While inner Awareness is taught as universal, the 14th-century verses still treat birth-based social duties and rebirth grades as normal."
     ],
     microCheck: {
-      question: "In Verse 1.50, why does Swami Vidyaranya argue that fundamental reality cannot depend on a chain of properties resting on other properties?",
+      question: "In Verse 1.65 (Dharma Megham धर्ममेघ), how does genuine clarity affect everyday ethics?",
       options: [
-        "Because properties only appear inside night dreams",
-        "Because asking what supports each property creates four logic traps: self-dependence, mutual dependence, circular loops, or endless chains",
-        "Because Sanskrit grammar forbids describing anything",
-        "Because human eyes cannot see colors"
+        "It makes a person passive and uncaring toward others",
+        "As selfish anxiety drops away, fair and kind behavior flows naturally without chasing praise or fearing punishment",
+        "It excuses selfish behavior under the label 'I am just the Witness'",
+        "It replaces honest Vaada dialogue with destructive Vithanda attacks"
       ],
       correctIndex: 1,
-      explanation: "Verse 1.50 shows that if every basic thing needs a helper property to hold properties, those helpers need another base—leading to self-dependence, two-way loops, circles, or an endless chain."
+      explanation: "Dharma Megham ('rain-cloud of goodness') shows that dissolving small-ego insecurity produces natural goodwill and ethical fairness."
     }
   },
   {
