@@ -125,24 +125,15 @@ window.PANCHADASHI_DECK = [
     sourceBasis: "Book 1 (Tattwa Viveka), vv. 1.11–1.13 (Choir Example)",
     narration: "Wait: if calm awareness is always here, why do we feel anxious or moody all day? Vidyaranya names this problem Pratibandha (प्रतिबन्ध), which simply means Signal Blocking. What causes it? Non-stop selfish thoughts: 'Did they like my post? What if I fail?' Think of one hundred kids singing in a packed music room. You see one quiet boy's lips moving softly, so you know he's singing—but ninety-nine shouting voices drown his note out completely.",
     renderBody: () => `
-      <div class="slide-split">
-        <div class="story-lines">
-          <p class="story-line"><strong>What it means:</strong> <em>Pratibandha</em> (प्रतिबन्ध) = signal blocked by louder noise.</p>
-          <p class="story-line"><strong>What causes it:</strong> Restless mental chatter—<em>"I want this! What if I lose?"</em></p>
-          <p class="story-line"><strong>Example #1 (The School Choir):</strong> One quiet kid is still singing, even when 99 shouting voices drown him out.</p>
+      <div class="slide-split art-left">
+        <div class="art-frame">
+          <img src="assets/slide04_choir.jpg" alt="Many loud singing children around one calm quiet student in a courtyard hall" />
+          <div class="art-caption">1 quiet singer inside 99 shouting voices (Pratibandha प्रतिबन्ध)</div>
         </div>
-        <div class="svg-stage-box">
-          <svg viewBox="0 0 380 230" width="100%">
-            <!-- Top Clean Lane: Calm Signal -->
-            <rect x="12" y="12" width="356" height="84" rx="8" fill="rgba(35,107,94,0.09)" stroke="#236b5e" stroke-width="1.3"/>
-            <text x="24" y="32" fill="#236b5e" font-size="11" font-weight="700">LANE 1 · QUIET SIGNAL (Always Playing)</text>
-            <path d="M 26 65 Q 66 46, 106 65 T 186 65 T 266 65 T 352 65" fill="none" stroke="#236b5e" stroke-width="3"/>
-
-            <!-- Bottom Clean Lane: Loud Ego Noise -->
-            <rect x="12" y="112" width="356" height="106" rx="8" fill="rgba(166,61,32,0.09)" stroke="#a63d20" stroke-width="1.3"/>
-            <text x="24" y="132" fill="#a63d20" font-size="11" font-weight="700">LANE 2 · 99-KID CHORUS (Worries &amp; Craving)</text>
-            <path d="M 26 172 L 42 142 L 58 198 L 74 140 L 90 202 L 106 142 L 122 198 L 138 140 L 154 202 L 170 144 L 186 196 L 202 140 L 218 202 L 234 142 L 250 198 L 266 140 L 282 200 L 298 144 L 314 196 L 330 142 L 352 172" fill="none" stroke="#a63d20" stroke-width="2"/>
-          </svg>
+        <div class="story-lines">
+          <p class="story-line"><strong>What it means:</strong> <em>Pratibandha</em> (प्रतिबन्ध) = quiet signal blocked by louder noise.</p>
+          <p class="story-line"><strong>What causes it:</strong> Restless chatter—<em>"I want this! What if I lose?"</em></p>
+          <p class="story-line"><strong>Example #1 (Choir Hall):</strong> The calm singer didn't stop singing—99 shouting kids just drowned him out.</p>
         </div>
       </div>
     `
@@ -688,35 +679,16 @@ window.PANCHADASHI_DECK = [
     sourceBasis: "Book 7 (Tripti Dipa), vv. 7.22–7.27 (Daśamaḥ Tvam Asi Story)",
     narration: "Ten best friends swim across a rushing river together. Safe on the far grassy bank, the group leader starts counting to make sure nobody got swept away: 'One, two, three, four, five, six, seven, eight, nine!' His heart sinks. Nine?! He checks twice, three times—still only nine! All nine friends start crying for poor missing friend number ten. Why couldn't any of them see who was missing? Because every single counter kept forgetting to count HIMSELF!",
     renderBody: () => `
-      <div class="svg-stage-box" style="padding:0.8rem 1rem;">
-        <svg viewBox="0 0 760 218" width="100%">
-          <!-- River Left -->
-          <rect x="14" y="16" width="136" height="186" rx="10" fill="rgba(35,107,94,0.14)" stroke="#236b5e" stroke-width="1.6"/>
-          <path d="M 32 52 Q 56 38, 82 52 T 132 52" fill="none" stroke="#236b5e" stroke-width="2"/>
-          <path d="M 32 98 Q 56 84, 82 98 T 132 98" fill="none" stroke="#236b5e" stroke-width="2"/>
-          <path d="M 32 144 Q 56 130, 82 144 T 132 144" fill="none" stroke="#236b5e" stroke-width="2"/>
-          <text x="82" y="182" text-anchor="middle" fill="#236b5e" font-size="11.5" font-weight="700">SWIFT RIVER</text>
-
-          <!-- Bank Right: 9 Counted Friends + 1 Counter -->
-          <rect x="172" y="16" width="574" height="186" rx="10" fill="rgba(255,250,238,0.92)" stroke="#6b533b" stroke-width="1.6"/>
-          <text x="459" y="44" text-anchor="middle" fill="#9e540c" font-size="12" font-weight="700">ON THE FAR BANK: COUNTING EVERYONE EXCEPT YOURSELF</text>
-
-          <circle cx="215" cy="96" r="17" fill="rgba(35,107,94,0.18)" stroke="#236b5e" stroke-width="1.8"/><text x="215" y="101" text-anchor="middle" fill="#211509" font-size="12" font-weight="700">1</text>
-          <circle cx="262" cy="96" r="17" fill="rgba(35,107,94,0.18)" stroke="#236b5e" stroke-width="1.8"/><text x="262" y="101" text-anchor="middle" fill="#211509" font-size="12" font-weight="700">2</text>
-          <circle cx="309" cy="96" r="17" fill="rgba(35,107,94,0.18)" stroke="#236b5e" stroke-width="1.8"/><text x="309" y="101" text-anchor="middle" fill="#211509" font-size="12" font-weight="700">3</text>
-          <circle cx="356" cy="96" r="17" fill="rgba(35,107,94,0.18)" stroke="#236b5e" stroke-width="1.8"/><text x="356" y="101" text-anchor="middle" fill="#211509" font-size="12" font-weight="700">4</text>
-          <circle cx="403" cy="96" r="17" fill="rgba(35,107,94,0.18)" stroke="#236b5e" stroke-width="1.8"/><text x="403" y="101" text-anchor="middle" fill="#211509" font-size="12" font-weight="700">5</text>
-          <circle cx="450" cy="96" r="17" fill="rgba(35,107,94,0.18)" stroke="#236b5e" stroke-width="1.8"/><text x="450" y="101" text-anchor="middle" fill="#211509" font-size="12" font-weight="700">6</text>
-          <circle cx="497" cy="96" r="17" fill="rgba(35,107,94,0.18)" stroke="#236b5e" stroke-width="1.8"/><text x="497" y="101" text-anchor="middle" fill="#211509" font-size="12" font-weight="700">7</text>
-          <circle cx="544" cy="96" r="17" fill="rgba(35,107,94,0.18)" stroke="#236b5e" stroke-width="1.8"/><text x="544" y="101" text-anchor="middle" fill="#211509" font-size="12" font-weight="700">8</text>
-          <circle cx="591" cy="96" r="17" fill="rgba(35,107,94,0.18)" stroke="#236b5e" stroke-width="1.8"/><text x="591" y="101" text-anchor="middle" fill="#211509" font-size="12" font-weight="700">9</text>
-
-          <circle cx="668" cy="96" r="24" fill="rgba(166,61,32,0.2)" stroke="#a63d20" stroke-width="2.4" stroke-dasharray="4,3"/>
-          <text x="668" y="101" text-anchor="middle" fill="#a63d20" font-size="14" font-weight="700">?</text>
-          <text x="668" y="142" text-anchor="middle" fill="#a63d20" font-size="11" font-weight="700">The Counter!</text>
-
-          <text x="400" y="172" text-anchor="middle" fill="#3b2b1a" font-size="13">"1, 2, 3... 9! Oh no—#10 is gone!" (Forgot to count himself!)</text>
-        </svg>
+      <div class="slide-split art-left">
+        <div class="art-frame">
+          <img src="assets/slide18_tenth_swimmer.jpg" alt="Nine friends seated by a teal river while the standing 10th friend counts them in worry" />
+          <div class="art-caption">All 10 friends crossed safely—yet the counter forgets #10!</div>
+        </div>
+        <div class="story-lines">
+          <p class="story-line"><strong>1, 2, 3... 9!</strong> Ten swimmers cross a fast river and stop to count.</p>
+          <p class="story-line">Everyone cries <em>"Oh no! Friend #10 drowned!"</em></p>
+          <p class="story-line"><strong>Why the panic?</strong> Every single counter forgot to count <strong>himself</strong>!</p>
+        </div>
       </div>
     `
   },
@@ -760,34 +732,15 @@ window.PANCHADASHI_DECK = [
     sourceBasis: "Book 10 (Nataka Dipa), vv. 10.10–10.22",
     narration: "How do you carry calm focus into a loud school cafeteria or stressful test? Book Ten—Nāṭaka Dīpa (नाटकदीप), the Lamp of the Theatre—points up at the bright lamp hanging above a theatre stage. That lamp lights up the hero cheering, the villain plotting, the audience clapping, and even the empty stage after everyone goes home! Does the lamp cry when the hero gets hurt or jump off its ceiling hook when someone boos? No—it stays bright, clear, and untouched.",
     renderBody: () => `
-      <div class="slide-split">
-        <div class="svg-stage-box">
-          <svg viewBox="0 0 360 220" width="100%">
-            <!-- Stage Lamp Top -->
-            <line x1="180" y1="6" x2="180" y2="26" stroke="#6b533b" stroke-width="2.5"/>
-            <circle cx="180" cy="36" r="14" fill="#9e540c"/>
-            <text x="158" y="21" text-anchor="end" fill="#9e540c" font-size="11" font-weight="700">STAGE LAMP (Sākṣī)</text>
-
-            <!-- Light Beam -->
-            <polygon points="168,48 192,48 332,168 28,168" fill="rgba(212,155,56,0.17)"/>
-
-            <!-- Actors & Audience -->
-            <rect x="36" y="128" width="84" height="44" rx="7" fill="rgba(35,107,94,0.16)" stroke="#236b5e"/>
-            <text x="78" y="154" text-anchor="middle" fill="#211509" font-size="11.5" font-weight="700">Hero Wins</text>
-
-            <rect x="138" y="128" width="84" height="44" rx="7" fill="rgba(166,61,32,0.16)" stroke="#a63d20"/>
-            <text x="180" y="154" text-anchor="middle" fill="#211509" font-size="11.5" font-weight="700">Villain Plots</text>
-
-            <rect x="240" y="128" width="84" height="44" rx="7" fill="rgba(110,74,34,0.14)" stroke="#6b533b"/>
-            <text x="282" y="154" text-anchor="middle" fill="#211509" font-size="11.5" font-weight="700">Empty Hall</text>
-
-            <text x="180" y="200" text-anchor="middle" fill="#3b2b1a" font-size="11.5">Illuminates ALL scenes equally—never leaves the ceiling!</text>
-          </svg>
+      <div class="slide-split art-left">
+        <div class="art-frame">
+          <img src="assets/slide20_stage_lamp.jpg" alt="Golden stage lamp shining evenly over classical actors and audience from high overhead" />
+          <div class="art-caption">Overhead Stage Lamp (Sākṣī साक्षी) lights all scenes equally</div>
         </div>
         <div class="story-lines">
-          <p class="story-line"><strong>One Lamp, All Scenes:</strong> It lights up loud arguments, victory parties, and silent sleep alike.</p>
-          <p class="story-line"><strong>Zero Panic:</strong> Spotlight doesn't panic when an actor forgets a line.</p>
-          <p class="story-line">Practice noticing tough moods from <strong>up at the lamp</strong>!</p>
+          <p class="story-line"><strong>One Lamp, All Scenes:</strong> It lights up loud arguments, victory dances, and an empty stage at night.</p>
+          <p class="story-line"><strong>Zero Drama:</strong> A spotlight never panics when an actor drops a line.</p>
+          <p class="story-line">Practice watching tough moods from <strong>up at the calm lamp</strong>!</p>
         </div>
       </div>
     `
@@ -804,26 +757,15 @@ window.PANCHADASHI_DECK = [
     sourceBasis: "Book 11 (Yogananda), vv. 11.1–11.15 & 11.65–11.88",
     narration: "Ever notice how huge the gap is between wanting your favorite pizza—and actually feeling bored after four slices? Book Eleven explains why! Joy isn't baked inside cheese. Before you ate, a nagging crave-wave shook your mind: 'I want pizza NOW!' The moment you take that first bite, the noisy craving shuts up for three peaceful seconds! When the pond stops rippling, your own calm awareness mirrors joy cleanly. So treats only give borrowed calm—stillness gives steady joy!",
     renderBody: () => `
-      <div class="slide-split">
-        <div class="svg-stage-box">
-          <svg viewBox="0 0 360 212" width="100%">
-            <!-- Top: Rippled craving -->
-            <rect x="14" y="14" width="332" height="84" rx="9" fill="rgba(166,61,32,0.09)" stroke="#a63d20" stroke-width="1.4"/>
-            <text x="26" y="34" fill="#a63d20" font-size="11" font-weight="700">BEFORE TREAT · CRAVING RIPPLES</text>
-            <path d="M 28 64 Q 44 48, 60 64 T 92 64 T 124 64 T 156 64 T 188 64 T 220 64 T 252 64 T 284 64 T 330 64" fill="none" stroke="#a63d20" stroke-width="2.2"/>
-            <text x="180" y="88" text-anchor="middle" fill="#6b533b" font-size="10.5">"I want it!" shakes the pond—blurry mirror.</text>
-
-            <!-- Bottom: Still pond -->
-            <rect x="14" y="114" width="332" height="84" rx="9" fill="rgba(35,107,94,0.10)" stroke="#236b5e" stroke-width="1.6"/>
-            <text x="26" y="135" fill="#236b5e" font-size="11" font-weight="700">CRAVING PAUSES · STILL INNER POND</text>
-            <line x1="28" y1="160" x2="332" y2="160" stroke="#236b5e" stroke-width="3"/>
-            <text x="180" y="185" text-anchor="middle" fill="#211509" font-size="11" font-weight="600">Peace shines right back from YOU—not the pizza!</text>
-          </svg>
+      <div class="slide-split art-left">
+        <div class="art-frame">
+          <img src="assets/slide21_still_pond.jpg" alt="Choppy terracotta ripples on the left calming into a golden reflective pond on the right" />
+          <div class="art-caption">Choppy craving ripples vs. crystal-still inner pond</div>
         </div>
         <div class="story-lines">
           <p class="story-line"><strong>Step 1:</strong> Craving makes your inner pond choppy and restless.</p>
-          <p class="story-line"><strong>Step 2:</strong> Getting a treat pauses craving briefly—the water goes flat.</p>
-          <p class="story-line"><strong>Smart Shortcut:</strong> Train stillness directly instead of chasing infinite snacks!</p>
+          <p class="story-line"><strong>Step 2:</strong> A tasty bite pauses craving briefly—the water goes flat.</p>
+          <p class="story-line"><strong>Smart Shortcut:</strong> Stillness lets <strong>built-in joy shine directly</strong> without chasing endless snacks!</p>
         </div>
       </div>
     `

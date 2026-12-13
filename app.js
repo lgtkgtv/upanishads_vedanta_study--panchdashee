@@ -61,6 +61,7 @@
     mahavakyaDepth: "advanced",
     doshaIdx: 0,
     debateIdx: 0,
+    yogaTopicIdx: 0,
     chModTab: {},
     chVerseOpen: {},
     chWizardStep: {}
@@ -1138,22 +1139,9 @@
         <div class="skeptic-q-box">
           <strong>${escapeHtml(wc.ch1Clue)}</strong>
         </div>
-        ${tbl ? `
-          <div class="table-wrap" style="margin:0.85rem 0;">
-            <table class="data-table compact-table">
-              <thead>
-                <tr>${tbl.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
-              </thead>
-              <tbody>
-                ${tbl.rows.map((r, rIdx) => `
-                  <tr class="${rIdx === 2 ? "highlight-row" : ""}">
-                    ${r.map((cell, cIdx) => `<td>${cIdx === 0 || (rIdx === 2 && cIdx >= 3) ? `<strong>${escapeHtml(cell)}</strong>` : escapeHtml(cell)}</td>`).join("")}
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-        ` : ""}
+        <div class="svg-diagram-wrap" style="margin:0.85rem 0;">
+          ${renderCh1Diagram("cinemaStrip", effectiveLang)}
+        </div>
         <div class="wizard-takeaway-banner">
           <strong>${escapeHtml(wc.keyTakeaway)}</strong> ${escapeHtml(wc.ch1Takeaway)}
         </div>
@@ -1711,7 +1699,8 @@
       { id: "kosha", label: lUi.tabs.kosha },
       { id: "cosmo", label: lUi.tabs.cosmo },
       { id: "mahavakya", label: lUi.tabs.mahavakya },
-      { id: "dosha", label: lUi.tabs.dosha }
+      { id: "dosha", label: lUi.tabs.dosha },
+      { id: "yoga_gita", label: lUi.tabs.yoga_gita }
     ];
 
     return `
@@ -1739,6 +1728,7 @@
     if (state.activeLab === "kosha") return renderKoshaLab();
     if (state.activeLab === "cosmo") return renderCosmoLab();
     if (state.activeLab === "mahavakya") return renderMahavakyaLab();
+    if (state.activeLab === "yoga_gita") return renderYogaGitaLab();
     return renderDoshaLab();
   }
 
@@ -2050,6 +2040,42 @@
           `).join("")}
         </div>
         <p style="margin:0;"><strong>${escapeHtml(deb.mode)}:</strong> ${escapeHtml(deb.desc)}</p>
+      </div>
+    `;
+  }
+
+  function renderYogaGitaLab() {
+    const l6 = getUi().labs.lab6;
+    const topics = l6.topics || [];
+    const cur = topics[labState.yogaTopicIdx] || topics[0];
+    if (!cur) return "";
+    return `
+      <h3>${escapeHtml(l6.title)}</h3>
+      <p class="muted">${escapeHtml(l6.desc)}</p>
+      <div class="state-btn-row">
+        ${topics.map((tp, i) => `
+          <button class="state-toggle ${labState.yogaTopicIdx === i ? "active" : ""}" data-yoga-topic="${i}">${escapeHtml(tp.short)}</button>
+        `).join("")}
+      </div>
+      <div class="skeptic-q-box" style="margin:0.85rem 0;">
+        <strong>${escapeHtml(cur.question)}</strong>
+      </div>
+      <div class="grid-3">
+        <div class="card" style="background:var(--bg-subtle); border-left:4px solid var(--primary);">
+          <h4 style="margin-top:0;">${escapeHtml(l6.colP)}</h4>
+          <p style="margin:0; font-size:0.93rem;">${escapeHtml(cur.panchadashi)}</p>
+        </div>
+        <div class="card" style="background:var(--bg-subtle); border-left:4px solid var(--teal);">
+          <h4 style="margin-top:0;">${escapeHtml(l6.colG)}</h4>
+          <p style="margin:0; font-size:0.93rem;">${escapeHtml(cur.gita)}</p>
+        </div>
+        <div class="card" style="background:var(--bg-subtle); border-left:4px solid var(--indigo);">
+          <h4 style="margin-top:0;">${escapeHtml(l6.colY)}</h4>
+          <p style="margin:0; font-size:0.93rem;">${escapeHtml(cur.yoga)}</p>
+        </div>
+      </div>
+      <div class="wizard-takeaway-banner" style="margin-top:0.95rem;">
+        ${escapeHtml(l6.bottomLine)}
       </div>
     `;
   }
@@ -2656,6 +2682,13 @@
     document.querySelectorAll("[data-debate-idx]").forEach(btn => {
       btn.addEventListener("click", () => {
         labState.debateIdx = Number(btn.dataset.debateIdx);
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-yoga-topic]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        labState.yogaTopicIdx = Number(btn.dataset.yogaTopic);
         render();
       });
     });

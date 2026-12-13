@@ -1,45 +1,45 @@
 # Panchadashi (पञ्चदशी) Interactive Study Studio
 
-**Live Website:** https://lgtkgtv.github.io/upanishads_vedanta_study--panchdashee/
-**Presentation Deck:** https://lgtkgtv.github.io/upanishads_vedanta_study--panchdashee/slides/
+**Live Website:** https://lgtkgtv.github.io/upanishads_vedanta_study--panchdashee/  
+**Story Slide Deck:** https://lgtkgtv.github.io/upanishads_vedanta_study--panchdashee/slides/
 
-An interactive, personalized, zero-dependency static study website built directly from **Swami Vidyaranya's original 14th-century Sanskrit *Panchadashi* (पञ्चदशी) verses**. Designed to explain deep Advaita Vedanta (अद्वैत वेदान्त) ideas in plain, everyday language, connect them to modern science, psychology, and ethics, and examine debatable points honestly.
+An interactive, zero-dependency static study studio built directly from **Swami Vidyaranya's original 14th-century Sanskrit *Panchadashi* (पञ्चदशी) verses**. Designed to explain Advaita Vedanta (अद्वैत वेदान्त) concepts in plain, easy-to-grasp everyday language with stories, illustrations, modern science and psychology context, and candid critical reflection.
 
-## Source Verses & Text Structure
+## Source Verses & Curated Study Map
 
-All Sanskrit verses, verse numbers, analogies (*Drishtaantas* दृष्टान्त), and interpretations on this site follow Swami Vidyaranya's original Sanskrit text (15 chapters total, grouped into three parts of five chapters: *Sat* सत्, *Chit* चित्, *Ananda* आनन्द) alongside public classical references such as Swami Krishnananda's verse-by-verse *Panchadashi* translation:
+All Sanskrit terms, verse citations, and analogies (*Dṛṣṭāntas* दृष्टान्त) follow Swami Vidyaranya's original 15-chapter Sanskrit treatise (grouped into three parts of five chapters: *Sat* सत्, *Chit* चित्, *Ananda* आनन्द):
 
-| Chapter / Module | Verses | Classic Text Link | Key Concepts Covered |
-| --- | --- | --- | --- |
-| Chapter 1: *Tattwa Viveka* (तत्त्वविवेक) | 65 vv. | [`Ch. 1 · Tattwa Viveka`](https://www.swami-krishnananda.org/panch/panch_01.html) | Three states, *Anvaya-Vyatireka* (अन्वय-व्यतिरेक), *Sat-Chit-Ananda* (सच्चिदानन्द), 5 sheaths (*Pancha Kosha* पञ्चकोश), *Bhaaga-Tyaaga Lakshana* (भाग-त्याग लक्षणा), *Pratibandha* (प्रतिबन्ध), 4 Logic Traps (*Doshas* दोष, v. 1.50), *Sadhana* (साधना) & *Dharma* (धर्म) |
-| Chapter 2: *Pancha Maha Bhoota Viveka* (पञ्चमहाभूतविवेक) | 109 vv. | [`Ch. 2 · Pancha Maha Bhoota Viveka`](https://www.swami-krishnananda.org/panch/panch_02.html) | 5 elements, 10 organs, inner mind (*Antahkarana* अन्तःकरण), 3 differences (*Bheda* भेद), debates on emptiness & existence, *Maya* (माया) & everyday duty |
-| Chapter 3: *Pancha Kosha Viveka* (पञ्चकोशविवेक) | 43 vv. | [`Ch. 3 · Pancha Kosha Viveka`](https://www.swami-krishnananda.org/panch/panch_03.html) | Examining the 5 *Koshas* (पञ्चकोश), why something remains when all layers are set aside, *Satyam-Jnaanam-Anantam* (सत्यं ज्ञानम् अनन्तम्), direct knowing (*Aparoksha* अपरोक्ष) |
-| Chapter 4: *Dvaita Viveka* (द्वैतविवेक) | 69 vv. | [`Ch. 4 · Dvaita Viveka`](https://www.swami-krishnananda.org/panch/panch_04.html) | *Ishwara-Srishti* (ईश्वरसृष्टि) vs. *Jiva-Srishti* (जीवसृष्टि), *Saptaanna* (सप्तान्न), *Mrinmaya* (मृण्मय) vs. *Dheemaya* (धीमय) Pot, Father & Son Abroad (vv. 4.34–4.35), *Teevra/Manda* (तीव्र/मन्द), *Baadhit Ahamkara* (बाधित अहङ्कार) |
-| Chapter 5: *Mahavakya Viveka* (महावाक्यविवेक) | 8 vv. | [`Ch. 5 · Mahavakya Viveka`](https://www.swami-krishnananda.org/panch/panch_05.html) | The 4 great Vedic *Mahavakyas* (महावाक्य) in 2 verses each, *Upadhi* (उपाधि) vs. *Visheshana* (विशेषण), guarding against spiritual pride |
-| Chapter 6 (Part 1): *Chitra Deepa* (चित्रदीप) | vv. 1–101 | [`Ch. 6 (Part 1) · Chitra Deepa`](https://www.swami-krishnananda.org/panch/panch_06.html) | 4-stage Painted Cloth (vv. 6.1–6.5), Fourfold Consciousness (*Brahman* ब्रह्मन् / *Ishwara* ईश्वर / *Kootastha* कूटस्थ / *Jeeva* जीव), *Avarana* (आवरण) & *Vikshepa* (विक्षेप), *Prarabdha* (प्रारब्ध) |
-| Chapter 6 (Part 2): *Chitra Deepa* (चित्रदीप) | vv. 102–290 | [`Ch. 6 (Part 2) · Chitra Deepa`](https://www.swami-krishnananda.org/panch/panch_06.html) | 6 views of *Ishwara* (ईश्वर), 3 ways of viewing *Maya* (माया, v. 6.130), *Antaryami* (अन्तर्यामी) & seed tendencies (*Vasanas* वासना), contentment & *Jeevanmukti* (जीवन्मुक्ति) |
-| Chapters 7–15 Architecture Overview | 1,277 vv. | [`Chs. 7–10`](https://www.swami-krishnananda.org/panch/panch_07.html) · [`Chs. 11–15`](https://www.swami-krishnananda.org/panch/panch_11.html) | Completes the full *Deepa* (दीप) & *Ananda* (आनन्द) sections of Vidyaranya's 15-chapter book |
+| Module / Companion | Verses | Key Stories & Concepts Covered |
+| --- | --- | --- |
+| Chapter 1: *Tattwa Viveka* (तत्त्वविवेक) | 65 vv. | Three-state movie screen (*Anvaya-Vyatireka* अन्वय-व्यतिरेक), *Pratibandha* (प्रतिबन्ध · 99-kid choir), 4 Logic Traps (v. 1.50 football passing), *Bhāga-Tyāga* (भाग-त्याग) |
+| Chapter 2: *Pancha Maha Bhoota Viveka* (पञ्चमहाभूतविवेक) | 109 vv. | Subtracting "Is Real" from empty space, 5 elements & senses, 3 types of difference (*Bheda* भेद), common-sense safety boundary (v. 2.99) |
+| Chapter 3: *Pancha Kosha Viveka* (पञ्चकोशविवेक) | 43 vv. | The 5 Nested Coats (*Pancha Kosha* पञ्चकोश), why you cannot peel the observer (*Aparokṣa* अपरोक्ष), *Satyam-Jñānam-Anantam* |
+| Chapter 4: *Dvaita Viveka* (द्वैतविवेक) | 69 vv. | One Trophy / Three Reactions (*Īśwara-Sṛṣṭi* vs. *Jīva-Sṛṣṭi*), Clay Pot vs. Thought Pot (Father & Son abroad), *Manda → Teevra* daydream spiral, zero spiritual-bypassing excuses |
+| Chapter 5: *Mahāvākya Viveka* (महावाक्यविवेक) | 8 vv. | Old Friend Devadatta 10 years later (*Tat Twam Asi* तत्त्वमसि), outer Jar Frame (*Upādhi* उपाधि) vs. inner Stain (*Viśeṣaṇa* विशेषण), wheat-grain vs. empty-husk humility warning |
+| Chapter 6 (Parts 1 & 2): *Chitra Dīpa* (चित्रदीप) | 290 vv. | Painted Linen Cloth, Fourfold Sky (*Brahman / Īśwara / Kūṭastha / Jīva*), 24-fps Flipbook Cinema vs. Void, Coasting Ceiling Fan (*Prārabdha* प्रारब्ध), Cosmic Order & *Vāsanās* |
+| Chapter 7: *Tṛpti Dīpa* (तृप्तिदीप) | Selected Core | The Forgotten 10th Friend crossing the river (*Parokṣa* परोक्ष vs. *Aparokṣa* अपरोक्ष) and unshakeable contentment (*Tṛpti* तृप्ति) |
+| Chapter 10: *Nāṭaka Dīpa* (नाटकदीप) | Selected Core | The Overhead Theatre Stage Lamp lighting wins, losses, and sleep equally without shaking (*Sākṣī Bhāva* साक्षी भाव) |
+| Chapter 11: *Yogānanda* (योगानन्द) | Selected Core | Why treats calm craving briefly, Still Pond reflection (*Vāsanānanda* वासनानन्द), and three flavors of joy |
+| Chapters 8, 9 & 12–15 Panorama Digest | 471 vv. | Concise 1-page digest covering the remaining 6 chapters cleanly without bloat |
 
-## Features
+## Key Features
 
-- **Bilingual Sanskrit & Plain-English Terminology**: Key philosophical terms appear in both Roman script and Devanagari (देवनागरी) throughout tutorials, labs, flashcards, glossary, quizzes, and slides (for example, *Anvaya-Vyatireka* अन्वय-व्यतिरेक, *Maya/Avidya* माया/अविद्या, *Pratibandha* प्रतिबन्ध, *Bhaaga-Tyaaga Lakshana* भाग-त्याग लक्षणा).
-- **Full Trilingual Study Experience (`English` / `हिन्दी` / `मराठी`)**: Switch seamlessly across the Overview, all 7 Chapter Tutorials (`Ch. 1`–`Ch. 6 Part 2`), all 5 Interactive Concept Labs, Modern Relevance Matrix, 5 Open Questions & Debates categories, 18-term Glossary/Flashcards, and 12-question Practice Quiz (`data/chapters-i18n*.js`, `data/extras-i18n.js`, `data/i18n-ui.js`).
-- **Recoverable Fallback Baseline**: Saved in git tag `v1-en-baseline` and branch `backup/en-baseline`.
-- **Personalized Learning Lenses & Pace**: Switch between *Science & Philosophy of Mind*, *Psychology & Inner Wellbeing*, *Ethics, Society & Critique*, and *Quick & Clear Overview*, plus *Quick* vs. *Deep* reading modes.
-- **7 Interactive Chapter Tutorials**: 60-second plain-English summaries, expandable Sanskrit/IAST/English verse highlights, classic *Drishtaantas* (दृष्टान्त — examples), Modern Context tabs, Critical Pause boxes, quick checks, and auto-saved study notes (`localStorage`) with JSON export/import.
-- **5 Interactive Concept Labs**:
-  1. *Anvaya-Vyatireka* (अन्वय-व्यतिरेक) 4-State & 3-State Invariance Scanner
-  2. *Pancha Kosha* (पञ्चकोश) Layer Explorer & *"Which Kosha (कोश) Is Speaking?"* Diagnostic
-  3. Consciousness Architecture, 4-Stage Painted Cloth & *Pancheekarana* (पञ्चीकरण) 5-into-5 Mixer
-  4. *Mahavakya* (महावाक्य) & *Bhaaga-Tyaaga Lakshana* (भाग-त्याग लक्षणा) Meaning Stripper
-  5. Four Logic Traps (*Doshas* दोष, v. 1.50) Visualizer & *Katha* (कथा) Debate Classifier
-- **Modern Relevance Matrix & Critical Inquiry Explorer**: Connects Vidyaranya's original verses to psychology, attention, habits, and ecology—while candidly examining scripture vs. open logic, harsh debate tone, big philosophical leaps, 14th-century social framing, and pre-modern views of nature.
-- **Editorial Slide & Script Deck (`slides/`)**: A 20-slide dark charcoal/gold visual companion (*Panchadashi Explained: One Map*), with bespoke illustrations, inline fine-line vector diagrams, top-right 3-Pillar Mini-Map HUD, subtitle bar, storyboard grid view, and full plain-English narration script ready for Phase 2 voiceover & animation.
+- **Guided Story-First Studio (`index.html`)**: 10 Guided Story Modules pairing everyday analogies and SVG diagrams with authentic Sanskrit verses, followed by Modern Relevance and Honest Critical Checks.
+- **Trilingual Support (`English` / `हिन्दी` / `मराठी`)**: Full interactive interface, chapters, labs, flashcards, and quizzes across English, Hindi, and Marathi (`data/chapters-i18n*.js`, `data/extras-i18n.js`, `data/i18n-ui.js`).
+- **6 Interactive Concept Labs**:
+  1. *Anvaya-Vyatireka* (अन्वय-व्यतिरेक) State Scanner
+  2. *Pancha Kosha* (पञ्चकोश) Layer Explorer & Diagnostic
+  3. Consciousness Architecture, Painted Cloth & *Pancheekarana* (पञ्चीकरण) Mixer
+  4. *Mahāvākya* (महावाक्य) & *Bhāga-Tyaaga* Meaning Stripper
+  5. Four Logic Traps (v. 1.50) Visualizer & Fair-Debate (*Vaada / Jalpa / Vithanda*) Classifier
+  6. **Panchadashi × Bhagavad Gita × Patanjali Ashtanga Yoga** Side-by-Side Comparison Lab
+- **44 Sanskrit Flashcards & 15 Practice Quizzes**: Dual Roman + Devanagari (देवनागरी) terminology cards, adaptive quizzes, and browser-saved personal study notes (`localStorage`).
+- **25-Slide Trilingual Story Edition & Video (`slides/`)**: English, हिन्दी, and मराठी visual presentation with bespoke manuscript artwork, animated SVG diagrams, **▶ Play Mode** with spoken voiceover audio (`slides/audio/*.mp3` + Web Speech), and downloadable **1280×720 narrated MP4 video (`slides/panchadashi_story_en.mp4`)** (`slides-version1/` preserved as an archive baseline alongside git tag `v1-en-baseline`).
 
-## Publishing on GitHub Pages
+## Running & Publishing on GitHub Pages
 
-Zero build tools are required (`index.html`, `styles.css`, `app.js`, and `data/*.js` run directly in any browser and on GitHub Pages):
+Zero build tools are required (`index.html`, `styles.css`, `app.js`, `data/*.js`, and `slides/*` run directly in any modern browser and on GitHub Pages):
 
-1. Ensure the GitHub repository is `upanishads_vedanta_study--panchdashee` under account `lgtkgtv` so Pages resolves to `https://lgtkgtv.github.io/upanishads_vedanta_study--panchdashee/`.
-2. Under **Settings → Pages**, deploy from branch **`main`** and folder **`/ (root)`**.
-3. Open the live study studio at https://lgtkgtv.github.io/upanishads_vedanta_study--panchdashee/ and the presentation deck at https://lgtkgtv.github.io/upanishads_vedanta_study--panchdashee/slides/.
+1. Deploy from branch **`main`** and folder **`/ (root)`** under **Settings → Pages**.
+2. Study Studio: https://lgtkgtv.github.io/upanishads_vedanta_study--panchdashee/
+3. Story Slide Deck: https://lgtkgtv.github.io/upanishads_vedanta_study--panchdashee/slides/

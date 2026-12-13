@@ -13,6 +13,16 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
   const ALL_LANGS = {
     en: {
       // Ch 1
+      csBar: "STEADY WATCHER (Sākṣī साक्षी) — Stays ON through all 3 scenes (Anvaya अन्वय)",
+      csS1: "SCENE 1 · WAKING (जाग्रत्)",
+      csS1A: "Body + Room: ON",
+      csS1B: "Thoughts: ON",
+      csS2: "SCENE 2 · DREAM (स्वप्न)",
+      csS2A: "Body + Room: OFF",
+      csS2B: "Thoughts: ON",
+      csS3: "SCENE 3 · DEEP SLEEP (सुषुप्ति)",
+      csS3A: "Body + Room: OFF",
+      csS3B: "Thoughts: OFF",
       cTitle: "INSIDE ONE HALL · FATHER WATCHING THE CHOIR",
       cLoud: "Choir Noise: 'NEED MORE!' · 'WORRY!'",
       cFather: "Father sees lips move",
@@ -154,6 +164,16 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
       ch11pCalm: "Settled Quiet Focus (Still Water → Clear Calm Reflection)"
     },
     hi: {
+      csBar: "अचल साक्षी (साक्षी) — तीनों दृश्यों के नीचे लगातार चालू रहता है (अन्वय)",
+      csS1: "दृश्य 1 · जाग्रत् (जागना)",
+      csS1A: "शरीर व कमरा: चालू",
+      csS1B: "विचार: चालू",
+      csS2: "दृश्य 2 · स्वप्न (सपना)",
+      csS2A: "शरीर व कमरा: बंद",
+      csS2B: "विचार: चालू",
+      csS3: "दृश्य 3 · सुषुप्ति (गहरी नींद)",
+      csS3A: "शरीर व कमरा: बंद",
+      csS3B: "विचार: बंद",
       cTitle: "एक ही हॉल में · समूह-गान देखते पिता",
       cLoud: "तेज़ शोर: 'और चाहिए!' · 'चिंता!'",
       cFather: "पिता होंठ हिलते देखते हैं",
@@ -295,6 +315,16 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
       ch11pCalm: "स्थिर शांत एकाग्रता (शांत जल → स्वच्छ प्रतिबिंब)"
     },
     mr: {
+      csBar: "अचल साक्षी (साक्षी) — तिन्ही प्रसंगांखाली सतत सुरू राहतो (अन्वय)",
+      csS1: "प्रसंग 1 · जाग्रत् (जागेपणा)",
+      csS1A: "शरीर व खोली: सुरू",
+      csS1B: "विचार: सुरू",
+      csS2: "प्रसंग 2 · स्वप्न (स्वप्न)",
+      csS2A: "शरीर व खोली: बंद",
+      csS2B: "विचार: सुरू",
+      csS3: "प्रसंग 3 · सुषुप्ति (गाढ झोप)",
+      csS3A: "शरीर व खोली: बंद",
+      csS3B: "विचार: बंद",
       cTitle: "एकाच सभागृहात · गायक-समूह पाहणारे वडील",
       cLoud: "मोठा गोंगाट: 'आणखी हवे!' · 'चिंता!'",
       cFather: "वडिलांना ओठ हलताना दिसतात",
@@ -450,6 +480,30 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
   `;
 
   // ---------- CH 1 ----------
+  if (svgKey === "cinemaStrip") {
+    return `
+      <svg viewBox="0 0 640 206" width="100%" role="img" aria-label="${esc(t.csBar)}">
+        <rect x="12" y="14" width="194" height="114" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="109" y="40" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="700">${esc(t.csS1)}</text>
+        <text x="109" y="72" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600">${esc(t.csS1A)}</text>
+        <text x="109" y="98" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600">${esc(t.csS1B)}</text>
+
+        <rect x="223" y="14" width="194" height="114" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="320" y="40" text-anchor="middle" fill="var(--rose)" font-size="11.5" font-weight="700">${esc(t.csS2)}</text>
+        <text x="320" y="72" text-anchor="middle" fill="var(--muted)" font-size="12">${esc(t.csS2A)}</text>
+        <text x="320" y="98" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600">${esc(t.csS2B)}</text>
+
+        <rect x="434" y="14" width="194" height="114" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="531" y="40" text-anchor="middle" fill="var(--teal)" font-size="11.5" font-weight="700">${esc(t.csS3)}</text>
+        <text x="531" y="72" text-anchor="middle" fill="var(--muted)" font-size="12">${esc(t.csS3A)}</text>
+        <text x="531" y="98" text-anchor="middle" fill="var(--muted)" font-size="12">${esc(t.csS3B)}</text>
+
+        <rect x="12" y="144" width="616" height="48" rx="10" fill="rgba(217,119,6,0.14)" stroke="var(--primary)" stroke-width="2"/>
+        <text x="320" y="173" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">${esc(t.csBar)}</text>
+      </svg>
+    `;
+  }
+
   if (svgKey === "chorus") {
     return `
       <svg viewBox="0 0 640 232" width="100%" role="img" aria-label="${esc(t.cSon)}">

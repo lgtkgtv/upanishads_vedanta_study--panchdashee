@@ -181,7 +181,8 @@ window.VEDANTA_DATA.uiStrings = {
         kosha: "2. Kosha Peeler & Ego Diagnostic",
         cosmo: "3. Consciousness & Pancheekarana",
         mahavakya: "4. Mahavakya Meaning Stripper",
-        dosha: "5. Four Doshas & Debate Lab"
+        dosha: "5. Four Doshas & Debate Lab",
+        yoga_gita: "6. Panchadashi × Gita × Ashtanga Yoga"
       },
       lab1: {
         title: "Lab 1: The Anvaya-Vyatireka Invariance Scanner",
@@ -326,6 +327,37 @@ window.VEDANTA_DATA.uiStrings = {
           { short: "JALPA", mode: "JALPA (Rajasic — Competitive Victory)", desc: "Both speakers come with pre-decided camps and argue solely to defeat the rival and defend their own faction ('Vijigeeshu Katha')." },
           { short: "VITHANDA", mode: "VITHANDA (Tamasic — Purely Destructive)", desc: "A debater presents no constructive thesis of their own and seeks only to tear down the other's position—like the critic in v. 1.49." }
         ]
+      },
+      lab6: {
+        title: "Three Paths Side-by-Side: Panchadashi, Gita & Ashtanga Yoga",
+        desc: "See how Swami Vidyaranya's Panchadashi, Krishna's Bhagavad Gita, and Patanjali's Ashtanga Yoga solve the same everyday challenges from complementary angles.",
+        topics: [
+          {
+            short: "1. Stress, Worry & Craving",
+            question: "Why does my mind suddenly spiral into anxiety or anger over small things?",
+            panchadashi: "Spot the difference between real physical objects (Clay Pot) and your exaggerated mental story (Thought Pot, vv. 4.31–4.37), plus how noisy ego chatter drowns out built-in calm (Pratibandha प्रतिबन्ध).",
+            gita: "Traces the exact same spiral (Gita 2.62–63 quoted in Panchadashi 4.60!): dwelling on a wish turns into attachment, blocked attachment turns into anger—cured by acting without clinging to outcomes (Nishkama Karma निष्काम कर्म).",
+            yoga: "Defines restlessness as ripples in the mind-lake (Chitta Vritti चित्त-वृत्ति) driven by 5 Kleshas (ignorance, ego, craving, fear) and recommends cultivating the opposite calm thought (Pratipaksha Bhavana प्रतिपक्ष भावना)."
+          },
+          {
+            short: "2. Focus, Meditation & Peace",
+            question: "Should I force thoughts to shut up—or simply notice who is watching them?",
+            panchadashi: "Shows stillness already sits behind thoughts like an Overhead Theatre Lamp (Ch. 10) or Still Pond (Ch. 11): forcing breath alone stops thoughts only 'while holding your nose' (v. 4.38)—lasting peace comes from clear Self-knowledge.",
+            gita: "Pairs steady focus (Dhyana Yoga, Ch. 6) with gentle balance (Samatva समत्व): bring a drifting mind back calmly again and again instead of fighting yourself.",
+            yoga: "Provides the 8-step ladder (Ashtanga अष्टाङ्ग): honest habits (Yama/Niyama), posture & breath (Asana/Pranayama), turning attention inward (Pratyahara), focus (Dharana), flow (Dhyana), and deep absorption (Samadhi)—the exact stillness Ch. 11 celebrates!"
+          },
+          {
+            short: "3. Acting Kindly in Daily Life",
+            question: "If everything is one shared Consciousness, why should we still work hard and treat others fairly?",
+            panchadashi: "Says calling change temporary (Mithya मिथ्या) never cancels common sense or safety (v. 2.99), rejects 'I am just watching!' excuses for selfishness (v. 4.52), and links clarity to spontaneous care for others (Dharma Megha धर्ममेघ, v. 1.64).",
+            gita: "Makes active service central (Lokasamgraha लोकसंग्रह): you don't run away from responsibilities—do your duty cleanly with steadiness, fairness, and compassion.",
+            yoga: "Starts the entire 8-limb path right with ethical treatment of others BEFORE even teaching seated posture or meditation: Ahimsa (non-harm), Satya (truthfulness), and Non-stealing (Yamas यम)."
+          }
+        ],
+        colP: "Panchadashi (पञ्चदशी · Clarity)",
+        colG: "Bhagavad Gita (भगवद्गीता · Action & Balance)",
+        colY: "Patanjali Ashtanga Yoga (अष्टाङ्ग योग · 8-Step Calm)",
+        bottomLine: "Bottom Line: Ashtanga Yoga calms the choppy pond, the Gita guides steady ethical action, and Panchadashi shows you the sunlit Witness underneath."
       }
     },
     modern: {
@@ -446,7 +478,8 @@ window.VEDANTA_DATA.uiStrings = {
         kosha: "2. कोश छीलक व अहंकार निदान",
         cosmo: "3. चेतना व पञ्चीकरण लैब",
         mahavakya: "4. महावाक्य अर्थ-विश्लेषक",
-        dosha: "5. चार तर्क-दोष व वाद-विवाद लैब"
+        dosha: "5. चार तर्क-दोष व वाद-विवाद लैब",
+        yoga_gita: "6. पञ्चदशी × गीता × अष्टाङ्ग योग"
       },
       lab1: {
         title: "लैब 1: अन्वय-व्यतिरेक (Anvaya-Vyatireka) अपरिवर्तितता स्कैनर",
@@ -591,6 +624,37 @@ window.VEDANTA_DATA.uiStrings = {
           { short: "जल्प (JALPA)", mode: "जल्प (राजसिक — केवल जीत की होड़)", desc: "दोनों वक्ता पहले से तय पक्ष लेकर केवल प्रतिद्वंद्वी को हराने और अपना गुट बचाने के लिए बहस करते हैं ('विजिगीषु कथा')।" },
           { short: "वितण्डा (VITHANDA)", mode: "वितण्डा (तामसिक — केवल विध्वंसक)", desc: "वक्ता अपना कोई सकारात्मक पक्ष रखे बिना केवल दूसरे की बात तोड़ने-फोड़ने में लगा रहता है — श्लोक 1.49 के आलोचक की तरह।" }
         ]
+      },
+      lab6: {
+        title: "तीन दर्शन एक साथ: पञ्चदशी, भगवद्गीता और पातञ्जल अष्टाङ्ग योग",
+        desc: "देखें कि कैसे स्वामी विद्यारण्य की पञ्चदशी, श्रीकृष्ण की भगवद्गीता और पतञ्जलि का अष्टाङ्ग योग एक ही जीवन-सवाल को तीन पूरक तरीकों से सुलझाते हैं।",
+        topics: [
+          {
+            short: "1. चिंता, क्रोध व चाहत",
+            question: "छोटी बातों पर मन अचानक चिंता या गुस्से में क्यों उलझ जाता है?",
+            panchadashi: "असली 'मिट्टी के घड़े' (भौतिक तथ्य) और मन के 'विचार-घड़े' (कल्पना, श्लोक 4.31–4.37) का फ़र्क दिखाती है, और बताती है कि शोरगुल भीतरी शांति को ढँक देता है (प्रतिबन्ध)।",
+            gita: "ठीक इसी क्रम (गीता 2.62–63, श्लोक 4.60 में उद्धृत) को दिखाती है: किसी चीज़ का चिंतन आसक्ति और रुकावट से क्रोध लाता है—जिसका उपाय फल की चिंता छोड़े बिना काम करना (निष्काम कर्म) है।",
+            yoga: "मन की बेचैनी को 5 क्लेशों (अविद्या, अहंकार, राग, द्वेष, भय) से बनी लहरें (चित्त-वृत्ति) मानती है और विपरीत शांत विचार लाने (प्रतिपक्ष भावना) की विधि सिखाती है।"
+          },
+          {
+            short: "2. एकाग्रता, ध्यान व शांति",
+            question: "क्या विचारों को ज़बरदस्ती बंद करना चाहिए—या बस उनके शांत साक्षी को देखना चाहिए?",
+            panchadashi: "दिखाती है कि शांति विचारों के पीछे 'रंगमंच के दीप' (अध्याय 10) या 'शांत तालाब' (अध्याय 11) जैसी पहले से है; केवल साँस रोकने से विचार तभी तक रुकते हैं 'जब तक नाक पकड़ी हो' (4.38)।",
+            gita: "ध्यान (अध्याय 6) और समभाव (समत्व) को जोड़ती है: मन भटके तो खुद से लड़े बिना उसे प्यार से वापस ले आएँ।",
+            yoga: "8 सीढ़ियों का अभ्यास (यम, नियम, आसन, प्राणायाम, प्रत्याहार, धारणा, ध्यान, समाधि) देती है—यही शांत अवस्था अध्याय 11 में भीतरी आनंद को साफ़ दिखाती है!"
+          },
+          {
+            short: "3. रोज़मर्रा के जीवन में नैतिकता",
+            question: "अगर सब एक ही चेतना है, तो मेहनत और भलाई करना क्यों ज़रूरी है?",
+            panchadashi: "साफ़ कहती है कि जग को बदलता मानने से व्यावहारिक समझ खत्म नहीं होती (2.99), 'मैं तो साक्षी हूँ' कहकर गलत काम की छूट नहीं मिलती (4.52), और ज्ञान से स्वाभाविक करुणा ('धर्ममेघ', 1.64) आती है।",
+            gita: "लोकसंग्रह और कर्तव्य को केंद्र में रखती है: जिम्मेदारी से भागना नहीं, बल्कि शांत व निष्पक्ष मन से समाज के हित में काम करना।",
+            yoga: "आसन या ध्यान सिखाने से पहले ही नैतिक आचरण (यम: अहिंसा, सत्य, अस्तेय) को पहली सीढ़ी बनाती है।"
+          }
+        ],
+        colP: "पञ्चदशी (स्पष्ट समझ · साक्षी)",
+        colG: "भगवद्गीता (निष्काम कर्म · समत्व)",
+        colY: "पातञ्जल अष्टाङ्ग योग (8-चरणीय मन-शांति)",
+        bottomLine: "निचोड़: अष्टाङ्ग योग हिलते तालाब को शांत करता है, गीता सही कर्म सिखाती है, और पञ्चदशी नीचे चमकते शांत साक्षी को दिखाती है।"
       }
     },
     modern: {
@@ -711,7 +775,8 @@ window.VEDANTA_DATA.uiStrings = {
         kosha: "2. कोश छाननी व अहंकार निदान",
         cosmo: "3. जाणीव व पञ्चीकरण लॅब",
         mahavakya: "4. महावाक्य अर्थ-विश्लेषक",
-        dosha: "5. चार तर्क-दोष व वाद लॅब"
+        dosha: "5. चार तर्क-दोष व वाद लॅब",
+        yoga_gita: "6. पञ्चदशी × गीता × अष्टाङ्ग योग"
       },
       lab1: {
         title: "लॅब 1: अन्वय-व्यतिरेक (Anvaya-Vyatireka) अचलता स्कॅनर",
@@ -856,6 +921,37 @@ window.VEDANTA_DATA.uiStrings = {
           { short: "जल्प (JALPA)", mode: "जल्प (राजसिक — जिंकण्याची स्पर्धा)", desc: "दोन्ही वक्ते आधीच ठरवलेली बाजू घेऊन केवळ प्रतिस्पर्ध्याला हरवण्यासाठी आणि स्वतःचा गट वाचवण्यासाठी वाद घालतात ('विजिगीषु कथा')." },
           { short: "वितण्डा (VITHANDA)", mode: "वितण्डा (तामसिक — केवळ विध्वंसक)", desc: "वक्ता स्वतःचे कोणतेही रचनात्मक मत न मांडता केवळ समोरच्याची बाजू उद्ध्वस्त करण्याचा प्रयत्न करतो — श्लोक 1.49 मधील टीकाकाराप्रमाणे." }
         ]
+      },
+      lab6: {
+        title: "तीन मार्ग एकत्र: पञ्चदशी, भगवद्गीता आणि पातञ्जल अष्टाङ्ग योग",
+        desc: "स्वामी विद्यारण्य यांची पञ्चदशी, कृष्णाची भगवद्गीता आणि पतंजलींचा अष्टाङ्ग योग हे तिन्ही एकाच रोजच्या प्रश्नाला परस्परपूरक पद्धतीने कसे सोडवतात ते पहा.",
+        topics: [
+          {
+            short: "1. चिंता, राग व हाव",
+            question: "छोट्या गोष्टींवरून मन अचानक चिंता किंवा रागात का गुरफटते?",
+            panchadashi: "प्रत्यक्ष 'मातीचे मडके' (सत्य परिस्थिती) आणि 'विचार-मडके' (मनातली गोष्ट, 4.31–4.37) वेगळे करते आणि गोंगाटामुळे शांतता झाकली जाते (प्रतिबन्ध) हे समजावते.",
+            gita: "याच साखळीचे वर्णन करते (गीता 2.62–63, श्लोक 4.60 मध्ये उद्धृत): ओढ अडकली की राग येतो—यावर उपाय म्हणजे फळाची हाव न धरता काम करणे (निष्काम कर्म).",
+            yoga: "मनोचंचलतेला 5 क्लेशांमुळे (अविद्या, अहंकार, राग, द्वेष, भय) उठणाऱ्या 'चित्त-वृत्ती' म्हणते आणि विरुद्ध शांत विचार वाढवण्याची (प्रतिपक्ष भावना) पद्धत देते."
+          },
+          {
+            short: "2. एकाग्रता, ध्यान व शांती",
+            question: "विचार जबरदस्ती थांबवावेत का—की त्यांच्यामागच्या शांत साक्षीकडे पहावे?",
+            panchadashi: "दाखवते की शांती विचारांमागे 'नाटकाचा दिवा' (अ. 10) किंवा 'शांत तळे' (अ. 11) यांसारखी आधीच आहे; केवळ श्वास धरून विचार 'फक्त नाक दाबेपर्यंतच' थांबतात (4.38).",
+            gita: "ध्यान (अ. 6) आणि समत्व यांना जोडते: मन भरकटले तर स्वतःशी न भांडता हळूवारपणे त्याला पुन्हा कामावर आणावे.",
+            yoga: "यम, नियम, आसन, प्राणायाम, प्रत्याहार, धारणा, ध्यान, समाधी या 8 पायऱ्या देतो—हीच शांत अवस्था अ. 11 मधील आतील आनंद स्वच्छ दाखवते!"
+          },
+          {
+            short: "3. रोजच्या आयुष्यात नैतिक वागणूक",
+            question: "जर सर्वत्र एकच जाणीव असेल, तर प्रामाणिक श्रम आणि माणुसकी का जपावी?",
+            panchadashi: "स्पष्ट सांगते की जग बदलते आहे याचा अर्थ व्यवहार किंवा सुरक्षितता नाकारणे नव्हे (2.99); 'मी साक्षी आहे' हे स्वार्थाचे कारण होऊ शकत नाही (4.52) आणि सत्यातून सहज करुणा ('धर्ममेघ', 1.64) उमलते.",
+            gita: "लोकसंग्रह आणि कर्तव्य केंद्रस्थानी ठेवते: जबाबदारी टाळू नका, तर स्थिर आणि निस्वार्थी मनाने समाजासाठी चांगले कार्य करा.",
+            yoga: "आसन किंवा ध्यान शिकवण्यापूर्वीच इतरांशी नीतिमत्तेने वागणे (यम: अहिंसा, सत्य, अस्तेय) ही पहिली पायरी ठरवते."
+          }
+        ],
+        colP: "पञ्चदशी (स्पष्ट जाण · साक्षी)",
+        colG: "भगवद्गीता (निष्काम कर्म · समत्व)",
+        colY: "अष्टाङ्ग योग (8-पायऱ्यांची मनःशांती)",
+        bottomLine: "सार: अष्टाङ्ग योग खवळलेले तळे शांत करतो, गीता योग्य कृती शिकवते आणि पञ्चदशी त्याखालील शांत साक्षी दाखवते."
       }
     },
     modern: {
