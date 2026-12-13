@@ -665,15 +665,111 @@ window.PANCHADASHI_DECK = [
   },
   {
     id: 16,
+    pillar: "chit",
+    hudNode: "b4",
+    time: "16:15",
+    beatLabel: "Ch. 7 · Tenth Man",
+    eyebrow: "PART 2 COMPLETION · TRIPTI DEEPA (CHAPTER 7)",
+    title: "The Forgotten <em>Tenth Man</em> &amp; Seven Stages of Relief",
+    subtitle: "Why second-hand theory ('the 10th lives') brings hope, yet direct self-recognition ends anxiety.",
+    retentionNote: "Classic parable bridging intellectual knowledge (Paroksha) to lived contentment (Aparoksha).",
+    sourceBasis: "Swami Vidyaranya's Original Sanskrit Ch. 7 (Tripti Deepa), vv. 7.1, 7.24–7.27, 7.33–7.34",
+    narration: "Right after Chapter 6 finishes painting the cosmic picture, Chapter 7 asks a sharp psychological question: why do we still feel anxious even after understanding Advaita in our head? Vidyaranya tells the beloved story of ten friends who swim across a flooded river. Counting each other on the shore, every boy forgets to count himself—getting nine and sitting down to weep over a missing tenth friend. Hearing a stranger say 'he is alive' is Paroksha, indirect comfort. Only tapping your own chest—'Wait, I am number ten!'—is Aparoksha, direct seeing that shifts from worry into unshakeable contentment, Tripti.",
+    renderBody: () => `
+      <div class="slide-split">
+        <div>
+          <ul class="slide-points">
+            <li><strong>Āvaraṇa &amp; Vikṣepa (vv. 7.24–25):</strong> Forgetting to count the Observer sparks a false emergency ("We lost #10!").</li>
+            <li><strong>Parokṣa vs. Aparokṣa (vv. 7.26–27):</strong> Book trust comforts; pointing "YOU are the 10th!" ends sorrow at the root.</li>
+            <li><strong>7 Stages (v. 7.34):</strong> 3 binding loops (ignorance, hiding, worry) vs. 4 freeing steps culminating in <em>Tṛpti</em> (तृप्ति).</li>
+          </ul>
+          <div class="editorial-callout">
+            <strong>Verse 7.1 (citing Bṛhadāraṇyaka 4.4.12)</strong>
+            Once you see the Counter was never missing, chasing status loses its panic: "Desiring what should one burn over changing roles?"
+          </div>
+        </div>
+        <div class="doc-card" style="display:flex; flex-direction:column; justify-content:center; gap:0.65rem; padding:1.1rem;">
+          <h4 style="color:var(--gold-glow);">Ten Travelers Flow</h4>
+          <p style="font-size:0.88rem; margin:0;">1–9 Friends Counted · Counter Forgot Self (#10)</p>
+          <p style="font-size:0.86rem; margin:0; color:var(--sage);">→ Indirect Trust (परोक्ष): "He didn't drown!"</p>
+          <p style="font-size:0.9rem; margin:0; color:var(--cream-bright); font-weight:700;">→ Direct Seeing (अपरोक्ष): "Wait—I am #10!"</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 17,
+    pillar: "chit",
+    hudNode: "b6",
+    time: "17:15",
+    beatLabel: "Ch. 10 · Stage Lamp",
+    eyebrow: "PART 2 · NATAKA DEEPA (CHAPTER 10, 21–26 VERSES)",
+    title: "The Theatre <em>Stage Lamp</em>: Witnessing Daily Drama Calmly",
+    subtitle: "One bright overhead light illuminates the patron, dancer, audience, and empty hall equally.",
+    retentionNote: "Single highest insight-to-length ratio metaphor in the whole book for daily mindfulness.",
+    sourceBasis: "Swami Vidyaranya's Original Sanskrit Ch. 10 (Nataka Deepa), vv. 10.10–10.14",
+    narration: "Chapter 10, Nataka Deepa, is tiny—just twenty-one to twenty-six verses—yet gives one of meditation's easiest everyday pictures. Picture a crowded theater hall: sitting in the front seat is your ego, the worried Patron demanding prestige; center-stage is the spinning Dancer of fast-changing moods and intellect; keeping rhythm around them are the musicians of senses and outer events. Hanging quietly above all of them is one bright Stage Lamp—witnessing Awareness, Sakshi. It illuminates comedy, tragedy, and even the quiet empty stage during deep sleep equally, without ever getting bruised when characters shout.",
+    renderBody: () => `
+      <div class="card-grid-3" style="margin-bottom:0.85rem;">
+        <div class="doc-card" style="border-top:3px solid #d49b38;">
+          <h4>Patron · Ego (अहङ्कार)</h4>
+          <p>Front-row sponsor fretting over praise, insults, and reputation.</p>
+        </div>
+        <div class="doc-card" style="border-top:3px solid #c86d44;">
+          <h4>Dancer · Intellect (मति)</h4>
+          <p>Fast-spinning thoughts, worries, and changing emotions center stage.</p>
+        </div>
+        <div class="doc-card" style="border-top:3px solid #4f9d8c;">
+          <h4>Stage Lamp · Witness (साक्षी)</h4>
+          <p>Overhead light shining calmly on the busy show AND the empty hall in sleep (v. 10.12).</p>
+        </div>
+      </div>
+      <div class="editorial-callout">
+        <strong>Practical Balcony Shift (v. 10.11)</strong>
+        Step out of the panicked actor role up into the Stage Lamp: clarity lights what happens next without ego panic driving.
+      </div>
+    `
+  },
+  {
+    id: 18,
     pillar: "ananda",
     hudNode: "b5",
-    time: "16:30",
+    time: "18:15",
+    beatLabel: "Ch. 11 · Ananda",
+    eyebrow: "PART 3 COMPLETION · YOGANANDA (CHAPTER 11) & VISHAYANANDA (CH. 15)",
+    title: "Three Flavors of Joy: <em>Why Treats Only Reflect Stillness</em>",
+    subtitle: "Brahmananda, Vasanananda, and Vishayananda show built-in calm is the sun behind every smile.",
+    retentionNote: "Completes Sat-Chit-Ananda by bridging Yoga stillness with everyday dopamine reward pauses.",
+    sourceBasis: "Swami Vidyaranya's Original Sanskrit Ch. 11 (Yogananda), vv. 11.11, 11.65, 11.88 & Ch. 15",
+    narration: "How does the Panchadashi close its third pillar, Ananda? In Chapter 11, Yogananda, Vidyaranya splits joy into three flavors. First, Brahmananda—worry-free peace built into awareness itself. Second, Vasanananda—the calm rest felt in stillness or deep sleep. And third, Vishayananda—the quick thrill when you finally eat a favorite mango or win a prize. Here is the punchline echoed in Chapter 15: the mango doesn't hold permanent happiness inside it! Rather, getting what you chased silences craving for three calm seconds—long enough for your own still inner pond to mirror built-in peace.",
+    renderBody: () => `
+      <div class="card-grid-2">
+        <div class="doc-card" style="border-left:3px solid #4f9d8c;">
+          <h4>1. Brahmānanda &amp; Vāsanānanda</h4>
+          <p>Foundational calm (the steady sun) and its peaceful reflection when choppy desire-ripples settle in stillness or deep rest (vv. 11.65, 11.88).</p>
+        </div>
+        <div class="doc-card" style="border-left:3px solid #d49b38;">
+          <h4>2. Viṣayānanda (Treat-Joy · v. 11.11)</h4>
+          <p>Getting a wish pauses nagging wanting for 3 seconds—letting your own calm reflect briefly before the next craving starts (Ch. 15 spark).</p>
+        </div>
+      </div>
+      <div class="editorial-callout" style="margin-top:0.85rem;">
+        <strong>Why Chs. 8, 9 &amp; 12–14 Sit in Our Panorama Digest</strong>
+        Keeping the core studio at 10 deep chapters (Chs. 1–6, 7, 10, 11) plus a 2-minute Digest of Kūṭastha's anvil and Ocean waves avoids bloat while covering all three pillars cleanly.
+      </div>
+    `
+  },
+  {
+    id: 19,
+    pillar: "ananda",
+    hudNode: "b5",
+    time: "19:15",
     beatLabel: "Science Bridge",
     eyebrow: "FLIGHT 3 · MODERN PSYCHOLOGY & CLEAR THINKING",
     title: "The Laboratory Check: <em>Where Mind Science Agrees</em>",
     subtitle: "How mental framing, habit loops, deep focus, and endless-chain logic support Panchadashi's psychology—while staying honest about scientific limits.",
     retentionNote: "Academic citation card layout mirrors the reference Gita video's laboratory beat while marking what science can and cannot test.",
-    sourceBasis: "Swami Vidyaranya's Chs. 1–6 vs. F.H. Bradley (1893), Lazarus (1991), Csikszentmihalyi (1990)",
+    sourceBasis: "Swami Vidyaranya's Chs. 1–11 vs. F.H. Bradley (1893), Lazarus (1991), Csikszentmihalyi (1990)",
     narration: "How does Panchadashi hold up inside modern psychology and logic? Strikingly well on how the mind works—as long as we stay honest about where lab science stops. Chapter Four's 'Thought Pot' matches Lazarus's appraisal theory: stress depends on how our brain interprets events through old habits. Verse 1.55's quiet absorption maps cleanly onto Csikszentmihalyi's Flow states. And verse 1.50's Four Traps match philosopher F.H. Bradley's famous 1893 endless-chain argument. Here is our boundary: brain science confirms that stepping back from reactive thoughts lowers stress, whereas cosmic oneness remains a philosophical view rather than a physics lab measurement.",
     renderBody: () => `
       <div class="card-grid-2">
@@ -697,16 +793,16 @@ window.PANCHADASHI_DECK = [
     `
   },
   {
-    id: 17,
+    id: 20,
     pillar: "ananda",
     hudNode: "b5",
-    time: "17:30",
+    time: "20:00",
     beatLabel: "Critical Audit",
     eyebrow: "FLIGHT 3 · HONEST CRITICAL FILTER",
     title: "What Does <em>Not</em> Pass Logic: Keeping Signal Clean",
     subtitle: "Great texts can hold brilliant philosophy alongside pre-modern science and social bias. We separate the two.",
     retentionNote: "Directly fulfills the user's goal of honest critical rigor without throwing away the profound core.",
-    sourceBasis: "Honest Review of Swami Vidyaranya's Original Sanskrit Verses (Chs. 1–6)",
+    sourceBasis: "Honest Review of Swami Vidyaranya's Original Sanskrit Verses (Chs. 1–11)",
     narration: "Any honest study of a 14th-century classic must apply the exact same critical lens inside the text as outside it. Even in Swami Vidyaranya's original Sanskrit verses, real limits show up: placing scripture automatically above independent reason in verse 2.108, calling Buddhist thinkers 'dull-minded' and 'foolish' in verse 2.31, relying on big unverified jumps like an invisible fourth state or soul rebirth rules, assuming 14th-century gender roles and caste duties in verses 4.18 to 4.23 and 6.163, and repeating pre-modern nature lore like 'sweat-born' creatures. Naming these plainly lets us keep what is universal—clear reasoning and freedom from mental clutter—without pretending ancient verses were perfect.",
     renderBody: () => `
       <div class="card-grid-2">
@@ -735,51 +831,51 @@ window.PANCHADASHI_DECK = [
     `
   },
   {
-    id: 18,
+    id: 21,
     pillar: "ananda",
     hudNode: null,
-    time: "18:30",
+    time: "21:00",
     beatLabel: "Full Map Recap",
     eyebrow: "SYNTHESIS · RE-CLIMBING THE WHOLE STAIRCASE",
-    title: "Six Ideas to Remember <em>Months From Today</em>",
-    subtitle: "Every core book anchored to a single visual memory hook.",
-    retentionNote: "Complete spaced-repetition wrap-up of the full map in ~45 seconds before closing.",
-    sourceBasis: "Complete Synthesis of Books 1–6.2",
-    narration: "Let's re-climb the entire map in forty-five seconds so it stays with you. Book One: your thoughts and bodies shift across waking, dream, and sleep—witnessing awareness doesn't; ego noise is just a loud choir hiding peace. Book Two: strip 'exists' from space and nothing remains; practical safety still holds. Book Three: peel all five sheaths, and you still can't peel the one noticing they're gone. Book Four: suffering follows your Thought Pot, not the Clay Pot alone. Book Six: reality is the white canvas beneath every shifting paint. And Book Five: drop tiny costumes, respect truth-seeking dialogue, and never sell the verbal husk.",
+    title: "Core Pictures to Remember <em>Months From Today</em>",
+    subtitle: "Every high-impact chapter anchored to one unforgettable visual metaphor across Sat, Chit, and Ananda.",
+    retentionNote: "Complete spaced-repetition wrap-up of the curated 10-module + Digest map before closing.",
+    sourceBasis: "Complete Synthesis of Chs. 1–6, 7, 10, 11 & Panorama Digest",
+    narration: "Let's re-climb the entire map in forty-five seconds so it stays with you. Chapters 1–3: witness awareness outlasts sleep, empty space, and five nested sheaths. Chapter 4: stress follows your Thought Pot rather than the physical Clay Pot alone. Chapters 5–6: drop tiny labels like 'This is that Devadatta' and see the white canvas under shifting paint. Chapter 7: tap your own chest—you are the missing Tenth Man. Chapter 10: watch daily drama from the quiet overhead Theatre Stage Lamp. And Chapter 11: even earthly treats work by quieting craving for three seconds so your own still pond mirrors peace.",
     renderBody: () => `
       <div class="card-grid-3">
         <div class="doc-card" style="border-left:3px solid #d49b38;">
-          <h4>Book 1 · 3-State Watcher</h4>
-          <p>The choir of craving drowns quiet peace; attributes loop forever (v. 1.50).</p>
-        </div>
-        <div class="doc-card" style="border-left:3px solid #d49b38;">
-          <h4>Book 2 · Exists Under Space</h4>
-          <p>Existence holds up forms; practical physics still governs traffic (v. 2.99).</p>
+          <h4>Chs. 1–3 · Choir &amp; Sheaths</h4>
+          <p>Noise hides calm; strip changing layers and attribute loops (v. 1.50).</p>
         </div>
         <div class="doc-card" style="border-left:3px solid #c86d44;">
-          <h4>Book 3 · Peel the Onion</h4>
-          <p>Negating 5 layers leaves no object—yet cannot erase the Witness (v. 3.12).</p>
+          <h4>Ch. 4 · Clay vs. Thought Pot</h4>
+          <p>Emotional heat tracks mental stories; spot daydreams before rage hits.</p>
         </div>
         <div class="doc-card" style="border-left:3px solid #c86d44;">
-          <h4>Book 4 · Clay vs. Thought Pot</h4>
-          <p>Stress tracks mental belief (Father &amp; Son vv. 4.34–35); brooding cascades into anger.</p>
-        </div>
-        <div class="doc-card" style="border-left:3px solid #c86d44;">
-          <h4>Book 6 · The White Canvas</h4>
-          <p>4-fold Sky splits open space from flickering reflection; blades coast gently.</p>
+          <h4>Chs. 5–6 · Canvas &amp; Sky</h4>
+          <p>Drop clashing outer tags (<em>Upādhi</em>); pure white cloth stays unstained.</p>
         </div>
         <div class="doc-card" style="border-left:3px solid #4f9d8c;">
-          <h4>Book 5 · Drop the Husk</h4>
-          <p>Drop ego/cosmic adjectives (<em>Upādhi</em>); live in humility &amp; open <em>Vāda</em>.</p>
+          <h4>Ch. 7 · The Tenth Man</h4>
+          <p>Direct seeing (<em>Aparokṣa</em>) ends the missing-self panic in <em>Tṛpti</em>.</p>
+        </div>
+        <div class="doc-card" style="border-left:3px solid #4f9d8c;">
+          <h4>Ch. 10 · Stage Lamp</h4>
+          <p>Illuminates patron, dancer, crowd &amp; empty sleep hall calmly (v. 10.12).</p>
+        </div>
+        <div class="doc-card" style="border-left:3px solid #4f9d8c;">
+          <h4>Ch. 11 · Still Pond</h4>
+          <p>Treats pause craving briefly—still focus mirrors lasting inner joy.</p>
         </div>
       </div>
     `
   },
   {
-    id: 19,
+    id: 22,
     pillar: "ananda",
     hudNode: null,
-    time: "19:30",
+    time: "22:00",
     beatLabel: "24-Hour Experiment",
     eyebrow: "TRANSFER · ONE PRACTICAL HABIT",
     title: "Your <em>24-Hour Experiment</em> for Tomorrow",
@@ -805,36 +901,36 @@ window.PANCHADASHI_DECK = [
     `
   },
   {
-    id: 20,
+    id: 23,
     pillar: "ananda",
     hudNode: null,
-    time: "20:00",
+    time: "23:00",
     beatLabel: "Credits & Close",
     eyebrow: "EPILOGUE · SOURCES & REFLECTION",
     title: "Explore the Interactive Studio &amp; <em>Full Texts</em>",
-    subtitle: "Ready for Phase 2: Narration Audio, Ambient Bed & Synchronized Animation.",
+    subtitle: "Version 2 Deck Complete · Covers Chs. 1–6, 7, 10, 11 + Panorama Digest.",
     retentionNote: "Low-friction final reflection question reinforces viewer synthesis right after finishing.",
-    sourceBasis: "Swami Vidyaranya's Original Sanskrit Panchadashi (Chs. 1–6 Deep Dive & 15-Chapter Map)",
-    narration: "The book that began by asking who keeps watching while your body and thoughts vanish in sleep leaves us with a clean practical compass: notice what fluctuates, question the stories your mind adds, argue in good faith to learn rather than win, and drop what doesn't pass reason. Swami Vidyaranya's original Sanskrit chapters, interactive concept labs, critical notes, flashcards, and full English, Hindi, and Marathi study guides await in our Panchadashi Study Studio. Before you close, ask yourself: which single idea—the Three-State Watcher, the Four Endless-Chain Traps, or Clay Pot vs. Thought Pot—changed how you look at your own mind today?",
+    sourceBasis: "Swami Vidyaranya's Original Sanskrit Panchadashi (10 Core Modules + 6-Chapter Digest)",
+    narration: "The book that began by asking who keeps watching while your body and thoughts vanish in sleep leaves us with a calm practical compass: notice what fluctuates, question the stories your mind adds, spot the forgotten Tenth Man in your own awareness, light daily life from the overhead Stage Lamp, and rest in built-in stillness. Swami Vidyaranya's original Sanskrit chapters, Guided Story Wizards, interactive labs, flashcards, and full English, Hindi, and Marathi guides await inside Panchadashi Study Studio.",
     renderBody: () => `
       <div class="slide-split">
         <div class="doc-card" style="padding:1rem 1.15rem;">
           <h4>Sources &amp; Study Companion</h4>
           <ul class="slide-points" style="font-size:0.84rem;">
             <li><strong>Primary Classic:</strong> <em>Panchadashi</em> (पञ्चदशी) — Swami Vidyaranya's original Sanskrit verses</li>
-            <li><strong>Study Focus:</strong> Deep study of Chapters 1–6 plus full overview of Chapters 7–15</li>
-            <li><strong>Interactive Companion:</strong> 6 Core Chapters + 5 Logic Labs + 5 Critical Review Themes in <em>Panchadashi Study Studio</em></li>
+            <li><strong>Curated Study Focus:</strong> Guided Story Wizards for Chs. 1–6, 7, 10 &amp; 11 + Panorama Digest of Chs. 8, 9 &amp; 12–15</li>
+            <li><strong>Trilingual Studio:</strong> 10 Story Modules + 5 Logic Labs + 44 Flashcards + 15 Quizzes in EN / HI / MR</li>
           </ul>
         </div>
         <div>
           <div class="editorial-callout" style="margin-top:0; padding:1rem 1.15rem;">
             <strong>Closing Question</strong>
             <span style="font-family:var(--font-serif); font-size:1.1rem; color:var(--cream-bright); display:block; margin-top:0.25rem;">
-              "Which idea—the Three-State Watcher, Four Endless-Chain Traps, or Clay Pot vs. Thought Pot—challenged your view of the mind most?"
+              "Which picture—the Tenth Man, the Overhead Stage Lamp, or the Still Pond—shifted how you see your own mind most today?"
             </span>
           </div>
           <p class="muted-text" style="margin-top:0.9rem; font-size:0.82rem;">
-            Phase 1 Deck Complete · Review slide copy &amp; plates above, then we move to Phase 2 (Voiceover, Timed Captions &amp; Animations).
+            Version 2 Deck Complete (Version 1 preserved at <code>slides-version1/</code>).
           </p>
         </div>
       </div>

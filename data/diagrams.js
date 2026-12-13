@@ -120,14 +120,20 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
       ch62tCloth: "Woven Threads = Antaryāmī (v. 6.165)",
       // Ch 7
       ch7mTitle: "THE TEN TRAVELERS & THE FORGOTTEN 10TH MAN (vv. 7.24–7.27)",
+      ch7mYou: "YOU (#10)",
       ch7mCount: "Counted 9 friends on shore · Forgot self (#10)!",
       ch7mStages: ["1. Āvaraṇa ('Missing!')", "2. Vikṣepa (Weeping)", "3. Parokṣa ('He lives!')", "4. Aparokṣa ('YOU are #10!')"],
       ch7sTitle: "SEVEN STAGES OF AWARENESS (vv. 7.33–7.34) — FROM WORRY TO CONTENTMENT",
+      ch7sBindHead: "1. Ignorance → 2. Hiding → 3. Worry Story",
+      ch7sBindSub: "\"I am incomplete & something is missing!\"",
       ch7sBind: "3 Binding Steps: Ignorance → Hiding → Anxious Story",
+      ch7sFreeHead: "4. Hearing → 5. Direct Seeing → 6–7. Tṛpti",
+      ch7sFreeSub: "\"Wait—I was never lost! Worry ends.\"",
       ch7sFree: "4 Freeing Steps: Hearing → Direct Seeing → End of Grief → Unshakeable Tṛpti (Contentment)",
       // Ch 10
       ch10lTitle: "THE THEATRE STAGE LAMP (NĀṬAKA DĪPA · vv. 10.10–10.14)",
       ch10lLamp: "Steady Witness Lamp (Sākṣī)",
+      ch10lBadge: "LAMP",
       ch10lKing: "Patron (Ego 'I')",
       ch10lDancer: "Dancer (Intellect & Moods)",
       ch10lCrowd: "Musicians (Senses & World)",
@@ -252,7 +258,41 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
       ch62tTitle: "छोटा बीज → वटवृक्ष · नींद की ओस · कपड़े में धागे (6.143–165)",
       ch62tSeed: "सूक्ष्म बीज → विशाल वट",
       ch62tDew: "ओस की बूँदों में नींद-बीज (वासना)",
-      ch62tCloth: "ताने-बाने के धागे = अन्तर्यामी (6.165)"
+      ch62tCloth: "ताने-बाने के धागे = अन्तर्यामी (6.165)",
+      // Ch 7
+      ch7mTitle: "दस मुसाफ़िर और भूला हुआ 10वाँ मित्र (श्लोक 7.24–7.27)",
+      ch7mYou: "तुम (#10)",
+      ch7mCount: "किनारे पर 9 साथी गिने · खुद को (#10) गिनना भूल गए!",
+      ch7mStages: ["1. आवरण ('गायब!')", "2. विक्षेप (रोना)", "3. परोक्ष ('वह ज़िंदा है!')", "4. अपरोक्ष ('तुम ही #10 हो!')"],
+      ch7sTitle: "चेतना के सात चरण (श्लोक 7.33–7.34) — चिंता से संतोष तक",
+      ch7sBindHead: "1. अज्ञान → 2. छिपना → 3. दुख की कहानी",
+      ch7sBindSub: "\"मैं अधूरा हूँ और कुछ कम है!\"",
+      ch7sBind: "बाँधने वाले 3 कदम: अज्ञान → आवरण → घबराहट",
+      ch7sFreeHead: "4. सुनना → 5. प्रत्यक्ष देखना → 6–7. तृप्ति",
+      ch7sFreeSub: "\"अरे—मैं कभी खोया ही नहीं! चिंता मिटी।\"",
+      ch7sFree: "मुक्त करने वाले 4 कदम: श्रवण → साक्षात्कार → शोक-मुक्ति → अटूट तृप्ति",
+      // Ch 10
+      ch10lTitle: "रंगमंच का दीपक (नाटकदीप · श्लोक 10.10–10.14)",
+      ch10lLamp: "शांत साक्षी दीपक (साक्षी)",
+      ch10lBadge: "दीपक",
+      ch10lKing: "स्वामी (अहंकार 'मैं')",
+      ch10lDancer: "नर्तकी (बुद्धि व मूड)",
+      ch10lCrowd: "वादक (इंद्रियाँ व संसार)",
+      ch10lNote: "भरे नाटक और खाली मंच दोनों को बिना छुए समान रूप से रोशन करता है!",
+      ch10tTitle: "तीन दृश्य, एक ही शांत मंच-प्रकाश (श्लोक 10.12)",
+      ch10tWake: "अंक 1: जाग्रत नाटक",
+      ch10tDream: "अंक 2: स्वप्न रंगमंच",
+      ch10tSleep: "मध्यांतर: खाली मंच (निद्रा)",
+      ch10tBottom: "पात्र आते-जाते हैं · स्टेज लैंप तीनों में शांत चमकता रहता है!",
+      // Ch 11
+      ch11jTitle: "एक सूरज से खुशी के तीन स्वाद (श्लोक 11.11 व 11.88)",
+      ch11jSun: "ब्रह्मानन्द (भीतर का सहज शांत सूर्य)",
+      ch11jVas: "वासनानन्द (शांत नींद / ध्यान का सुकून)",
+      ch11jVis: "विषयानन्द (क्षणिक सुख = चाहत का विराम)",
+      ch11jNote: "बाहरी चीज़ें खुशी नहीं बनातीं — उन्हें पाकर चाहत पल भर रुकती है और भीतरी शांति चमक उठती है!",
+      ch11pTitle: "लहरों वाला तालाब बनाम शांत पानी में झलकता सुख (श्लोक 11.65)",
+      ch11pChoppy: "तेज़ इच्छाएँ व लालच (हिलता पानी → टूटी रोशनी)",
+      ch11pCalm: "स्थिर शांत एकाग्रता (शांत जल → स्वच्छ प्रतिबिंब)"
     },
     mr: {
       cTitle: "एकाच सभागृहात · गायक-समूह पाहणारे वडील",
@@ -359,7 +399,41 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
       ch62tTitle: "लहान बी → वटवृक्ष · झोपेचे दवबिंदू · कापडातले धागे (6.143–165)",
       ch62tSeed: "सूक्ष्म बी → मोठे झाड",
       ch62tDew: "दवबिंदूत झोपेच्या सवयी (वासना)",
-      ch62tCloth: "विणलेले धागे = अन्तर्यामी (6.165)"
+      ch62tCloth: "विणलेले धागे = अन्तर्यामी (6.165)",
+      // Ch 7
+      ch7mTitle: "दहा प्रवासी आणि विसरलेला 10 वा मित्र (श्लोक 7.24–7.27)",
+      ch7mYou: "तू (#10)",
+      ch7mCount: "काठावर 9 मित्र मोजले · स्वतःला (#10) मोजायचे विसरला!",
+      ch7mStages: ["1. आवरण ('हरवला!')", "2. विक्षेप (रडणे)", "3. परोक्ष ('तो जिवंत!')", "4. अपरोक्ष ('तूच #10 आहेस!')"],
+      ch7sTitle: "जाणिवेच्या सात पायऱ्या (श्लोक 7.33–7.34) — चिंतेतून समाधानाकडे",
+      ch7sBindHead: "1. अज्ञान → 2. झाकणे → 3. भीतीची कथा",
+      ch7sBindSub: "\"मी अपुरा आहे आणि काहीतरी कमी आहे!\"",
+      ch7sBind: "अडकवणारे 3 टप्पे: अज्ञान → आवरण → घबराट",
+      ch7sFreeHead: "4. ऐकणे → 5. थेट पाहणे → 6–7. तृप्ती",
+      ch7sFreeSub: "\"अरे—मी कधीच हरवलो नव्हतो! चिंता संपली.\"",
+      ch7sFree: "मोकळे करणारे 4 टप्पे: श्रवण → साक्षात्कार → शोकमुक्ती → अढळ तृप्ती",
+      // Ch 10
+      ch10lTitle: "नाट्यगृहाचा दिवा (नाटकदीप · श्लोक 10.10–10.14)",
+      ch10lLamp: "शांत साक्षी दिवा (साक्षी)",
+      ch10lBadge: "दिवा",
+      ch10lKing: "मालक (अहंकार 'मी')",
+      ch10lDancer: "नर्तकी (बुद्धी व भावना)",
+      ch10lCrowd: "वादक (इंद्रिये व जग)",
+      ch10lNote: "भरलेला खेळ आणि रिकामा मंच दोघांनाही न चिकटता सारखाच उजळतो!",
+      ch10tTitle: "तीन प्रयोग, एकच शांत रंगमंच-प्रकाश (श्लोक 10.12)",
+      ch10tWake: "अंक 1: जागेपणीचे नाटक",
+      ch10tDream: "अंक 2: स्वप्न रंगमंच",
+      ch10tSleep: "मध्यंतर: रिकामा मंच (झोप)",
+      ch10tBottom: "पात्रे येतात-जातात · स्टेज दिवा तिन्हींमध्ये शांत चमकतो!",
+      // Ch 11
+      ch11jTitle: "एका सूर्यापासून आनंदाचे तीन प्रकार (श्लोक 11.11 व 11.88)",
+      ch11jSun: "ब्रह्मानन्द (आतला सहज शांत सूर्य)",
+      ch11jVas: "वासनानन्द (शांत झोप / ध्यानाचे सुख)",
+      ch11jVis: "विषयानन्द (क्षणिक सुख = इच्छेचा विराम)",
+      ch11jNote: "बाह्य वस्तू आनंद तयार करत नाहीत — त्या मिळाल्यावर इच्छा क्षणभर थांबते आणि आतली शांती झळकते!",
+      ch11pTitle: "खळबळणारे तळे विरुद्ध शांत पाण्यातले प्रतिबिंब (श्लोक 11.65)",
+      ch11pChoppy: "धावणारी हाव (खळबळणारे पाणी → विखुरलेला प्रकाश)",
+      ch11pCalm: "स्थिर शांत लक्ष (शांत पाणी → स्वच्छ प्रतिबिंब)"
     }
   };
 
@@ -887,7 +961,7 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
           <text x="${46 + i * 44}" y="60" text-anchor="middle" fill="var(--indigo)" font-size="9.5" font-weight="700">${i + 1}</text>
         `).join("")}
         <circle cx="525" cy="56" r="16" fill="rgba(180,83,9,0.16)" stroke="var(--primary)" stroke-width="2.2"/>
-        <text x="525" y="60" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700">YOU (#10)</text>
+        <text x="525" y="60" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700">${esc(t.ch7mYou)}</text>
         <text x="320" y="94" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="600">${esc(t.ch7mCount)}</text>
         ${(t.ch7mStages || []).map((st, idx) => {
           const x = 16 + idx * 154;
@@ -907,13 +981,13 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
         ${markerDef}
         <text x="320" y="20" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="700">${esc(t.ch7sTitle)}</text>
         <rect x="18" y="38" width="278" height="132" rx="10" fill="rgba(159,18,57,0.06)" stroke="var(--rose)" stroke-width="1.5"/>
-        <text x="157" y="64" text-anchor="middle" fill="var(--rose)" font-size="11" font-weight="700">1. Ignorance → 2. Hiding → 3. Worry Story</text>
-        <text x="157" y="106" text-anchor="middle" fill="var(--text)" font-size="10.5">"I am incomplete &amp; something is missing!"</text>
+        <text x="157" y="64" text-anchor="middle" fill="var(--rose)" font-size="11" font-weight="700">${esc(t.ch7sBindHead)}</text>
+        <text x="157" y="106" text-anchor="middle" fill="var(--text)" font-size="10.5">${esc(t.ch7sBindSub)}</text>
         <text x="157" y="144" text-anchor="middle" fill="var(--muted)" font-size="10">${esc(t.ch7sBind)}</text>
         <line x1="300" y1="104" x2="340" y2="104" stroke="var(--teal)" stroke-width="2.4" marker-end="url(#arr-t)"/>
         <rect x="346" y="38" width="276" height="132" rx="10" fill="rgba(13,148,136,0.10)" stroke="var(--teal)" stroke-width="2"/>
-        <text x="484" y="64" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">4. Hearing → 5. Direct Seeing → 6–7. Tṛpti</text>
-        <text x="484" y="106" text-anchor="middle" fill="var(--text)" font-size="10.5">"Wait—I was never lost! Worry ends."</text>
+        <text x="484" y="64" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">${esc(t.ch7sFreeHead)}</text>
+        <text x="484" y="106" text-anchor="middle" fill="var(--text)" font-size="10.5">${esc(t.ch7sFreeSub)}</text>
         <text x="484" y="144" text-anchor="middle" fill="var(--teal)" font-size="10" font-weight="600">${esc(t.ch7sFree)}</text>
       </svg>
     `;
@@ -926,7 +1000,7 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
         <text x="320" y="18" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="700">${esc(t.ch10lTitle)}</text>
         <text x="320" y="38" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700">${esc(t.ch10lLamp)}</text>
         <circle cx="320" cy="70" r="24" fill="rgba(245,158,11,0.25)" stroke="var(--primary)" stroke-width="2.4"/>
-        <text x="320" y="74" text-anchor="middle" fill="var(--primary)" font-size="10" font-weight="700">LAMP</text>
+        <text x="320" y="74" text-anchor="middle" fill="var(--primary)" font-size="10" font-weight="700">${esc(t.ch10lBadge)}</text>
         <line x1="300" y1="88" x2="120" y2="136" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3"/>
         <line x1="320" y1="94" x2="320" y2="136" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3"/>
         <line x1="340" y1="88" x2="520" y2="136" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3"/>

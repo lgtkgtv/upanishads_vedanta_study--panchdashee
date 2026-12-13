@@ -475,6 +475,7 @@
     return {
       ...base,
       whyStudy: tr.whyStudy ? { ...base.whyStudy, ...tr.whyStudy } : base.whyStudy,
+      remainingDigest: tr.remainingDigest ? { ...base.remainingDigest, ...tr.remainingDigest } : base.remainingDigest,
       authorsNote: { ...base.authorsNote, chronologyNote: tr.chronologyNote || base.authorsNote.chronologyNote },
       panchadashiArchitecture: base.panchadashiArchitecture.map((p, i) => ({
         ...p,
