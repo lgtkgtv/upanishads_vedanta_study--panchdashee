@@ -1132,6 +1132,87 @@ textarea.notes-area {
   }
 }
 
+/* Visual Story & Logic Modules (Chapter 1 Flow) */
+.lens-cue-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--indigo-soft);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--indigo);
+  font-size: 0.9rem;
+}
+
+.compact-table th, .compact-table td {
+  padding: 0.45rem 0.6rem;
+  font-size: 0.86rem;
+}
+
+.data-table tr.highlight-row td {
+  background: var(--bg-accent-soft);
+  color: var(--text);
+}
+
+.module-card {
+  border-top: 3px solid var(--primary);
+}
+
+.skeptic-q-box {
+  margin: 0.55rem 0 0.85rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--indigo);
+  border-radius: var(--radius-sm);
+  font-size: 0.94rem;
+}
+
+.module-visual-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.svg-diagram-wrap {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem;
+}
+
+.analogy-deep-box {
+  background: var(--bg-accent-soft);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+}
+
+.mapping-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.55rem 0.8rem;
+}
+
+.module-logic-deep {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.module-quiz-box {
+  margin-top: 0.9rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--teal);
+  border-radius: var(--radius-sm);
+}
+
 @media print {
   .sidebar, .mobile-header, .chapter-strip, .hero-actions, button {
     display: none !important;

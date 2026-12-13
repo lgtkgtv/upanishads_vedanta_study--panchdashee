@@ -53,7 +53,9 @@
     mahavakyaStep: 1,
     mahavakyaDepth: "advanced",
     doshaIdx: 0,
-    debateIdx: 0
+    debateIdx: 0,
+    chModTab: {},
+    chVerseOpen: {}
   };
 
   function saveState() {
@@ -820,6 +822,240 @@
     };
   }
 
+  function renderCh1Diagram(svgKey, lang) {
+    const L = {
+      en: {
+        cLoud: "LOUD EGO NOISE: 'I need more! Worry! Status!'",
+        cSon: "Quiet Child",
+        cLips: "Lips moving = Singing exists!",
+        cMasked: "Drowned out ≠ Stopped singing",
+        cNote: "Quiet inner peace is hidden by noise, not missing.",
+        lSource: "One Pure Awareness (Chit चित्) · Like Electricity",
+        lMaya: "Clear Glass (Māyā माया)",
+        lIshwara: "Cosmic Order (Īśwara)",
+        lAvidya: "Dusty Glass (Avidyā अविद्या)",
+        lJiva: "Worried Ego (Jīva)",
+        lRecipe: "50% + 4×12.5% Element Model",
+        lLadder: "Training Ladder: Step up, then fold away!",
+        mStrip: "1. PEEL THE 5 OUTER LAYERS (MUNJA GRASS)",
+        mLayers: ["Food Body", "Energy", "Moods", "Intellect", "Sleep Fog"],
+        mCore: "Untouched Witness",
+        mDevTitle: "2. DROP CLASHING SURFACE TAGS ('DEVADATTA')",
+        mDev1: "1996 · Black Hair",
+        mDev2: "2026 · Grey Hair",
+        mDrop: "Drop changing labels →",
+        mSame: "Same Witness Inside!",
+        f1: "1. Self (Ātmā-āśraya)",
+        f1s: "Left foot → Right foot",
+        f2: "2. Mutual (Anyonya)",
+        f2s: "2 players · No ground",
+        f3: "3. Circle (Chakraka)",
+        f3s: "Closed loop forever",
+        f4: "4. Endless Chain (Anavasthā)",
+        f4s: "No bedrock underneath!"
+      },
+      hi: {
+        cLoud: "तेज़ मन-शोर: 'मुझे और चाहिए! चिंता! पद!'",
+        cSon: "शांत बच्चा",
+        cLips: "होंठ हिल रहे हैं = गाना मौजूद!",
+        cMasked: "सुनाई न देना ≠ गाना रुक गया",
+        cNote: "भीतर की शांति शोर से ढकी है, खोई नहीं है।",
+        lSource: "एक शुद्ध चेतना (चित्) · बिजली के समान",
+        lMaya: "साफ़ काँच (माया)",
+        lIshwara: "सृष्टि-नियम (ईश्वर)",
+        lAvidya: "धूल भरा काँच (अविद्या)",
+        lJiva: "सीमित जीव (जीव)",
+        lRecipe: "50% + 4×12.5% तत्त्व मॉडल",
+        lLadder: "प्रशिक्षण सीढ़ी: समझकर हटा दें!",
+        mStrip: "1. 5 बाहरी परतें छीलें (मूंज घास)",
+        mLayers: ["अन्न-शरीर", "प्राण", "मन-भाव", "बुद्धि", "नींद-आवरण"],
+        mCore: "अखंड साक्षी तिनका",
+        mDevTitle: "2. विरोधी ऊपरी लेबल छोड़ें ('देवदत्त')",
+        mDev1: "1996 · काले बाल",
+        mDev2: "2026 · सफेद बाल",
+        mDrop: "बदलते रूप छोड़ें →",
+        mSame: "दोनों में वही चेतना!",
+        f1: "1. आत्माश्रय (खुद को)",
+        f1s: "बायाँ → दायाँ पैर",
+        f2: "2. अन्योन्याश्रय",
+        f2s: "2 खिलाड़ी · कोई आधार नहीं",
+        f3: "3. चक्रक (गोल घेरा)",
+        f3s: "बंद चक्कर कभी न टूटे",
+        f4: "4. अनवस्था (अनंत कतार)",
+        f4s: "कभी ठोस ज़मीन न मिले!"
+      },
+      mr: {
+        cLoud: "मनाचा गोंगाट: 'मला आणखी हवे! चिंता! मान!'",
+        cSon: "शांत मुलगा",
+        cLips: "ओठ हलतात = गाणे सुरू आहे!",
+        cMasked: "ऐकू न येणे ≠ गाणे थांबले",
+        cNote: "आतील शांतता गोंगाटात लपली आहे, हरवलेली नाही.",
+        lSource: "एक शुद्ध जाणीव (चित्) · विजेप्रमाणे",
+        lMaya: "स्वच्छ काच (माया)",
+        lIshwara: "विश्वनियम (ईश्वर)",
+        lAvidya: "धुळीचा काच (अविद्या)",
+        lJiva: "मर्यादित जीव (जीव)",
+        lRecipe: "50% + 4×12.5% तत्त्व रचना",
+        lLadder: "शिकवण्याची शिडी: समजून बाजूला ठेवा!",
+        mStrip: "1. 5 बाहेरील थर सोला (मुंजा गवत)",
+        mLayers: ["अन्न-देह", "प्राण", "मन-भाव", "बुद्धी", "झोप-पडदा"],
+        mCore: "अखंड साक्षी गाभा",
+        mDevTitle: "2. विरोधी लेबल सोडा ('देवदत्त')",
+        mDev1: "1996 · काळे केस",
+        mDev2: "2026 · पांढरे केस",
+        mDrop: "बदलते वेष सोडा →",
+        mSame: "दोन्हींत तोच साक्षी!",
+        f1: "1. आत्माश्रय (स्वतःलाच)",
+        f1s: "डावा → उजवा पाय",
+        f2: "2. अन्योन्याश्रय",
+        f2s: "2 खेळाडू · आधार नाही",
+        f3: "3. चक्रक (गोलाकार)",
+        f3s: "बंद वर्तुळ कायमचे",
+        f4: "4. अनवस्था (अंतहीन रांग)",
+        f4s: "कधीच स्थिर जमीन नाही!"
+      }
+    }[lang] || {};
+
+    const t = L.cLoud ? L : {
+      cLoud: "LOUD EGO NOISE", cSon: "Child", cLips: "Lips moving", cMasked: "Masked", cNote: "",
+      lSource: "Awareness", lMaya: "Maya", lIshwara: "Ishwara", lAvidya: "Avidya", lJiva: "Jiva", lRecipe: "50%+4x12.5%", lLadder: "Ladder",
+      mStrip: "Peel 5 layers", mLayers: ["1","2","3","4","5"], mCore: "Witness", mDevTitle: "Devadatta", mDev1: "1996", mDev2: "2026", mDrop: "Drop →", mSame: "Same Witness",
+      f1: "1. Self", f1s: "", f2: "2. Mutual", f2s: "", f3: "3. Circle", f3s: "", f4: "4. Chain", f4s: ""
+    };
+
+    if (svgKey === "chorus") {
+      return `
+        <svg viewBox="0 0 640 215" width="100%" role="img" aria-label="${escapeHtml(t.cSon)}">
+          <rect x="10" y="12" width="380" height="122" rx="10" fill="rgba(220,38,38,0.08)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="200" y="34" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">${escapeHtml(t.cLoud)}</text>
+          <path d="M 32 76 L 54 48 L 76 105 L 98 44 L 122 108 L 146 50 L 170 104 L 194 46 L 218 106 L 242 52 L 266 104 L 290 48 L 314 104 L 338 56 L 368 78" fill="none" stroke="var(--primary)" stroke-width="2.4" opacity="0.85"/>
+          <text x="200" y="124" text-anchor="middle" fill="var(--muted)" font-size="11">${escapeHtml(t.cMasked)}</text>
+
+          <rect x="415" y="12" width="215" height="122" rx="10" fill="rgba(13,148,136,0.10)" stroke="var(--teal)" stroke-width="1.8"/>
+          <circle cx="522" cy="54" r="18" fill="rgba(13,148,136,0.18)" stroke="var(--teal)" stroke-width="2"/>
+          <ellipse cx="522" cy="60" rx="6" ry="3.5" fill="var(--teal)"/>
+          <text x="522" y="92" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">${escapeHtml(t.cSon)}</text>
+          <text x="522" y="112" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="600">${escapeHtml(t.cLips)}</text>
+
+          <rect x="10" y="150" width="620" height="48" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
+          <text x="320" y="179" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="600">${escapeHtml(t.cNote)}</text>
+        </svg>
+      `;
+    }
+
+    if (svgKey === "ladder") {
+      return `
+        <svg viewBox="0 0 640 225" width="100%" role="img" aria-label="${escapeHtml(t.lSource)}">
+          <rect x="95" y="10" width="450" height="36" rx="8" fill="rgba(217,119,6,0.14)" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="320" y="33" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">${escapeHtml(t.lSource)}</text>
+
+          <line x1="220" y1="46" x2="155" y2="82" stroke="var(--muted)" stroke-width="2"/>
+          <line x1="420" y1="46" x2="485" y2="82" stroke="var(--muted)" stroke-width="2"/>
+
+          <rect x="20" y="84" width="265" height="72" rx="10" fill="rgba(13,148,136,0.10)" stroke="var(--teal)" stroke-width="1.8"/>
+          <circle cx="62" cy="120" r="18" fill="rgba(13,148,136,0.22)" stroke="var(--teal)" stroke-width="2"/>
+          <text x="172" y="113" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">${escapeHtml(t.lMaya)}</text>
+          <text x="172" y="135" text-anchor="middle" fill="var(--text)" font-size="12">${escapeHtml(t.lIshwara)}</text>
+
+          <rect x="355" y="84" width="265" height="72" rx="10" fill="rgba(99,102,241,0.10)" stroke="var(--indigo)" stroke-width="1.8"/>
+          <circle cx="397" cy="120" r="18" fill="rgba(99,102,241,0.22)" stroke="var(--indigo)" stroke-dasharray="4,3" stroke-width="2"/>
+          <text x="505" y="113" text-anchor="middle" fill="var(--indigo)" font-size="12.5" font-weight="700">${escapeHtml(t.lAvidya)}</text>
+          <text x="505" y="135" text-anchor="middle" fill="var(--text)" font-size="12">${escapeHtml(t.lJiva)}</text>
+
+          <rect x="20" y="170" width="285" height="42" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
+          <text x="162" y="196" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">${escapeHtml(t.lRecipe)}</text>
+
+          <rect x="320" y="170" width="300" height="42" rx="8" fill="rgba(217,119,6,0.10)" stroke="var(--primary)"/>
+          <text x="470" y="196" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">${escapeHtml(t.lLadder)}</text>
+        </svg>
+      `;
+    }
+
+    if (svgKey === "munja") {
+      return `
+        <svg viewBox="0 0 640 235" width="100%" role="img" aria-label="${escapeHtml(t.mCore)}">
+          <text x="16" y="22" fill="var(--primary)" font-size="11.5" font-weight="700">${escapeHtml(t.mStrip)}</text>
+          ${t.mLayers.map((lbl, idx) => {
+            const x = 16 + idx * 92;
+            return `
+              <rect x="${x}" y="32" width="84" height="46" rx="6" fill="var(--bg-subtle)" stroke="var(--border)" stroke-dasharray="3,2"/>
+              <text x="${x + 42}" y="59" text-anchor="middle" fill="var(--muted)" font-size="11">${escapeHtml(lbl)}</text>
+              <line x1="${x + 12}" y1="40" x2="${x + 72}" y2="70" stroke="var(--primary)" stroke-width="1.5" opacity="0.6"/>
+            `;
+          }).join("")}
+          <rect x="480" y="30" width="146" height="50" rx="8" fill="rgba(13,148,136,0.14)" stroke="var(--teal)" stroke-width="2"/>
+          <text x="553" y="59" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">${escapeHtml(t.mCore)}</text>
+
+          <line x1="16" y1="98" x2="624" y2="98" stroke="var(--border)"/>
+          <text x="16" y="122" fill="var(--indigo)" font-size="11.5" font-weight="700">${escapeHtml(t.mDevTitle)}</text>
+
+          <rect x="16" y="134" width="150" height="82" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
+          <circle cx="91" cy="158" r="14" fill="var(--text)" opacity="0.85"/>
+          <text x="91" y="192" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">${escapeHtml(t.mDev1)}</text>
+
+          <rect x="184" y="134" width="150" height="82" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
+          <circle cx="259" cy="158" r="14" fill="var(--muted)" opacity="0.5"/>
+          <text x="259" y="192" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">${escapeHtml(t.mDev2)}</text>
+
+          <text x="394" y="179" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="600">${escapeHtml(t.mDrop)}</text>
+
+          <rect x="456" y="134" width="170" height="82" rx="8" fill="rgba(13,148,136,0.14)" stroke="var(--teal)" stroke-width="2"/>
+          <circle cx="541" cy="160" r="13" fill="var(--teal)"/>
+          <text x="541" y="196" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">${escapeHtml(t.mSame)}</text>
+        </svg>
+      `;
+    }
+
+    if (svgKey === "football") {
+      return `
+        <svg viewBox="0 0 640 160" width="100%" role="img" aria-label="${escapeHtml(t.f4)}">
+          <rect x="8" y="10" width="148" height="140" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
+          <circle cx="72" cy="70" r="16" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="72" y="75" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">V1</text>
+          <path d="M 88 58 C 122 36, 122 104, 88 82" fill="none" stroke="var(--primary)" stroke-width="2"/>
+          <text x="82" y="118" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">${escapeHtml(t.f1)}</text>
+          <text x="82" y="136" text-anchor="middle" fill="var(--muted)" font-size="9.5">${escapeHtml(t.f1s)}</text>
+
+          <rect x="166" y="10" width="148" height="140" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
+          <circle cx="206" cy="70" r="14" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="206" y="74" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">V1</text>
+          <circle cx="274" cy="70" r="14" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="274" y="74" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">V2</text>
+          <line x1="221" y1="62" x2="259" y2="62" stroke="var(--primary)" stroke-width="2"/>
+          <line x1="259" y1="78" x2="221" y2="78" stroke="var(--primary)" stroke-width="2"/>
+          <text x="240" y="118" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">${escapeHtml(t.f2)}</text>
+          <text x="240" y="136" text-anchor="middle" fill="var(--muted)" font-size="9.5">${escapeHtml(t.f2s)}</text>
+
+          <rect x="324" y="10" width="148" height="140" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
+          <circle cx="398" cy="40" r="12" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="398" y="44" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700">V1</text>
+          <circle cx="362" cy="88" r="12" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="362" y="92" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700">V2</text>
+          <circle cx="434" cy="88" r="12" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="434" y="92" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700">V3</text>
+          <line x1="389" y1="50" x2="369" y2="77" stroke="var(--primary)" stroke-width="1.8"/>
+          <line x1="375" y1="88" x2="421" y2="88" stroke="var(--primary)" stroke-width="1.8"/>
+          <line x1="426" y1="77" x2="407" y2="50" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="398" y="118" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">${escapeHtml(t.f3)}</text>
+          <text x="398" y="136" text-anchor="middle" fill="var(--muted)" font-size="9.5">${escapeHtml(t.f3s)}</text>
+
+          <rect x="482" y="10" width="150" height="140" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
+          <circle cx="506" cy="70" r="11" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="506" y="74" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="700">V1</text>
+          <circle cx="546" cy="70" r="11" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="546" y="74" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="700">V2</text>
+          <circle cx="598" cy="70" r="11" fill="rgba(217,119,6,0.15)" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="598" y="74" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="700">V∞</text>
+          <line x1="518" y1="70" x2="534" y2="70" stroke="var(--primary)" stroke-width="1.8"/>
+          <line x1="558" y1="70" x2="586" y2="70" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="3,2"/>
+          <text x="557" y="118" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700">${escapeHtml(t.f4)}</text>
+          <text x="557" y="136" text-anchor="middle" fill="var(--muted)" font-size="9.5">${escapeHtml(t.f4s)}</text>
+        </svg>
+      `;
+    }
+    return "";
+  }
+
   function renderChapters() {
     const baseCh = DATA.chapters.find(c => c.id === state.activeChapterId) || DATA.chapters[0];
     const effectiveLang = getEffectiveChapterLang(baseCh.id);
@@ -838,6 +1074,14 @@
 
     const microChoice = state.microChecks[ch.id];
 
+    const isVisualFlow = Array.isArray(ch.modules) && ch.modules.length > 0;
+    const defaultModTab = ["science", "psychology", "ethics"].includes(state.lens) ? state.lens : "science";
+    const activeModTab = labState.chModTab[ch.id] || defaultModTab;
+    const solvedModChecks = isVisualFlow
+      ? ch.modules.filter(m => m.check && state.microChecks[`${ch.id}_${m.id}`] === m.check.correctIndex).length
+      : 0;
+    const totalModChecks = isVisualFlow ? ch.modules.filter(m => m.check).length : 0;
+
     return `
       <div class="chapter-strip" role="tablist" aria-label="Select Chapter">
         ${DATA.chapters.map(baseC => {
@@ -854,10 +1098,10 @@
         <div class="lang-switcher-info">
           <span class="badge teal">${effectiveLang === "hi" ? "पूर्ण त्रिभाषी समर्थन" : effectiveLang === "mr" ? "संपूर्ण त्रिभाषिक समर्थन" : "Full Trilingual Support"}</span>
           <span>${effectiveLang === "hi"
-            ? "सभी 7 अध्याय, 5 लैब्स व अभ्यास अब अंग्रेज़ी, हिन्दी और मराठी में उपलब्ध हैं:"
+            ? "सभी अध्याय (1–6), 5 लैब्स व अभ्यास अब अंग्रेज़ी, हिन्दी और मराठी में उपलब्ध हैं:"
             : effectiveLang === "mr"
-              ? "सर्व 7 अध्याय, 5 लॅब्स आणि सराव आता इंग्रजी, हिंदी व मराठीत उपलब्ध आहेत:"
-              : "All 7 books, 5 labs, modern context, critiques & quizzes in English, हिन्दी & मराठी:"}</span>
+              ? "सर्व अध्याय (1–6), 5 लॅब्स आणि सराव आता इंग्रजी, हिंदी व मराठीत उपलब्ध आहेत:"
+              : "Chapters 1–6, 5 labs, modern context, critiques & quizzes in English, हिन्दी & मराठी:"}</span>
         </div>
         <div class="lang-pill-group">
           <button class="lang-pill ${effectiveLang === "en" ? "active" : ""}" data-set-lang="en">English</button>
@@ -882,6 +1126,14 @@
           </button>
         </div>
 
+        ${isVisualFlow && ch.lensCues ? `
+          <div class="lens-cue-strip">
+            <span class="badge indigo">${escapeHtml(localizedLensLabel)}</span>
+            <span>${escapeHtml(ch.lensCues[state.lens] || ch.lensCues.science)}</span>
+            <button class="text-link-btn" data-jump-modern="chModSection" style="font-size:0.84rem; margin-left:auto;">↓</button>
+          </div>
+        ` : ""}
+
         <div class="tldr-box" style="margin-top:1rem;">
           <div class="tldr-header">
             <strong>${escapeHtml(ui.execSummaryTitle)}</strong>
@@ -889,6 +1141,22 @@
           </div>
           ${ch.quickSummary ? `
             <p class="tldr-question"><strong>${escapeHtml(ui.coreQuestionLabel)}</strong> <em>${escapeHtml(ch.quickSummary.question)}</em></p>
+            ${ch.quickSummary.stateTable ? `
+              <div class="table-wrap" style="margin-bottom:0.85rem;">
+                <table class="data-table compact-table">
+                  <thead>
+                    <tr>${ch.quickSummary.stateTable.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
+                  </thead>
+                  <tbody>
+                    ${ch.quickSummary.stateTable.rows.map((r, rIdx) => `
+                      <tr class="${rIdx === 2 ? "highlight-row" : ""}">
+                        ${r.map((cell, cIdx) => `<td>${cIdx === 0 || (rIdx === 2 && cIdx >= 3) ? `<strong>${escapeHtml(cell)}</strong>` : escapeHtml(cell)}</td>`).join("")}
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            ` : ""}
             <div class="tldr-points">
               ${ch.quickSummary.points.map(pt => `
                 <div class="tldr-point">
@@ -901,74 +1169,178 @@
           ` : `<p style="margin:0.35rem 0 0;">${escapeHtml(ch.tldr)}</p>`}
         </div>
 
-        <div class="lens-banner">
-          <strong>${escapeHtml(ui.throughLensPrefix)} "${escapeHtml(localizedLensLabel)}" ${escapeHtml(ui.throughLensSuffix)}</strong>
-          <p style="margin:0.35rem 0 0;">${escapeHtml(lensSnippet)}</p>
-        </div>
+        ${!isVisualFlow ? `
+          <div class="lens-banner">
+            <strong>${escapeHtml(ui.throughLensPrefix)} "${escapeHtml(localizedLensLabel)}" ${escapeHtml(ui.throughLensSuffix)}</strong>
+            <p style="margin:0.35rem 0 0;">${escapeHtml(lensSnippet)}</p>
+          </div>
 
-        <h4>${escapeHtml(ui.corePrinciplesTitle)}</h4>
-        <ul style="padding-left:1.2rem; margin:0.4rem 0 0;">
-          ${ch.coreTakeaways.map(t => `<li style="margin-bottom:0.35rem;">${escapeHtml(t)}</li>`).join("")}
-        </ul>
+          <h4>${escapeHtml(ui.corePrinciplesTitle)}</h4>
+          <ul style="padding-left:1.2rem; margin:0.4rem 0 0;">
+            ${ch.coreTakeaways.map(t => `<li style="margin-bottom:0.35rem;">${escapeHtml(t)}</li>`).join("")}
+          </ul>
+        ` : ""}
       </div>
 
-      ${state.pace === "deep" ? `
+      ${isVisualFlow ? `
         <div class="section-header" data-lang="${escapeHtml(effectiveLang)}">
-          <h3>${escapeHtml(ui.walkthroughTitle)}</h3>
-          <span class="tiny-muted">${escapeHtml(ui.walkthroughHint)}</span>
+          <div>
+            <h3>${escapeHtml(ui.modulesTitle || "4 Visual Logic Modules")}</h3>
+            <span class="tiny-muted">${escapeHtml(ui.modulesHint || "")}</span>
+          </div>
+          <span class="badge ${solvedModChecks === totalModChecks ? "teal" : "indigo"}">${escapeHtml(ui.checkpointsLabel || "Checkpoints:")} ${solvedModChecks} / ${totalModChecks}</span>
         </div>
-        ${ch.sections.map((sec, idx) => `
-          <div class="accordion-item" data-lang="${escapeHtml(effectiveLang)}">
-            <button class="accordion-trigger" data-acc-toggle="sec-${ch.id}-${idx}" aria-expanded="${idx === 0 ? "true" : "false"}">
-              <span>${escapeHtml(sec.heading)}</span>
-              <span>${idx === 0 ? "−" : "+"}</span>
-            </button>
-            <div class="accordion-panel ${idx === 0 ? "" : "hidden"}" id="sec-${ch.id}-${idx}">
-              <p style="margin-top:0.85rem;">${escapeHtml(sec.summary)}</p>
-              <div style="margin:0.65rem 0;">
-                ${sec.keyTerms.map(k => `<button class="term-chip" data-term-jump="${escapeHtml(k.search || k)}">${escapeHtml(k.label || k)}</button>`).join("")}
+
+        ${ch.modules.map((mod, mIdx) => {
+          const chkKey = `${ch.id}_${mod.id}`;
+          const picked = state.microChecks[chkKey];
+          const showDeep = state.pace === "deep" || Boolean(labState.chVerseOpen[mod.id]);
+          return `
+            <div class="card module-card" style="margin-bottom:1.25rem;" data-lang="${escapeHtml(effectiveLang)}">
+              <div class="module-head">
+                <h3 style="margin:0; font-size:1.12rem;">${escapeHtml(mod.heading)}</h3>
               </div>
-              <div class="verse-card">
-                <div class="badge primary">${escapeHtml(sec.verseHighlight.ref)}</div>
-                <div class="sanskrit-dev">${escapeHtml(sec.verseHighlight.sanskrit)}</div>
-                <div class="translit">${escapeHtml(sec.verseHighlight.translit)}</div>
-                <div><strong>${escapeHtml(ui.meaningLabel)}</strong> ${escapeHtml(sec.verseHighlight.meaning)}</div>
+
+              <div class="skeptic-q-box">
+                <strong>${escapeHtml(ui.skepticLabel || "Question:")}</strong> <em>${escapeHtml(mod.skepticQuestion)}</em>
               </div>
+
+              <div class="module-visual-panel">
+                ${mod.svgKey ? `
+                  <div class="svg-diagram-wrap">
+                    ${renderCh1Diagram(mod.svgKey, effectiveLang)}
+                  </div>
+                ` : ""}
+                ${(mod.analogies || []).map(a => `
+                  <div class="analogy-deep-box">
+                    <h4 style="margin:0 0 0.35rem; color:var(--primary); font-size:0.96rem;">${escapeHtml(a.title)}</h4>
+                    <p style="margin:0 0 0.5rem; font-size:0.93rem;">${escapeHtml(a.story)}</p>
+                    <div class="mapping-box">
+                      <div class="tiny-muted" style="font-weight:700; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:0.25rem;">${escapeHtml(ui.mappingLabel || "How It Maps:")}</div>
+                      <ul style="margin:0; padding-left:1.15rem; font-size:0.9rem;">
+                        ${(a.mapping || []).map(mp => `<li style="margin-bottom:0.22rem;">${escapeHtml(mp)}</li>`).join("")}
+                      </ul>
+                    </div>
+                    <p style="margin:0.45rem 0 0; font-size:0.9rem;"><strong>${escapeHtml(ui.takeawayLabel || "Takeaway:")}</strong> ${escapeHtml(a.takeaway)}</p>
+                  </div>
+                `).join("")}
+              </div>
+
+              ${showDeep ? `
+                <div class="module-logic-deep">
+                  <ul style="margin:0.5rem 0 0.65rem; padding-left:1.2rem;">
+                    ${(mod.logicPoints || []).map(lp => `<li style="margin-bottom:0.35rem; font-size:0.93rem;">${escapeHtml(lp)}</li>`).join("")}
+                  </ul>
+                  <div style="margin:0.5rem 0;">
+                    ${(mod.keyTerms || []).map(k => `<button class="term-chip" data-term-jump="${escapeHtml(k.search || k)}">${escapeHtml(k.label || k)}</button>`).join("")}
+                  </div>
+                  ${mod.verseHighlight ? `
+                    <div class="verse-card">
+                      <div class="badge primary">${escapeHtml(mod.verseHighlight.ref)}</div>
+                      <div class="sanskrit-dev">${escapeHtml(mod.verseHighlight.sanskrit)}</div>
+                      <div class="translit">${escapeHtml(mod.verseHighlight.translit)}</div>
+                      <div><strong>${escapeHtml(ui.meaningLabel)}</strong> ${escapeHtml(mod.verseHighlight.meaning)}</div>
+                    </div>
+                  ` : ""}
+                </div>
+              ` : ""}
+
+              ${state.pace === "quick" ? `
+                <div style="margin-top:0.65rem;">
+                  <button class="secondary-btn small" data-mod-verse-toggle="${mod.id}">
+                    ${escapeHtml(showDeep ? (ui.verseToggleHide || "Hide Sanskrit Verse") : (ui.verseToggleShow || "Show Sanskrit Verse & Detailed Logic"))}
+                  </button>
+                </div>
+              ` : ""}
+
+              ${mod.check ? `
+                <div class="module-quiz-box">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.35rem;">
+                    <span class="badge indigo">${escapeHtml(ui.checkpointBadge || "Checkpoint Quiz")} ${mIdx + 1} / ${totalModChecks}</span>
+                  </div>
+                  <h4 style="margin:0.2rem 0 0.5rem; font-size:0.95rem;">${escapeHtml(mod.check.question)}</h4>
+                  <div class="quiz-options">
+                    ${mod.check.options.map((opt, oIdx) => {
+                      let cls = "quiz-option";
+                      if (picked !== undefined) {
+                        if (oIdx === mod.check.correctIndex) cls += " correct";
+                        else if (oIdx === picked) cls += " wrong";
+                      }
+                      return `<button class="${cls}" data-mod-opt="${escapeHtml(chkKey)}:${oIdx}">${escapeHtml(opt)}</button>`;
+                    }).join("")}
+                  </div>
+                  ${picked !== undefined ? `
+                    <p class="tiny-muted" style="font-size:0.86rem; color:var(--text); margin:0.45rem 0 0;">
+                      <strong>${escapeHtml(picked === mod.check.correctIndex ? ui.correctLabel : ui.reviewLabel)}</strong> ${escapeHtml(mod.check.explanation)}
+                    </p>
+                  ` : ""}
+                </div>
+              ` : ""}
             </div>
-          </div>
-        `).join("")}
+          `;
+        }).join("")}
       ` : `
-        <div class="card" style="margin-bottom:1.15rem; border-style:dashed;" data-lang="${escapeHtml(effectiveLang)}">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
-            <div>
-              <strong>${escapeHtml(ui.quickModeNotice)}</strong>
-            </div>
-            <button id="switchDeepModeBtn" class="secondary-btn small">${escapeHtml(ui.showFullWalkthrough)}</button>
+        ${state.pace === "deep" ? `
+          <div class="section-header" data-lang="${escapeHtml(effectiveLang)}">
+            <h3>${escapeHtml(ui.walkthroughTitle)}</h3>
+            <span class="tiny-muted">${escapeHtml(ui.walkthroughHint)}</span>
           </div>
+          ${ch.sections.map((sec, idx) => `
+            <div class="accordion-item" data-lang="${escapeHtml(effectiveLang)}">
+              <button class="accordion-trigger" data-acc-toggle="sec-${ch.id}-${idx}" aria-expanded="${idx === 0 ? "true" : "false"}">
+                <span>${escapeHtml(sec.heading)}</span>
+                <span>${idx === 0 ? "−" : "+"}</span>
+              </button>
+              <div class="accordion-panel ${idx === 0 ? "" : "hidden"}" id="sec-${ch.id}-${idx}">
+                <p style="margin-top:0.85rem;">${escapeHtml(sec.summary)}</p>
+                <div style="margin:0.65rem 0;">
+                  ${sec.keyTerms.map(k => `<button class="term-chip" data-term-jump="${escapeHtml(k.search || k)}">${escapeHtml(k.label || k)}</button>`).join("")}
+                </div>
+                <div class="verse-card">
+                  <div class="badge primary">${escapeHtml(sec.verseHighlight.ref)}</div>
+                  <div class="sanskrit-dev">${escapeHtml(sec.verseHighlight.sanskrit)}</div>
+                  <div class="translit">${escapeHtml(sec.verseHighlight.translit)}</div>
+                  <div><strong>${escapeHtml(ui.meaningLabel)}</strong> ${escapeHtml(sec.verseHighlight.meaning)}</div>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        ` : `
+          <div class="card" style="margin-bottom:1.15rem; border-style:dashed;" data-lang="${escapeHtml(effectiveLang)}">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+              <div>
+                <strong>${escapeHtml(ui.quickModeNotice)}</strong>
+              </div>
+              <button id="switchDeepModeBtn" class="secondary-btn small">${escapeHtml(ui.showFullWalkthrough)}</button>
+            </div>
+          </div>
+        `}
+
+        <div class="section-header" data-lang="${escapeHtml(effectiveLang)}">
+          <h3>${escapeHtml(ui.analogiesTitle)}</h3>
+        </div>
+        <div class="grid-2" style="margin-bottom:1.25rem;" data-lang="${escapeHtml(effectiveLang)}">
+          ${ch.analogies.map(a => `
+            <div class="card">
+              <h4 style="margin-bottom:0.35rem; color:var(--primary);">${escapeHtml(a.name)}</h4>
+              <p style="margin:0; font-size:0.9rem;">${escapeHtml(a.point)}</p>
+            </div>
+          `).join("")}
         </div>
       `}
 
-      <div class="section-header" data-lang="${escapeHtml(effectiveLang)}">
-        <h3>${escapeHtml(ui.analogiesTitle)}</h3>
-      </div>
-      <div class="grid-2" style="margin-bottom:1.25rem;" data-lang="${escapeHtml(effectiveLang)}">
-        ${ch.analogies.map(a => `
-          <div class="card">
-            <h4 style="margin-bottom:0.35rem; color:var(--primary);">${escapeHtml(a.name)}</h4>
-            <p style="margin:0; font-size:0.9rem;">${escapeHtml(a.point)}</p>
-          </div>
-        `).join("")}
-      </div>
-
-      <div class="card" style="margin-bottom:1.25rem;" data-lang="${escapeHtml(effectiveLang)}">
-        <h3 style="margin-bottom:0.65rem;">${escapeHtml(ui.modernTitle)}</h3>
+      <div class="card" id="chModSection" style="margin-bottom:1.25rem;" data-lang="${escapeHtml(effectiveLang)}">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
+          <h3 style="margin:0;">${escapeHtml(ui.modernTitle)}</h3>
+          ${isVisualFlow && !labState.chModTab[ch.id] ? `<span class="badge indigo">${escapeHtml(ui.modernNoteActiveLens || "Matched to Lens")}</span>` : ""}
+        </div>
         <div class="tab-bar" data-modern-tabs>
-          <button class="tab-btn active" data-ch-mod-tab="science">${escapeHtml(ui.tabScience)}</button>
-          <button class="tab-btn" data-ch-mod-tab="psychology">${escapeHtml(ui.tabPsychology)}</button>
-          <button class="tab-btn" data-ch-mod-tab="ethics">${escapeHtml(ui.tabEthics)}</button>
+          <button class="tab-btn ${activeModTab === "science" ? "active" : ""}" data-ch-mod-tab="science">${escapeHtml(ui.tabScience)}</button>
+          <button class="tab-btn ${activeModTab === "psychology" ? "active" : ""}" data-ch-mod-tab="psychology">${escapeHtml(ui.tabPsychology)}</button>
+          <button class="tab-btn ${activeModTab === "ethics" ? "active" : ""}" data-ch-mod-tab="ethics">${escapeHtml(ui.tabEthics)}</button>
         </div>
         <div id="chModContent">
-          <p style="margin:0;">${escapeHtml(ch.modernContext.science)}</p>
+          <p style="margin:0;">${escapeHtml(ch.modernContext[activeModTab] || ch.modernContext.science)}</p>
         </div>
       </div>
 
@@ -980,25 +1352,33 @@
       </div>
 
       <div class="grid-2" style="margin-top:1.25rem;" data-lang="${escapeHtml(effectiveLang)}">
-        <div class="card">
-          <span class="badge indigo">${escapeHtml(ui.microCheckBadge)}</span>
-          <h4 style="margin-top:0.45rem;">${escapeHtml(ch.microCheck.question)}</h4>
-          <div class="quiz-options">
-            ${ch.microCheck.options.map((opt, idx) => {
-              let cls = "quiz-option";
-              if (microChoice !== undefined) {
-                if (idx === ch.microCheck.correctIndex) cls += " correct";
-                else if (idx === microChoice) cls += " wrong";
-              }
-              return `<button class="${cls}" data-micro-opt="${idx}">${escapeHtml(opt)}</button>`;
-            }).join("")}
+        ${isVisualFlow && ch.experiment ? `
+          <div class="card" style="border-left:4px solid var(--teal);">
+            <span class="badge teal">${escapeHtml(ch.experiment.title)}</span>
+            <p style="margin:0.65rem 0 0.5rem; font-size:0.94rem;">${escapeHtml(ch.experiment.prompt)}</p>
+            <p class="tiny-muted" style="margin:0; font-size:0.86rem; color:var(--text);"><strong>${escapeHtml(ui.takeawayLabel || "Why It Works:")}</strong> ${escapeHtml(ch.experiment.whyItWorks)}</p>
           </div>
-          ${microChoice !== undefined ? `
-            <p class="tiny-muted" style="font-size:0.84rem; color:var(--text);">
-              <strong>${escapeHtml(microChoice === ch.microCheck.correctIndex ? ui.correctLabel : ui.reviewLabel)}</strong> ${escapeHtml(ch.microCheck.explanation)}
-            </p>
-          ` : ""}
-        </div>
+        ` : `
+          <div class="card">
+            <span class="badge indigo">${escapeHtml(ui.microCheckBadge)}</span>
+            <h4 style="margin-top:0.45rem;">${escapeHtml(ch.microCheck.question)}</h4>
+            <div class="quiz-options">
+              ${ch.microCheck.options.map((opt, idx) => {
+                let cls = "quiz-option";
+                if (microChoice !== undefined) {
+                  if (idx === ch.microCheck.correctIndex) cls += " correct";
+                  else if (idx === microChoice) cls += " wrong";
+                }
+                return `<button class="${cls}" data-micro-opt="${idx}">${escapeHtml(opt)}</button>`;
+              }).join("")}
+            </div>
+            ${microChoice !== undefined ? `
+              <p class="tiny-muted" style="font-size:0.84rem; color:var(--text);">
+                <strong>${escapeHtml(microChoice === ch.microCheck.correctIndex ? ui.correctLabel : ui.reviewLabel)}</strong> ${escapeHtml(ch.microCheck.explanation)}
+              </p>
+            ` : ""}
+          </div>
+        `}
 
         <div class="card">
           <span class="badge">${escapeHtml(ui.notesBadge)}</span>
@@ -1759,6 +2139,7 @@
       btn.addEventListener("click", () => {
         const baseCh = DATA.chapters.find(c => c.id === state.activeChapterId);
         if (!baseCh) return;
+        labState.chModTab[baseCh.id] = btn.dataset.chModTab;
         const effectiveLang = getEffectiveChapterLang(baseCh.id);
         const ch = getLocalizedChapter(baseCh, effectiveLang);
         document.querySelectorAll("[data-ch-mod-tab]").forEach(b => b.classList.remove("active"));
@@ -1776,6 +2157,30 @@
         state.microChecks[state.activeChapterId] = Number(btn.dataset.microOpt);
         saveState();
         render();
+      });
+    });
+
+    document.querySelectorAll("[data-mod-opt]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const [chkKey, optStr] = btn.dataset.modOpt.split(":");
+        state.microChecks[chkKey] = Number(optStr);
+        saveState();
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-mod-verse-toggle]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.modVerseToggle;
+        labState.chVerseOpen[id] = !labState.chVerseOpen[id];
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-jump-modern]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const el = document.getElementById(btn.dataset.jumpModern);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
 
