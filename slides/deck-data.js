@@ -85,33 +85,33 @@ window.PANCHADASHI_DECK = [
       <div class="svg-stage-box" style="padding:0.9rem 1.1rem;">
         <svg viewBox="0 0 880 300" width="100%" style="max-height:310px;">
           <!-- Flight 1: SAT (Gold) -->
-          <rect x="20" y="195" width="255" height="86" rx="8" fill="rgba(212,155,56,0.12)" stroke="#d49b38" stroke-width="1.8"/>
-          <text x="36" y="218" fill="#d49b38" font-size="11" font-weight="700" letter-spacing="1.4">FLIGHT 1 · SAT (सत् · REALITY)</text>
-          <text x="36" y="240" fill="#f5efe0" font-size="15" font-weight="700">Books 1–4 · Vivekās</text>
-          <text x="36" y="262" fill="#b2a691" font-size="11.5">1 Reality · 2 Elements · 3 Sheaths · 4 Duality</text>
+          <rect x="20" y="195" width="255" height="86" rx="8" fill="rgba(212,155,56,0.12)" stroke="#9e540c" stroke-width="1.8"/>
+          <text x="36" y="218" fill="#9e540c" font-size="11" font-weight="700" letter-spacing="1.4">FLIGHT 1 · SAT (सत् · REALITY)</text>
+          <text x="36" y="240" fill="#211509" font-size="15" font-weight="700">Books 1–4 · Vivekās</text>
+          <text x="36" y="262" fill="#6b533b" font-size="11.5">1 Reality · 2 Elements · 3 Sheaths · 4 Duality</text>
 
           <!-- Arrow 1->2 -->
-          <path d="M 278 215 L 312 165" stroke="#a99f8d" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <path d="M 278 215 L 312 165" stroke="#6b533b" stroke-width="1.5" stroke-dasharray="4,3"/>
 
           <!-- Flight 2: CHIT (Terracotta) -->
-          <rect x="312" y="106" width="265" height="92" rx="8" fill="rgba(200,109,68,0.14)" stroke="#c86d44" stroke-width="1.8"/>
-          <text x="328" y="129" fill="#c86d44" font-size="11" font-weight="700" letter-spacing="1.4">FLIGHT 2 · CHIT (चित् · AWARENESS)</text>
-          <text x="328" y="152" fill="#f5efe0" font-size="15" font-weight="700">Book 6 · Chitra Deepa (चित्रदीप)</text>
-          <text x="328" y="174" fill="#b2a691" font-size="11.5">Canvas, 4-Fold Sky, 7 Rivals, &amp; Books 7–10</text>
+          <rect x="312" y="106" width="265" height="92" rx="8" fill="rgba(200,109,68,0.14)" stroke="#a63d20" stroke-width="1.8"/>
+          <text x="328" y="129" fill="#a63d20" font-size="11" font-weight="700" letter-spacing="1.4">FLIGHT 2 · CHIT (चित् · AWARENESS)</text>
+          <text x="328" y="152" fill="#211509" font-size="15" font-weight="700">Book 6 · Chitra Deepa (चित्रदीप)</text>
+          <text x="328" y="174" fill="#6b533b" font-size="11.5">Canvas, 4-Fold Sky, 7 Rivals, &amp; Books 7–10</text>
 
           <!-- Arrow 2->3 -->
-          <path d="M 580 125 L 614 75" stroke="#a99f8d" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <path d="M 580 125 L 614 75" stroke="#6b533b" stroke-width="1.5" stroke-dasharray="4,3"/>
 
           <!-- Flight 3: ANANDA (Sage Teal) -->
-          <rect x="614" y="18" width="246" height="96" rx="8" fill="rgba(79,157,140,0.14)" stroke="#4f9d8c" stroke-width="1.8"/>
-          <text x="630" y="41" fill="#4f9d8c" font-size="11" font-weight="700" letter-spacing="1.4">FLIGHT 3 · ANANDA (आनन्द · UNITY)</text>
-          <text x="630" y="64" fill="#f5efe0" font-size="15" font-weight="700">Book 5 + Practice &amp; Critiques</text>
-          <text x="630" y="86" fill="#b2a691" font-size="11.5">4 Mahāvākyas + Science + Books 11–15</text>
+          <rect x="614" y="18" width="246" height="96" rx="8" fill="rgba(79,157,140,0.14)" stroke="#236b5e" stroke-width="1.8"/>
+          <text x="630" y="41" fill="#236b5e" font-size="11" font-weight="700" letter-spacing="1.4">FLIGHT 3 · ANANDA (आनन्द · UNITY)</text>
+          <text x="630" y="64" fill="#211509" font-size="15" font-weight="700">Book 5 + Practice &amp; Critiques</text>
+          <text x="630" y="86" fill="#6b533b" font-size="11.5">4 Mahāvākyas + Science + Books 11–15</text>
 
           <!-- Baseline floor annotation -->
-          <text x="36" y="48" fill="#a99f8d" font-size="12">Deep-dive original Sanskrit chapters covered in full:</text>
-          <text x="36" y="68" fill="#f5efe0" font-size="13.5" font-weight="600">Swami Vidyaranya's Chapters 1–6 (Verses in Full)</text>
-          <text x="36" y="88" fill="#a99f8d" font-size="11.5">(Chapters 7–15 mapped at overview level so the full 15-chapter journey stays clear.)</text>
+          <text x="36" y="48" fill="#6b533b" font-size="12">Deep-dive original Sanskrit chapters covered in full:</text>
+          <text x="36" y="68" fill="#211509" font-size="13.5" font-weight="600">Swami Vidyaranya's Chapters 1–6 (Verses in Full)</text>
+          <text x="36" y="88" fill="#6b533b" font-size="11.5">(Chapters 7–15 mapped at overview level so the full 15-chapter journey stays clear.)</text>
         </svg>
       </div>
     `
@@ -160,7 +160,7 @@ window.PANCHADASHI_DECK = [
               <td class="pill-yes">Present</td>
               <td class="pill-yes">Present</td>
               <td class="pill-yes">Inferred ("I knew nothing")</td>
-              <td><span style="color:#d49b38; font-weight:700;">Invariant (<em>Anvaya</em>)</span></td>
+              <td><span style="color:#9e540c; font-weight:700;">Invariant (<em>Anvaya</em>)</span></td>
             </tr>
           </tbody>
         </table>
@@ -200,13 +200,13 @@ window.PANCHADASHI_DECK = [
         </div>
         <div class="svg-stage-box">
           <svg viewBox="0 0 380 220" width="100%">
-            <text x="14" y="24" fill="#d49b38" font-size="10.5" font-weight="700" letter-spacing="1.2">SIGNAL vs. EGO-NOISE</text>
+            <text x="14" y="24" fill="#9e540c" font-size="10.5" font-weight="700" letter-spacing="1.2">SIGNAL vs. EGO-NOISE</text>
             <!-- Smooth underlying signal -->
-            <path d="M 15 110 Q 55 75, 95 110 T 175 110 T 255 110 T 365 110" fill="none" stroke="#d49b38" stroke-width="3"/>
-            <text x="15" y="148" fill="#d49b38" font-size="10.5">Steady Signal (Quiet Awareness)</text>
+            <path d="M 15 110 Q 55 75, 95 110 T 175 110 T 255 110 T 365 110" fill="none" stroke="#9e540c" stroke-width="3"/>
+            <text x="15" y="148" fill="#9e540c" font-size="10.5">Steady Signal (Quiet Awareness)</text>
             <!-- Jagged noise wave overlay -->
-            <path d="M 15 108 L 30 58 L 45 152 L 62 42 L 78 164 L 94 55 L 112 150 L 130 48 L 146 168 L 165 62 L 182 148 L 198 38 L 216 158 L 234 52 L 252 162 L 268 45 L 286 150 L 304 60 L 322 158 L 340 50 L 365 108" fill="none" stroke="#c86d44" stroke-width="1.6" opacity="0.85"/>
-            <text x="15" y="196" fill="#c86d44" font-size="10.5">Loud Craving &amp; Worry Chorus ("Not enough yet!")</text>
+            <path d="M 15 108 L 30 58 L 45 152 L 62 42 L 78 164 L 94 55 L 112 150 L 130 48 L 146 168 L 165 62 L 182 148 L 198 38 L 216 158 L 234 52 L 252 162 L 268 45 L 286 150 L 304 60 L 322 158 L 340 50 L 365 108" fill="none" stroke="#a63d20" stroke-width="1.6" opacity="0.85"/>
+            <text x="15" y="196" fill="#a63d20" font-size="10.5">Loud Craving &amp; Worry Chorus ("Not enough yet!")</text>
           </svg>
         </div>
       </div>
@@ -228,9 +228,9 @@ window.PANCHADASHI_DECK = [
       <div class="card-grid-2">
         <div class="doc-card" style="display:flex; align-items:center; gap:0.9rem;">
           <svg viewBox="0 0 90 70" width="90" height="70" style="flex-shrink:0;">
-            <circle cx="35" cy="36" r="14" fill="rgba(212,155,56,0.16)" stroke="#d49b38" stroke-width="2"/>
-            <text x="35" y="40" text-anchor="middle" fill="#f5efe0" font-size="11" font-weight="700">V1</text>
-            <path d="M 48 25 C 74 8, 74 62, 48 45" fill="none" stroke="#c86d44" stroke-width="2"/>
+            <circle cx="35" cy="36" r="14" fill="rgba(212,155,56,0.16)" stroke="#9e540c" stroke-width="2"/>
+            <text x="35" y="40" text-anchor="middle" fill="#211509" font-size="11" font-weight="700">V1</text>
+            <path d="M 48 25 C 74 8, 74 62, 48 45" fill="none" stroke="#a63d20" stroke-width="2"/>
           </svg>
           <div>
             <h4>1. Self-Dependence (<em>Ātmā-Āśraya</em>)</h4>
@@ -239,12 +239,12 @@ window.PANCHADASHI_DECK = [
         </div>
         <div class="doc-card" style="display:flex; align-items:center; gap:0.9rem;">
           <svg viewBox="0 0 90 70" width="90" height="70" style="flex-shrink:0;">
-            <circle cx="22" cy="36" r="12" fill="rgba(212,155,56,0.16)" stroke="#d49b38" stroke-width="2"/>
-            <text x="22" y="40" text-anchor="middle" fill="#f5efe0" font-size="10" font-weight="700">V1</text>
-            <circle cx="68" cy="36" r="12" fill="rgba(212,155,56,0.16)" stroke="#d49b38" stroke-width="2"/>
-            <text x="68" y="40" text-anchor="middle" fill="#f5efe0" font-size="10" font-weight="700">V2</text>
-            <line x1="35" y1="30" x2="55" y2="30" stroke="#c86d44" stroke-width="2"/>
-            <line x1="55" y1="42" x2="35" y2="42" stroke="#c86d44" stroke-width="2"/>
+            <circle cx="22" cy="36" r="12" fill="rgba(212,155,56,0.16)" stroke="#9e540c" stroke-width="2"/>
+            <text x="22" y="40" text-anchor="middle" fill="#211509" font-size="10" font-weight="700">V1</text>
+            <circle cx="68" cy="36" r="12" fill="rgba(212,155,56,0.16)" stroke="#9e540c" stroke-width="2"/>
+            <text x="68" y="40" text-anchor="middle" fill="#211509" font-size="10" font-weight="700">V2</text>
+            <line x1="35" y1="30" x2="55" y2="30" stroke="#a63d20" stroke-width="2"/>
+            <line x1="55" y1="42" x2="35" y2="42" stroke="#a63d20" stroke-width="2"/>
           </svg>
           <div>
             <h4>2. Mutual (<em>Anyonya-Āśraya</em>)</h4>
@@ -253,15 +253,15 @@ window.PANCHADASHI_DECK = [
         </div>
         <div class="doc-card" style="display:flex; align-items:center; gap:0.9rem;">
           <svg viewBox="0 0 90 70" width="90" height="70" style="flex-shrink:0;">
-            <circle cx="45" cy="14" r="10" fill="rgba(212,155,56,0.16)" stroke="#d49b38" stroke-width="2"/>
-            <text x="45" y="18" text-anchor="middle" fill="#f5efe0" font-size="9" font-weight="700">V1</text>
-            <circle cx="20" cy="54" r="10" fill="rgba(212,155,56,0.16)" stroke="#d49b38" stroke-width="2"/>
-            <text x="20" y="58" text-anchor="middle" fill="#f5efe0" font-size="9" font-weight="700">V2</text>
-            <circle cx="70" cy="54" r="10" fill="rgba(212,155,56,0.16)" stroke="#d49b38" stroke-width="2"/>
-            <text x="70" y="58" text-anchor="middle" fill="#f5efe0" font-size="9" font-weight="700">V3</text>
-            <line x1="38" y1="22" x2="26" y2="44" stroke="#c86d44" stroke-width="1.8"/>
-            <line x1="31" y1="54" x2="59" y2="54" stroke="#c86d44" stroke-width="1.8"/>
-            <line x1="64" y1="44" x2="52" y2="22" stroke="#c86d44" stroke-width="1.8"/>
+            <circle cx="45" cy="14" r="10" fill="rgba(212,155,56,0.16)" stroke="#9e540c" stroke-width="2"/>
+            <text x="45" y="18" text-anchor="middle" fill="#211509" font-size="9" font-weight="700">V1</text>
+            <circle cx="20" cy="54" r="10" fill="rgba(212,155,56,0.16)" stroke="#9e540c" stroke-width="2"/>
+            <text x="20" y="58" text-anchor="middle" fill="#211509" font-size="9" font-weight="700">V2</text>
+            <circle cx="70" cy="54" r="10" fill="rgba(212,155,56,0.16)" stroke="#9e540c" stroke-width="2"/>
+            <text x="70" y="58" text-anchor="middle" fill="#211509" font-size="9" font-weight="700">V3</text>
+            <line x1="38" y1="22" x2="26" y2="44" stroke="#a63d20" stroke-width="1.8"/>
+            <line x1="31" y1="54" x2="59" y2="54" stroke="#a63d20" stroke-width="1.8"/>
+            <line x1="64" y1="44" x2="52" y2="22" stroke="#a63d20" stroke-width="1.8"/>
           </svg>
           <div>
             <h4>3. Circularity (<em>Chakraka</em>)</h4>
@@ -270,14 +270,14 @@ window.PANCHADASHI_DECK = [
         </div>
         <div class="doc-card" style="display:flex; align-items:center; gap:0.9rem;">
           <svg viewBox="0 0 90 70" width="90" height="70" style="flex-shrink:0;">
-            <circle cx="14" cy="36" r="9" fill="rgba(212,155,56,0.16)" stroke="#d49b38" stroke-width="1.8"/>
-            <text x="14" y="39" text-anchor="middle" fill="#f5efe0" font-size="8.5" font-weight="700">V1</text>
-            <circle cx="42" cy="36" r="9" fill="rgba(212,155,56,0.16)" stroke="#d49b38" stroke-width="1.8"/>
-            <text x="42" y="39" text-anchor="middle" fill="#f5efe0" font-size="8.5" font-weight="700">V2</text>
-            <circle cx="76" cy="36" r="9" fill="rgba(212,155,56,0.16)" stroke="#d49b38" stroke-width="1.8"/>
-            <text x="76" y="39" text-anchor="middle" fill="#f5efe0" font-size="8.5" font-weight="700">Vn</text>
-            <line x1="23" y1="36" x2="32" y2="36" stroke="#c86d44" stroke-width="1.8"/>
-            <line x1="51" y1="36" x2="66" y2="36" stroke="#c86d44" stroke-width="1.8" stroke-dasharray="3,2"/>
+            <circle cx="14" cy="36" r="9" fill="rgba(212,155,56,0.16)" stroke="#9e540c" stroke-width="1.8"/>
+            <text x="14" y="39" text-anchor="middle" fill="#211509" font-size="8.5" font-weight="700">V1</text>
+            <circle cx="42" cy="36" r="9" fill="rgba(212,155,56,0.16)" stroke="#9e540c" stroke-width="1.8"/>
+            <text x="42" y="39" text-anchor="middle" fill="#211509" font-size="8.5" font-weight="700">V2</text>
+            <circle cx="76" cy="36" r="9" fill="rgba(212,155,56,0.16)" stroke="#9e540c" stroke-width="1.8"/>
+            <text x="76" y="39" text-anchor="middle" fill="#211509" font-size="8.5" font-weight="700">Vn</text>
+            <line x1="23" y1="36" x2="32" y2="36" stroke="#a63d20" stroke-width="1.8"/>
+            <line x1="51" y1="36" x2="66" y2="36" stroke="#a63d20" stroke-width="1.8" stroke-dasharray="3,2"/>
           </svg>
           <div>
             <h4>4. Endless Chain (<em>Anavasthā</em> · Infinite Regress)</h4>
@@ -303,16 +303,16 @@ window.PANCHADASHI_DECK = [
       <div class="slide-split">
         <div class="svg-stage-box" style="padding:1rem;">
           <svg viewBox="0 0 360 215" width="100%">
-            <text x="12" y="20" fill="#d49b38" font-size="10.5" font-weight="700" letter-spacing="1.2">THE MENTAL SUBTRACTION TEST (v. 2.68)</text>
-            <rect x="14" y="34" width="332" height="54" rx="8" fill="rgba(212,155,56,0.1)" stroke="#d49b38" stroke-width="1.5"/>
-            <text x="28" y="57" fill="#f5efe0" font-size="13" font-weight="700">Empty Space (Ākāśa आकाश)</text>
-            <text x="28" y="76" fill="#b2a691" font-size="11.5">= Roominess  +  Sound  +  "EXISTS" (Sat सत्)</text>
+            <text x="12" y="20" fill="#9e540c" font-size="10.5" font-weight="700" letter-spacing="1.2">THE MENTAL SUBTRACTION TEST (v. 2.68)</text>
+            <rect x="14" y="34" width="332" height="54" rx="8" fill="rgba(212,155,56,0.1)" stroke="#9e540c" stroke-width="1.5"/>
+            <text x="28" y="57" fill="#211509" font-size="13" font-weight="700">Empty Space (Ākāśa आकाश)</text>
+            <text x="28" y="76" fill="#6b533b" font-size="11.5">= Roominess  +  Sound  +  "EXISTS" (Sat सत्)</text>
 
-            <text x="180" y="109" text-anchor="middle" fill="#c86d44" font-size="12" font-weight="700">↓ Mentally subtract "EXISTS" (Sat) ↓</text>
+            <text x="180" y="109" text-anchor="middle" fill="#a63d20" font-size="12" font-weight="700">↓ Mentally subtract "EXISTS" (Sat) ↓</text>
 
-            <rect x="14" y="122" width="332" height="54" rx="8" fill="rgba(200,109,68,0.1)" stroke="#c86d44" stroke-width="1.5" stroke-dasharray="4,3"/>
-            <text x="180" y="146" text-anchor="middle" fill="#f5efe0" font-size="13" font-weight="700">Space Collapses to Zero (∅)</text>
-            <text x="180" y="164" text-anchor="middle" fill="#b2a691" font-size="11">1 Reality (Sat) + 0 Appearance (Mithyā) = 1</text>
+            <rect x="14" y="122" width="332" height="54" rx="8" fill="rgba(200,109,68,0.1)" stroke="#a63d20" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="180" y="146" text-anchor="middle" fill="#211509" font-size="13" font-weight="700">Space Collapses to Zero (∅)</text>
+            <text x="180" y="164" text-anchor="middle" fill="#6b533b" font-size="11">1 Reality (Sat) + 0 Appearance (Mithyā) = 1</text>
           </svg>
         </div>
         <div>
@@ -346,17 +346,17 @@ window.PANCHADASHI_DECK = [
       <div class="slide-split">
         <div class="svg-stage-box" style="align-items:center;">
           <svg viewBox="0 0 340 250" width="100%" style="max-height:260px;">
-            <ellipse cx="170" cy="125" rx="158" ry="112" fill="none" stroke="#797062" stroke-width="1.5" stroke-dasharray="4,3"/>
-            <text x="170" y="29" text-anchor="middle" fill="#a99f8d" font-size="9.5">1. Annamaya (Body / Food)</text>
-            <ellipse cx="170" cy="125" rx="130" ry="88" fill="none" stroke="#947c5d" stroke-width="1.5" stroke-dasharray="4,3"/>
-            <text x="170" y="52" text-anchor="middle" fill="#b2a691" font-size="9.5">2. Prāṇamaya (Breath / Fuel)</text>
-            <ellipse cx="170" cy="125" rx="102" ry="66" fill="none" stroke="#c86d44" stroke-width="1.6"/>
-            <text x="170" y="75" text-anchor="middle" fill="#c86d44" font-size="9.5">3. Manomaya (Moods / Craving)</text>
-            <ellipse cx="170" cy="125" rx="76" ry="46" fill="none" stroke="#d49b38" stroke-width="1.6"/>
-            <text x="170" y="96" text-anchor="middle" fill="#d49b38" font-size="9.5">4. Vijñānamaya + 5. Ānandamaya</text>
-            <circle cx="170" cy="134" r="24" fill="rgba(79,157,140,0.22)" stroke="#4f9d8c" stroke-width="2.4"/>
-            <text x="170" y="132" text-anchor="middle" fill="#f5efe0" font-size="10.5" font-weight="700">WITNESS</text>
-            <text x="170" y="145" text-anchor="middle" fill="#4f9d8c" font-size="8.5">Aparokṣa</text>
+            <ellipse cx="170" cy="125" rx="158" ry="112" fill="none" stroke="#7a5e42" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="170" y="29" text-anchor="middle" fill="#6b533b" font-size="9.5">1. Annamaya (Body / Food)</text>
+            <ellipse cx="170" cy="125" rx="130" ry="88" fill="none" stroke="#7a5e42" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="170" y="52" text-anchor="middle" fill="#6b533b" font-size="9.5">2. Prāṇamaya (Breath / Fuel)</text>
+            <ellipse cx="170" cy="125" rx="102" ry="66" fill="none" stroke="#a63d20" stroke-width="1.6"/>
+            <text x="170" y="75" text-anchor="middle" fill="#a63d20" font-size="9.5">3. Manomaya (Moods / Craving)</text>
+            <ellipse cx="170" cy="125" rx="76" ry="46" fill="none" stroke="#9e540c" stroke-width="1.6"/>
+            <text x="170" y="96" text-anchor="middle" fill="#9e540c" font-size="9.5">4. Vijñānamaya + 5. Ānandamaya</text>
+            <circle cx="170" cy="134" r="24" fill="rgba(79,157,140,0.22)" stroke="#236b5e" stroke-width="2.4"/>
+            <text x="170" y="132" text-anchor="middle" fill="#211509" font-size="10.5" font-weight="700">WITNESS</text>
+            <text x="170" y="145" text-anchor="middle" fill="#236b5e" font-size="8.5">Aparokṣa</text>
           </svg>
         </div>
         <div>
@@ -398,24 +398,24 @@ window.PANCHADASHI_DECK = [
         <div class="svg-stage-box">
           <svg viewBox="0 0 360 220" width="100%">
             <!-- Central Neutral Gem -->
-            <polygon points="180,26 206,54 180,82 154,54" fill="rgba(232,222,200,0.22)" stroke="#e8dec8" stroke-width="2"/>
-            <text x="180" y="18" text-anchor="middle" fill="#a99f8d" font-size="10.5" font-weight="700">1 NEUTRAL OBJECT (v. 4.21)</text>
+            <polygon points="180,26 206,54 180,82 154,54" fill="rgba(110,74,34,0.14)" stroke="#3b2b1a" stroke-width="2"/>
+            <text x="180" y="18" text-anchor="middle" fill="#6b533b" font-size="10.5" font-weight="700">1 NEUTRAL OBJECT (v. 4.21)</text>
             <!-- 3 Rays -->
-            <line x1="160" y1="74" x2="70" y2="145" stroke="#4f9d8c" stroke-width="2"/>
-            <line x1="180" y1="84" x2="180" y2="145" stroke="#c86d44" stroke-width="2"/>
-            <line x1="200" y1="74" x2="290" y2="145" stroke="#d49b38" stroke-width="2"/>
+            <line x1="160" y1="74" x2="70" y2="145" stroke="#236b5e" stroke-width="2"/>
+            <line x1="180" y1="84" x2="180" y2="145" stroke="#a63d20" stroke-width="2"/>
+            <line x1="200" y1="74" x2="290" y2="145" stroke="#9e540c" stroke-width="2"/>
             <!-- 3 Observers -->
-            <rect x="20" y="148" width="98" height="52" rx="7" fill="rgba(79,157,140,0.14)" stroke="#4f9d8c"/>
-            <text x="69" y="170" text-anchor="middle" fill="#4f9d8c" font-size="11" font-weight="700">Winner</text>
-            <text x="69" y="187" text-anchor="middle" fill="#f5efe0" font-size="10">"Joy!" (Priya)</text>
+            <rect x="20" y="148" width="98" height="52" rx="7" fill="rgba(79,157,140,0.14)" stroke="#236b5e"/>
+            <text x="69" y="170" text-anchor="middle" fill="#236b5e" font-size="11" font-weight="700">Winner</text>
+            <text x="69" y="187" text-anchor="middle" fill="#211509" font-size="10">"Joy!" (Priya)</text>
 
-            <rect x="131" y="148" width="98" height="52" rx="7" fill="rgba(200,109,68,0.14)" stroke="#c86d44"/>
-            <text x="180" y="170" text-anchor="middle" fill="#c86d44" font-size="11" font-weight="700">Rival</text>
-            <text x="180" y="187" text-anchor="middle" fill="#f5efe0" font-size="10">"Rage!" (Apriya)</text>
+            <rect x="131" y="148" width="98" height="52" rx="7" fill="rgba(200,109,68,0.14)" stroke="#a63d20"/>
+            <text x="180" y="170" text-anchor="middle" fill="#a63d20" font-size="11" font-weight="700">Rival</text>
+            <text x="180" y="187" text-anchor="middle" fill="#211509" font-size="10">"Rage!" (Apriya)</text>
 
-            <rect x="242" y="148" width="98" height="52" rx="7" fill="rgba(212,155,56,0.14)" stroke="#d49b38"/>
-            <text x="291" y="170" text-anchor="middle" fill="#d49b38" font-size="11" font-weight="700">Witness</text>
-            <text x="291" y="187" text-anchor="middle" fill="#f5efe0" font-size="10">Calm (Upekṣya)</text>
+            <rect x="242" y="148" width="98" height="52" rx="7" fill="rgba(212,155,56,0.14)" stroke="#9e540c"/>
+            <text x="291" y="170" text-anchor="middle" fill="#9e540c" font-size="11" font-weight="700">Witness</text>
+            <text x="291" y="187" text-anchor="middle" fill="#211509" font-size="10">Calm (Upekṣya)</text>
           </svg>
         </div>
       </div>
@@ -440,11 +440,11 @@ window.PANCHADASHI_DECK = [
           <div class="art-caption">Mṛṇmaya (Physical Clay Pot) vs. Dhīmaya (Internal Thought Pot, vv. 4.31–4.37).</div>
         </div>
         <div>
-          <div class="doc-card" style="margin-bottom:0.7rem; border-left:3px solid #c86d44;">
+          <div class="doc-card" style="margin-bottom:0.7rem; border-left:3px solid #a63d20;">
             <h4>Case A · False Rumor of Loss</h4>
             <p>External fact: Safe. Mental belief: "Lost." → <strong>Extreme Grief.</strong></p>
           </div>
-          <div class="doc-card" style="margin-bottom:0.75rem; border-left:3px solid #4f9d8c;">
+          <div class="doc-card" style="margin-bottom:0.75rem; border-left:3px solid #236b5e;">
             <h4>Case B · Real Loss, No News Yet</h4>
             <p>External fact: Loss occurred. Mental belief: "Safe." → <strong>Calm Cheer.</strong></p>
           </div>
@@ -472,18 +472,18 @@ window.PANCHADASHI_DECK = [
       <div class="slide-split">
         <div class="svg-stage-box">
           <svg viewBox="0 0 360 225" width="100%">
-            <text x="12" y="20" fill="#c86d44" font-size="10.5" font-weight="700" letter-spacing="1.2">MANDA → TEEVRA ESCALATION (vv. 4.60.1–2)</text>
+            <text x="12" y="20" fill="#a63d20" font-size="10.5" font-weight="700" letter-spacing="1.2">MANDA → TEEVRA ESCALATION (vv. 4.60.1–2)</text>
             <!-- Stairs -->
-            <polyline points="24,52 95,52 95,88 166,88 166,124 237,124 237,160 325,160" fill="none" stroke="#a99f8d" stroke-width="2"/>
-            <circle cx="58" cy="40" r="10" fill="#d49b38"/>
-            <circle cx="130" cy="76" r="11" fill="#d49b38" opacity="0.9"/>
-            <circle cx="201" cy="112" r="12" fill="#c86d44"/>
-            <circle cx="278" cy="144" r="15" fill="#c86d44"/>
-            <text x="58" y="68" text-anchor="middle" fill="#b2a691" font-size="9.5">1. Brooding</text>
-            <text x="130" y="104" text-anchor="middle" fill="#b2a691" font-size="9.5">2. Craving</text>
-            <text x="201" y="140" text-anchor="middle" fill="#f5efe0" font-size="9.5">3. Rage</text>
-            <text x="282" y="178" text-anchor="middle" fill="#c86d44" font-size="10.5" font-weight="700">4. Collapse</text>
-            <text x="180" y="206" text-anchor="middle" fill="#a99f8d" font-size="10.5">Simple breath-holding stops thought only "while holding your nose" (v. 4.38).</text>
+            <polyline points="24,52 95,52 95,88 166,88 166,124 237,124 237,160 325,160" fill="none" stroke="#6b533b" stroke-width="2"/>
+            <circle cx="58" cy="40" r="10" fill="#9e540c"/>
+            <circle cx="130" cy="76" r="11" fill="#9e540c" opacity="0.9"/>
+            <circle cx="201" cy="112" r="12" fill="#a63d20"/>
+            <circle cx="278" cy="144" r="15" fill="#a63d20"/>
+            <text x="58" y="68" text-anchor="middle" fill="#6b533b" font-size="9.5">1. Brooding</text>
+            <text x="130" y="104" text-anchor="middle" fill="#6b533b" font-size="9.5">2. Craving</text>
+            <text x="201" y="140" text-anchor="middle" fill="#211509" font-size="9.5">3. Rage</text>
+            <text x="282" y="178" text-anchor="middle" fill="#a63d20" font-size="10.5" font-weight="700">4. Collapse</text>
+            <text x="180" y="206" text-anchor="middle" fill="#6b533b" font-size="10.5">Simple breath-holding stops thought only "while holding your nose" (v. 4.38).</text>
           </svg>
         </div>
         <div>
@@ -554,19 +554,19 @@ window.PANCHADASHI_DECK = [
         </div>
         <div class="svg-stage-box" style="align-items:center;">
           <svg viewBox="0 0 320 195" width="100%">
-            <text x="12" y="20" fill="#c86d44" font-size="10.5" font-weight="700" letter-spacing="1.2">COASTING CEILING FAN (vv. 2.104 / 6.53)</text>
+            <text x="12" y="20" fill="#a63d20" font-size="10.5" font-weight="700" letter-spacing="1.2">COASTING CEILING FAN (vv. 2.104 / 6.53)</text>
             <!-- Switch Off -->
-            <rect x="20" y="42" width="88" height="44" rx="6" fill="rgba(200,109,68,0.12)" stroke="#c86d44"/>
-            <text x="64" y="61" text-anchor="middle" fill="#f5efe0" font-size="11" font-weight="700">SWITCH OFF</text>
-            <text x="64" y="77" text-anchor="middle" fill="#b2a691" font-size="9.5">Delusion ends</text>
+            <rect x="20" y="42" width="88" height="44" rx="6" fill="rgba(200,109,68,0.12)" stroke="#a63d20"/>
+            <text x="64" y="61" text-anchor="middle" fill="#211509" font-size="11" font-weight="700">SWITCH OFF</text>
+            <text x="64" y="77" text-anchor="middle" fill="#6b533b" font-size="9.5">Delusion ends</text>
             <!-- Fan Blades -->
-            <circle cx="220" cy="95" r="10" fill="#d49b38"/>
-            <ellipse cx="220" cy="62" rx="10" ry="24" fill="rgba(212,155,56,0.28)" stroke="#d49b38"/>
-            <ellipse cx="249" cy="112" rx="22" ry="10" transform="rotate(-25 249 112)" fill="rgba(212,155,56,0.28)" stroke="#d49b38"/>
-            <ellipse cx="191" cy="112" rx="22" ry="10" transform="rotate(25 191 112)" fill="rgba(212,155,56,0.28)" stroke="#d49b38"/>
-            <path d="M 174 52 A 58 58 0 0 1 266 52" fill="none" stroke="#4f9d8c" stroke-width="2" stroke-dasharray="4,3"/>
-            <text x="160" y="164" text-anchor="middle" fill="#4f9d8c" font-size="11" font-weight="700">Prārabdha Momentum (प्रारब्ध)</text>
-            <text x="160" y="182" text-anchor="middle" fill="#a99f8d" font-size="10">Body-mind coasts smoothly without ego-clinging.</text>
+            <circle cx="220" cy="95" r="10" fill="#9e540c"/>
+            <ellipse cx="220" cy="62" rx="10" ry="24" fill="rgba(212,155,56,0.28)" stroke="#9e540c"/>
+            <ellipse cx="249" cy="112" rx="22" ry="10" transform="rotate(-25 249 112)" fill="rgba(212,155,56,0.28)" stroke="#9e540c"/>
+            <ellipse cx="191" cy="112" rx="22" ry="10" transform="rotate(25 191 112)" fill="rgba(212,155,56,0.28)" stroke="#9e540c"/>
+            <path d="M 174 52 A 58 58 0 0 1 266 52" fill="none" stroke="#236b5e" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="160" y="164" text-anchor="middle" fill="#236b5e" font-size="11" font-weight="700">Prārabdha Momentum (प्रारब्ध)</text>
+            <text x="160" y="182" text-anchor="middle" fill="#6b533b" font-size="10">Body-mind coasts smoothly without ego-clinging.</text>
           </svg>
         </div>
       </div>
@@ -588,19 +588,19 @@ window.PANCHADASHI_DECK = [
       <div class="slide-split">
         <div class="svg-stage-box" style="padding:0.95rem;">
           <svg viewBox="0 0 360 215" width="100%">
-            <text x="14" y="20" fill="#4f9d8c" font-size="10.5" font-weight="700" letter-spacing="1.2">OUTER LIMIT (UPĀDHI) vs. INNER STAIN (VIŚEṢAṆA)</text>
+            <text x="14" y="20" fill="#236b5e" font-size="10.5" font-weight="700" letter-spacing="1.2">OUTER LIMIT (UPĀDHI) vs. INNER STAIN (VIŚEṢAṆA)</text>
             <!-- Pot Space -->
-            <path d="M 46 65 L 40 135 Q 78 152 116 135 L 110 65" fill="rgba(79,157,140,0.12)" stroke="#d49b38" stroke-width="2"/>
-            <text x="78" y="106" text-anchor="middle" fill="#4f9d8c" font-size="11" font-weight="700">Space Inside</text>
-            <text x="78" y="122" text-anchor="middle" fill="#a99f8d" font-size="9.5">(Unstained!)</text>
-            <text x="78" y="172" text-anchor="middle" fill="#f5efe0" font-size="11" font-weight="700">Upādhi (उपाधि)</text>
-            <text x="78" y="188" text-anchor="middle" fill="#a99f8d" font-size="9.5">Body limits Sākṣī</text>
+            <path d="M 46 65 L 40 135 Q 78 152 116 135 L 110 65" fill="rgba(79,157,140,0.12)" stroke="#9e540c" stroke-width="2"/>
+            <text x="78" y="106" text-anchor="middle" fill="#236b5e" font-size="11" font-weight="700">Space Inside</text>
+            <text x="78" y="122" text-anchor="middle" fill="#6b533b" font-size="9.5">(Unstained!)</text>
+            <text x="78" y="172" text-anchor="middle" fill="#211509" font-size="11" font-weight="700">Upādhi (उपाधि)</text>
+            <text x="78" y="188" text-anchor="middle" fill="#6b533b" font-size="9.5">Body limits Sākṣī</text>
             <!-- Dyed Cloth -->
-            <rect x="208" y="65" width="98" height="76" rx="4" fill="rgba(200,109,68,0.42)" stroke="#c86d44" stroke-width="2"/>
-            <text x="257" y="106" text-anchor="middle" fill="#f5efe0" font-size="11" font-weight="700">Dyed Red</text>
-            <text x="257" y="122" text-anchor="middle" fill="#f5efe0" font-size="9.5">(Stained fibers)</text>
-            <text x="257" y="172" text-anchor="middle" fill="#f5efe0" font-size="11" font-weight="700">Viśeṣaṇa (विशेषण)</text>
-            <text x="257" y="188" text-anchor="middle" fill="#a99f8d" font-size="9.5">Ego fused w/ pain</text>
+            <rect x="208" y="65" width="98" height="76" rx="4" fill="rgba(166,61,32,0.18)" stroke="#a63d20" stroke-width="2"/>
+            <text x="257" y="106" text-anchor="middle" fill="#211509" font-size="11" font-weight="700">Dyed Red</text>
+            <text x="257" y="122" text-anchor="middle" fill="#211509" font-size="9.5">(Stained fibers)</text>
+            <text x="257" y="172" text-anchor="middle" fill="#211509" font-size="11" font-weight="700">Viśeṣaṇa (विशेषण)</text>
+            <text x="257" y="188" text-anchor="middle" fill="#6b533b" font-size="9.5">Ego fused w/ pain</text>
           </svg>
         </div>
         <div>
@@ -644,15 +644,15 @@ window.PANCHADASHI_DECK = [
     narration: "Notice how Panchadashi links inner clarity to public ethics. Book One classifies conversations into three types still recognizable in any newsroom or comment section: Vaada, collaborative truth-seeking where both minds stay open; Jalpa, competitive debate fought merely to defeat a rival; and Vithanda, bad-faith trolling with no positive position of its own. Meanwhile, Book Four cites Saptaanna—the 'sevenfold food'—reminding us every meal and achievement distributes across humanity, ecosystems, and animal life. Far from solitary selfishness, clarity dismantles the myth of the isolated 'self-made' ego.",
     renderBody: () => `
       <div class="card-grid-3" style="margin-bottom:0.85rem;">
-        <div class="doc-card" style="border-top:3px solid #4f9d8c;">
+        <div class="doc-card" style="border-top:3px solid #236b5e;">
           <h4>1. Vāda (वाद · Truth-Seeking)</h4>
           <p><strong>Goal:</strong> Find what is true together.<br/>Both speakers stay open to revision (Sattwic dialogue).</p>
         </div>
-        <div class="doc-card" style="border-top:3px solid #d49b38;">
+        <div class="doc-card" style="border-top:3px solid #9e540c;">
           <h4>2. Jalpa (जल्प · Victory Debate)</h4>
           <p><strong>Goal:</strong> Win for one's camp.<br/>Pre-decided tribes arguing for status (Rajasic ego).</p>
         </div>
-        <div class="doc-card" style="border-top:3px solid #c86d44;">
+        <div class="doc-card" style="border-top:3px solid #a63d20;">
           <h4>3. Vitaṇḍā (वितण्डा · Pure Attack)</h4>
           <p><strong>Goal:</strong> Tear down with zero thesis.<br/>Ancient name for bad-faith trolling (Tamasic attack).</p>
         </div>
@@ -691,7 +691,7 @@ window.PANCHADASHI_DECK = [
         <div class="doc-card" style="display:flex; flex-direction:column; justify-content:center; gap:0.65rem; padding:1.1rem;">
           <h4 style="color:var(--gold-glow);">Ten Travelers Flow</h4>
           <p style="font-size:0.88rem; margin:0;">1–9 Friends Counted · Counter Forgot Self (#10)</p>
-          <p style="font-size:0.86rem; margin:0; color:var(--sage);">→ Indirect Trust (परोक्ष): "He didn't drown!"</p>
+          <p style="font-size:0.86rem; margin:0; color:var(--pillar-ananda);">→ Indirect Trust (परोक्ष): "He didn't drown!"</p>
           <p style="font-size:0.9rem; margin:0; color:var(--cream-bright); font-weight:700;">→ Direct Seeing (अपरोक्ष): "Wait—I am #10!"</p>
         </div>
       </div>
@@ -711,15 +711,15 @@ window.PANCHADASHI_DECK = [
     narration: "Chapter 10, Nataka Deepa, is tiny—just twenty-one to twenty-six verses—yet gives one of meditation's easiest everyday pictures. Picture a crowded theater hall: sitting in the front seat is your ego, the worried Patron demanding prestige; center-stage is the spinning Dancer of fast-changing moods and intellect; keeping rhythm around them are the musicians of senses and outer events. Hanging quietly above all of them is one bright Stage Lamp—witnessing Awareness, Sakshi. It illuminates comedy, tragedy, and even the quiet empty stage during deep sleep equally, without ever getting bruised when characters shout.",
     renderBody: () => `
       <div class="card-grid-3" style="margin-bottom:0.85rem;">
-        <div class="doc-card" style="border-top:3px solid #d49b38;">
+        <div class="doc-card" style="border-top:3px solid #9e540c;">
           <h4>Patron · Ego (अहङ्कार)</h4>
           <p>Front-row sponsor fretting over praise, insults, and reputation.</p>
         </div>
-        <div class="doc-card" style="border-top:3px solid #c86d44;">
+        <div class="doc-card" style="border-top:3px solid #a63d20;">
           <h4>Dancer · Intellect (मति)</h4>
           <p>Fast-spinning thoughts, worries, and changing emotions center stage.</p>
         </div>
-        <div class="doc-card" style="border-top:3px solid #4f9d8c;">
+        <div class="doc-card" style="border-top:3px solid #236b5e;">
           <h4>Stage Lamp · Witness (साक्षी)</h4>
           <p>Overhead light shining calmly on the busy show AND the empty hall in sleep (v. 10.12).</p>
         </div>
@@ -744,11 +744,11 @@ window.PANCHADASHI_DECK = [
     narration: "How does the Panchadashi close its third pillar, Ananda? In Chapter 11, Yogananda, Vidyaranya splits joy into three flavors. First, Brahmananda—worry-free peace built into awareness itself. Second, Vasanananda—the calm rest felt in stillness or deep sleep. And third, Vishayananda—the quick thrill when you finally eat a favorite mango or win a prize. Here is the punchline echoed in Chapter 15: the mango doesn't hold permanent happiness inside it! Rather, getting what you chased silences craving for three calm seconds—long enough for your own still inner pond to mirror built-in peace.",
     renderBody: () => `
       <div class="card-grid-2">
-        <div class="doc-card" style="border-left:3px solid #4f9d8c;">
+        <div class="doc-card" style="border-left:3px solid #236b5e;">
           <h4>1. Brahmānanda &amp; Vāsanānanda</h4>
           <p>Foundational calm (the steady sun) and its peaceful reflection when choppy desire-ripples settle in stillness or deep rest (vv. 11.65, 11.88).</p>
         </div>
-        <div class="doc-card" style="border-left:3px solid #d49b38;">
+        <div class="doc-card" style="border-left:3px solid #9e540c;">
           <h4>2. Viṣayānanda (Treat-Joy · v. 11.11)</h4>
           <p>Getting a wish pauses nagging wanting for 3 seconds—letting your own calm reflect briefly before the next craving starts (Ch. 15 spark).</p>
         </div>
@@ -773,19 +773,19 @@ window.PANCHADASHI_DECK = [
     narration: "How does Panchadashi hold up inside modern psychology and logic? Strikingly well on how the mind works—as long as we stay honest about where lab science stops. Chapter Four's 'Thought Pot' matches Lazarus's appraisal theory: stress depends on how our brain interprets events through old habits. Verse 1.55's quiet absorption maps cleanly onto Csikszentmihalyi's Flow states. And verse 1.50's Four Traps match philosopher F.H. Bradley's famous 1893 endless-chain argument. Here is our boundary: brain science confirms that stepping back from reactive thoughts lowers stress, whereas cosmic oneness remains a philosophical view rather than a physics lab measurement.",
     renderBody: () => `
       <div class="card-grid-2">
-        <div class="doc-card" style="border-left:3px solid #4f9d8c;">
+        <div class="doc-card" style="border-left:3px solid #236b5e;">
           <h4>Mental Framing (<em>Dhīmaya</em> Thought Pot)</h4>
           <p><strong>Panchadashi Ch. 4:</strong> Suffering follows the mind's added story.<br/><strong>Psychology:</strong> Lazarus appraisal theory confirms emotions follow how we judge events.</p>
         </div>
-        <div class="doc-card" style="border-left:3px solid #4f9d8c;">
+        <div class="doc-card" style="border-left:3px solid #236b5e;">
           <h4>Attribute Chain (Verse 1.50 · <em>4 Doṣas</em>)</h4>
           <p><strong>Panchadashi Ch. 1:</strong> Stacking endless properties creates circularity or an infinite chain.<br/><strong>Philosophy:</strong> Matches F.H. Bradley's 1893 argument (<em>Appearance and Reality</em>).</p>
         </div>
-        <div class="doc-card" style="border-left:3px solid #d49b38;">
+        <div class="doc-card" style="border-left:3px solid #9e540c;">
           <h4>Habit Rewiring &amp; Flow (vv. 1.55, 2.72)</h4>
           <p><strong>Panchadashi:</strong> Repetition deepens habits (<em>Vāsanās</em>); quiet focus softens ego separation.<br/><strong>Psychology:</strong> Hebbian habit loops &amp; Csikszentmihalyi's Flow states.</p>
         </div>
-        <div class="doc-card" style="border-left:3px solid #c86d44;">
+        <div class="doc-card" style="border-left:3px solid #a63d20;">
           <h4>Science Boundary Guardrail</h4>
           <p>Psychology validates mental step-back for stress relief; cosmic non-duality (<em>Ātman = Brahman</em>) stays philosophy, not lab physics.</p>
         </div>
@@ -806,7 +806,7 @@ window.PANCHADASHI_DECK = [
     narration: "Any honest study of a 14th-century classic must apply the exact same critical lens inside the text as outside it. Even in Swami Vidyaranya's original Sanskrit verses, real limits show up: placing scripture automatically above independent reason in verse 2.108, calling Buddhist thinkers 'dull-minded' and 'foolish' in verse 2.31, relying on big unverified jumps like an invisible fourth state or soul rebirth rules, assuming 14th-century gender roles and caste duties in verses 4.18 to 4.23 and 6.163, and repeating pre-modern nature lore like 'sweat-born' creatures. Naming these plainly lets us keep what is universal—clear reasoning and freedom from mental clutter—without pretending ancient verses were perfect.",
     renderBody: () => `
       <div class="card-grid-2">
-        <div class="doc-card" style="border-top:3px solid #4f9d8c;">
+        <div class="doc-card" style="border-top:3px solid #236b5e;">
           <h4>Keep · Passes Everyday Logic</h4>
           <ul class="slide-points" style="font-size:0.82rem; margin-top:0.4rem;">
             <li>3-state witnessing test (<em>Anvaya-Vyatireka</em>)</li>
@@ -817,7 +817,7 @@ window.PANCHADASHI_DECK = [
             <li>Truth-seeking <em>Vāda</em> ethics &amp; interdependence</li>
           </ul>
         </div>
-        <div class="doc-card" style="border-top:3px solid #c86d44;">
+        <div class="doc-card" style="border-top:3px solid #a63d20;">
           <h4>Question &amp; Contextualize · Verse Limits</h4>
           <ul class="slide-points" style="font-size:0.82rem; margin-top:0.4rem;">
             <li>Scripture put above open logic (v. 2.108 &amp; v. 6.32)</li>
@@ -844,27 +844,27 @@ window.PANCHADASHI_DECK = [
     narration: "Let's re-climb the entire map in forty-five seconds so it stays with you. Chapters 1–3: witness awareness outlasts sleep, empty space, and five nested sheaths. Chapter 4: stress follows your Thought Pot rather than the physical Clay Pot alone. Chapters 5–6: drop tiny labels like 'This is that Devadatta' and see the white canvas under shifting paint. Chapter 7: tap your own chest—you are the missing Tenth Man. Chapter 10: watch daily drama from the quiet overhead Theatre Stage Lamp. And Chapter 11: even earthly treats work by quieting craving for three seconds so your own still pond mirrors peace.",
     renderBody: () => `
       <div class="card-grid-3">
-        <div class="doc-card" style="border-left:3px solid #d49b38;">
+        <div class="doc-card" style="border-left:3px solid #9e540c;">
           <h4>Chs. 1–3 · Choir &amp; Sheaths</h4>
           <p>Noise hides calm; strip changing layers and attribute loops (v. 1.50).</p>
         </div>
-        <div class="doc-card" style="border-left:3px solid #c86d44;">
+        <div class="doc-card" style="border-left:3px solid #a63d20;">
           <h4>Ch. 4 · Clay vs. Thought Pot</h4>
           <p>Emotional heat tracks mental stories; spot daydreams before rage hits.</p>
         </div>
-        <div class="doc-card" style="border-left:3px solid #c86d44;">
+        <div class="doc-card" style="border-left:3px solid #a63d20;">
           <h4>Chs. 5–6 · Canvas &amp; Sky</h4>
           <p>Drop clashing outer tags (<em>Upādhi</em>); pure white cloth stays unstained.</p>
         </div>
-        <div class="doc-card" style="border-left:3px solid #4f9d8c;">
+        <div class="doc-card" style="border-left:3px solid #236b5e;">
           <h4>Ch. 7 · The Tenth Man</h4>
           <p>Direct seeing (<em>Aparokṣa</em>) ends the missing-self panic in <em>Tṛpti</em>.</p>
         </div>
-        <div class="doc-card" style="border-left:3px solid #4f9d8c;">
+        <div class="doc-card" style="border-left:3px solid #236b5e;">
           <h4>Ch. 10 · Stage Lamp</h4>
           <p>Illuminates patron, dancer, crowd &amp; empty sleep hall calmly (v. 10.12).</p>
         </div>
-        <div class="doc-card" style="border-left:3px solid #4f9d8c;">
+        <div class="doc-card" style="border-left:3px solid #236b5e;">
           <h4>Ch. 11 · Still Pond</h4>
           <p>Treats pause craving briefly—still focus mirrors lasting inner joy.</p>
         </div>
@@ -885,11 +885,11 @@ window.PANCHADASHI_DECK = [
     narration: "Philosophy only changes your life when tested outside a quiet room. So here is a simple five-minute experiment for tomorrow. The next time irritation, worry, or doom-scrolling hits—maybe over a tense email or delay—pause for thirty seconds and ask just two questions from Panchadashi. Question One from Book Four: how much of this stress is in the Clay Pot of actual facts, and how much is extra heat in my Thought Pot story? Question Two from Books One and Three: notice the quiet awareness that just spotted that emotion—did the anger stain the watcher, or merely pass across the screen? Try it once tomorrow.",
     renderBody: () => `
       <div class="card-grid-2">
-        <div class="doc-card" style="border-left:4px solid #c86d44; padding:1.15rem 1.2rem;">
+        <div class="doc-card" style="border-left:4px solid #a63d20; padding:1.15rem 1.2rem;">
           <h4>Question 1 (Book 4 Test)</h4>
           <p style="font-size:0.95rem; line-height:1.55;">When stress hits tomorrow: <em>How much of this is the objective <strong>Clay Pot</strong>—and how much is commentary inside my <strong>Thought Pot</strong>?</em></p>
         </div>
-        <div class="doc-card" style="border-left:4px solid #4f9d8c; padding:1.15rem 1.2rem;">
+        <div class="doc-card" style="border-left:4px solid #236b5e; padding:1.15rem 1.2rem;">
           <h4>Question 2 (Books 1 &amp; 3 Test)</h4>
           <p style="font-size:0.95rem; line-height:1.55;">Shift from "I am furious" to: <em>"Who is quietly noticing this burst of anger passing across awareness?"</em></p>
         </div>
