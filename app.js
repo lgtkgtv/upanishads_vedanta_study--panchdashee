@@ -63,7 +63,7 @@
     debateIdx: 0,
     chModTab: {},
     chVerseOpen: {},
-    ch1WizardStep: 0
+    chWizardStep: {}
   };
 
   function saveState() {
@@ -537,32 +537,180 @@
     return (meta.lenses || []).find(l => l.id === state.lens) || meta.lenses[0];
   }
 
+  const WIZARD_CHROME = {
+    en: {
+      sidebarLabel: "Study Mode",
+      sidebarBtn: "Backup / Reset",
+      sidebarPill: "Guided Story + Sanskrit",
+      modalTitle: "Study Data & Backup",
+      modalSub: "All chapters follow one calm story-first path with diagrams, highlighted takeaways, and authentic Sanskrit verses.",
+      doneBtn: "Done",
+      dashPathBadge: "Guided Sequence",
+      dashPathTitle: "One Calm Story-First Learning Path",
+      dashPathDesc: "Read step-by-step from Chapter 1 onward: each big idea pairs a relatable story and picture with an authentic Sanskrit verse, keeping modern science and critical questions neatly at the end.",
+      guidedBadge: "Guided Story · Step {x} of {n}",
+      hookDot: "The Question",
+      hookTitle: "Step 1 · The Opening Mystery",
+      hookLead: "The Question We Are Solving Together",
+      storyPathPreview: "Stories You'll Step Through Next:",
+      startHere: "Start Here:",
+      storyPrefix: "Story Picture:",
+      walkthrough: "Walking Through the Idea:",
+      keyTakeaway: "Key Takeaway:",
+      versePrefix: "Original Sanskrit",
+      flashcards: "Flashcards:",
+      hintLabel: "Hint:",
+      quickCheck: "Quick Check · Step {x}",
+      finaleDot: "Modern & Try It",
+      finaleTitle: "Step {n} · Modern Context, Fair Critique & Try It Yourself",
+      finaleIntro: "Now that you know the chapter's story, zoom out to see how modern science, psychology, and ethics view it, test open critical questions, and try one practical experiment.",
+      prevBtn: "← Previous Step",
+      nextPrefix: "Next:",
+      stepCounter: "Step {x} of {n} • Use ← / → arrow keys",
+      continueNext: "Complete {cur} & Continue to {next} →",
+      finishFinal: "✓ Complete {cur} & Explore Interactive Labs →",
+      ch1HookLead: "Imagine three different worlds you visit every 24 hours:",
+      ch1HookBody: "During the day you are wide awake — smelling food, checking messages, juggling tasks. At night you might walk through an impossible city in a dream while your bedroom vanishes. An hour later in deep dreamless sleep, both your body and all your thoughts switch off — yet the moment your alarm rings, you rub your eyes and say: \"Ah, I slept peacefully and knew nothing!\"",
+      ch1Clue: "The Big Clue: If everything — bedroom, body, and worried thoughts — switched off in deep sleep, who stayed quietly present noticing that peaceful rest?",
+      ch1Takeaway: "Whatever comes and goes (rooms, moods, dreams) is a passing guest. Let's step through four unforgettable stories to test what stays steady."
+    },
+    hi: {
+      sidebarLabel: "अध्ययन शैली",
+      sidebarBtn: "बैकअप / रीसेट",
+      sidebarPill: "कथा-मार्ग + मूल संस्कृत",
+      modalTitle: "अध्ययन डेटा व बैकअप",
+      modalSub: "सभी अध्याय चित्र, मुख्य सार और मूल संस्कृत श्लोकों के साथ एक ही सरल कथा-मार्ग में चलते हैं।",
+      doneBtn: "बंद करें",
+      dashPathBadge: "क्रमबद्ध मार्ग",
+      dashPathTitle: "एक सरल, केंद्रित कथा-अध्ययन मार्ग",
+      dashPathDesc: "अध्याय 1 से चरण-दर-चरण पढ़ें: हर सिद्धांत पहले सरल कहानी व चित्र से खुलता है, साथ में मूल संस्कृत श्लोक रहता है, और आधुनिक संदर्भ व समीक्षा अध्याय के अंत में आते हैं।",
+      guidedBadge: "कथा-मार्ग · चरण {x} / {n}",
+      hookDot: "मुख्य प्रश्न",
+      hookTitle: "चरण 1 · मुख्य पहेली और प्रश्न",
+      hookLead: "हम मिलकर कौन-सा प्रश्न सुलझा रहे हैं?",
+      storyPathPreview: "आगे आने वाली कहानियाँ व चित्र:",
+      startHere: "यहाँ से शुरू करें:",
+      storyPrefix: "कहानी व चित्र:",
+      walkthrough: "सरल शब्दों में समझ:",
+      keyTakeaway: "मुख्य सार:",
+      versePrefix: "मूल संस्कृत श्लोक",
+      flashcards: "फ़्लैशकार्ड:",
+      hintLabel: "संकेत:",
+      quickCheck: "त्वरित जाँच · चरण {x}",
+      finaleDot: "आधुनिक व प्रयोग",
+      finaleTitle: "चरण {n} · आधुनिक संदर्भ, समीक्षा व प्रयोग",
+      finaleIntro: "अब जब आप इस अध्याय की पूरी कहानी समझ चुके हैं, आइए देखें कि आधुनिक विज्ञान, मनोविज्ञान व नैतिकता इसे कैसे देखते हैं, कहाँ संदेह रखना चाहिए, और आप क्या छोटा प्रयोग कर सकते हैं।",
+      prevBtn: "← पिछला चरण",
+      nextPrefix: "आगे:",
+      stepCounter: "चरण {x} / {n} • ← / → कुंजी से भी आगे-पीछे जाएँ",
+      continueNext: "{cur} पूर्ण करें और {next} पर जाएँ →",
+      finishFinal: "✓ {cur} पूर्ण करें व इंटरैक्टिव लैब्स खोलें →",
+      ch1HookLead: "सोचिए, हर 24 घंटे में आप तीन बिल्कुल अलग दुनियाओं से गुज़रते हैं:",
+      ch1HookBody: "दिन में आप जागते हुए भोजन, काम और संदेशों में व्यस्त रहते हैं। रात को स्वप्न में किसी अनोखे शहर में पहुँच जाते हैं जहाँ आपका कमरा पूरी तरह गायब हो चुका होता है। फिर गहरी निद्रा (सुषुप्ति) में शरीर और सारे विचार भी बंद हो जाते हैं — पर सुबह उठते ही आप कहते हैं: \"अरे, मुझे तो बड़ा चैन मिला और कुछ पता ही नहीं चला!\"",
+      ch1Clue: "बड़ा सुराग: जब कमरा, शरीर और सोचने वाला मन सब बंद थे, तो उस गहरी शांति को किसने महसूस किया?",
+      ch1Takeaway: "जो आता-जाता है (शरीर, मूड, सपने) वह अस्थायी मेहमान है। आइए चार सरल कहानियों से परखें कि भीतर क्या हमेशा स्थिर रहता है।"
+    },
+    mr: {
+      sidebarLabel: "अभ्यास पद्धत",
+      sidebarBtn: "बॅकअप / रीसेट",
+      sidebarPill: "कथा-मार्ग + मूळ संस्कृत",
+      modalTitle: "अभ्यास डेटा आणि बॅकअप",
+      modalSub: "सर्व अध्याय चित्रे, मुख्य सार आणि मूळ संस्कृत श्लोकांसह एकाच सोप्या कथा-मार्गाने चालतात.",
+      doneBtn: "पूर्ण झाले",
+      dashPathBadge: "क्रमबद्ध मार्ग",
+      dashPathTitle: "एकच शांत, गोष्ट-प्रथम अभ्यास मार्ग",
+      dashPathDesc: "अध्याय 1 पासून टप्प्याटप्प्याने वाचा: प्रत्येक मुख्य कल्पना आधी सोप्या गोष्टी व चित्रातून उलगडते, सोबत मूळ संस्कृत श्लोक असतो आणि आधुनिक संदर्भ व चिकित्सा शेवटी येतात.",
+      guidedBadge: "कथा-मार्ग · टप्पा {x} / {n}",
+      hookDot: "मुख्य प्रश्न",
+      hookTitle: "टप्पा 1 · सुरुवातीचे कोडे आणि प्रश्न",
+      hookLead: "आपण एकत्र मिळून कोणता प्रश्न सोडवत आहोत?",
+      storyPathPreview: "पुढे येणाऱ्या गोष्टी आणि चित्रे:",
+      startHere: "इथून सुरुवात करा:",
+      storyPrefix: "गोष्ट आणि चित्र:",
+      walkthrough: "सोप्या शब्दांत विचार:",
+      keyTakeaway: "मुख्य सार:",
+      versePrefix: "मूळ संस्कृत श्लोक",
+      flashcards: "फ्लॅशकार्ड्स:",
+      hintLabel: "इशारा:",
+      quickCheck: "झटपट तपासणी · टप्पा {x}",
+      finaleDot: "आधुनिक व प्रयोग",
+      finaleTitle: "टप्पा {n} · आधुनिक संदर्भ, चिकित्सा व प्रयोग",
+      finaleIntro: "आता तुम्हाला या अध्यायाची संपूर्ण गोष्ट समजली आहे; चला तर मग आधुनिक विज्ञान, मानसशास्त्र आणि नीतिमूल्ये याकडे कसे पाहतात, कुठे प्रश्न विचारायचे आणि आज कोणता छोटा प्रयोग करून पाहायचा ते पाहूया.",
+      prevBtn: "← मागील टप्पा",
+      nextPrefix: "पुढे:",
+      stepCounter: "टप्पा {x} / {n} • ← / → बाणांनीही पुढे-मागे जाता येते",
+      continueNext: "{cur} पूर्ण करा आणि {next} वर जा →",
+      finishFinal: "✓ {cur} पूर्ण करा आणि इंटरअ‍ॅक्टिव्ह लॅब्स उघडा →",
+      ch1HookLead: "कल्पना करा, दर 24 तासांत तुम्ही तीन वेगळ्या जगांतून प्रवास करता:",
+      ch1HookBody: "दिवसा जागेपणी तुम्ही घर, काम आणि मेसेजमध्ये गुंतलेले असता. रात्री स्वप्नात एखाद्या अनोख्या शहरात फिरता, जिथे तुमची खोली पूर्ण गायब झालेली असते. आणि थोड्याच वेळात गाढ झोपेत शरीर आणि सगळे विचारही थांबतात — पण सकाळी उठताच तुम्ही म्हणता: \"वाह, झोप मस्त लागली, काहीही कळले नाही!\"",
+      ch1Clue: "मोठा सुगावा: जर खोली, शरीर आणि विचारही गाढ झोपेत बंद होते, तर ती शांत विश्रांती नक्की कोणी अनुभवली?",
+      ch1Takeaway: "जे येते आणि जाते (शरीर, मूड, स्वप्ने) ते तात्पुरते पाहुणे आहेत. आता चार सोप्या गोष्टींमधून आत कायम काय स्थिर राहते ते तपासूया."
+    }
+  };
+
+  const WIZARD_DOT_LABELS = {
+    ch1: {
+      en: ["Loud Chorus", "Step-Ladder", "Grass & Devadatta", "Football & Cloud"],
+      hi: ["भजन-मण्डली", "सीढ़ी मॉडल", "मुंज और देवदत्त", "फ़ुटबॉल व मेघ"],
+      mr: ["भजन मंडळ", "शिडी मॉडेल", "मुंज व देवदत्त", "फुटबॉल व मेघ"]
+    },
+    ch2: {
+      en: ["15-Day Fast", "Mango Tree", "Empty Space"],
+      hi: ["15-दिन उपवास", "आम का पेड़", "खाली आकाश"],
+      mr: ["15-दिवस उपवास", "आंब्याचे झाड", "मोकळे आकाश"]
+    },
+    ch3: {
+      en: ["Peeled Onion", "Pure Gold", "Father & Grandpa"],
+      hi: ["प्याज़ व शक्कर", "शुद्ध सोना", "पिता व दादा"],
+      mr: ["कांदा व साखर", "शुद्ध सोने", "वडील व आजोबा"]
+    },
+    ch4: {
+      en: ["One Gem", "Clay vs Mind Pot", "Burnt Paper Ego"],
+      hi: ["एक रत्न", "मिट्टी बनाम मन-घड़ा", "जला कागज़"],
+      mr: ["एक रत्न", "माती व विचार-मडके", "जळलेला कागद"]
+    },
+    ch5: {
+      en: ["Jar vs Red Dye", "Ocean & Necklace"],
+      hi: ["घड़ा बनाम रंग", "समुद्र व हार"],
+      mr: ["मडके विरुद्ध रंग", "सागर व हार"]
+    },
+    ch6_1: {
+      en: ["Painted Canvas", "Rope & Arrow", "24fps Movie"],
+      hi: ["चित्रित वस्त्र", "रस्सी व तीर", "सिनेमा पर्दा"],
+      mr: ["चित्रित कापड", "दोरी व बाण", "सिनेमाचा पडदा"]
+    },
+    ch6_2: {
+      en: ["Three Glasses", "Dewdrops & Cloth"],
+      hi: ["तीन चश्मे", "ओस व ताने-बाने"],
+      mr: ["तीन चष्मे", "दवबिंदू व धागे"]
+    }
+  };
+
+  function getWizardChrome(lang) {
+    return WIZARD_CHROME[lang] || WIZARD_CHROME.en;
+  }
+
   function updateShellStrings() {
     const lang = getLang();
     document.documentElement.lang = lang;
     const sh = getUi().shell;
+    const wc = getWizardChrome(lang);
     if (!sh) return;
     const setText = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
     setText("mobileBrandTitle", sh.mobileTitle);
     setText("sidebarBrandSub", sh.brandSub);
     setText("sidebarLangLabel", sh.langLabel);
-    setText("sidebarLensLabel", sh.activeLensLabel);
-    setText("openPersonalizeBtn", sh.customizeBtn);
+    setText("sidebarLensLabel", wc.sidebarLabel);
+    setText("openPersonalizeBtn", wc.sidebarBtn);
     setText("sidebarProgressLabel", sh.progressLabel);
     setText("slidesDeckLabel", sh.slidesDeckLabel);
     setText("exportNotesBtn", sh.exportBtn);
     setText("sidebarFooterNote", sh.footerNote);
-    setText("personalizeTitle", sh.modalTitle);
-    setText("personalizeSub", sh.modalSub);
-    setText("modalStep1Label", sh.modalStep1);
-    setText("modalStep2Label", sh.modalStep2);
-    setText("paceQuickTitle", sh.paceQuickTitle);
-    setText("paceQuickDesc", sh.paceQuickDesc);
-    setText("paceDeepTitle", sh.paceDeepTitle);
-    setText("paceDeepDesc", sh.paceDeepDesc);
+    setText("personalizeTitle", wc.modalTitle);
+    setText("personalizeSub", wc.modalSub);
     setText("importBtn", sh.importBtn);
     setText("resetProgressBtn", sh.resetBtn);
-    setText("savePersonalizeBtn", sh.applyBtn);
+    setText("savePersonalizeBtn", wc.doneBtn);
 
     document.querySelectorAll("#mainNav .nav-item").forEach(btn => {
       const labelEl = btn.querySelector(".nav-label");
@@ -577,6 +725,8 @@
   }
 
   function updateSidebarProgress() {
+    const lang = getLang();
+    const wc = getWizardChrome(lang);
     const doneCount = state.completedChapters.length;
     const total = (DATA.chapters || []).length;
     const pct = total ? Math.round((doneCount / total) * 100) : 0;
@@ -585,7 +735,7 @@
     const badge = document.getElementById("activeLensBadge");
     if (txt) txt.textContent = `${doneCount} / ${total}`;
     if (fill) fill.style.width = `${pct}%`;
-    if (badge) badge.textContent = getLensObj().label;
+    if (badge) badge.textContent = wc.sidebarPill;
 
     document.querySelectorAll(".nav-item").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.view === state.activeView);
@@ -616,8 +766,8 @@
   function renderDashboard() {
     const lang = getLang();
     const dUi = getUi().dashboard;
+    const wc = getWizardChrome(lang);
     const meta = getLocalizedMeta();
-    const lens = getLensObj();
     const recBase = getRecommendedNextChapter();
     const rec = getLocalizedChapter(recBase, lang);
     const totalQuizzes = DATA.quizzes.length;
@@ -627,7 +777,7 @@
 
     return `
       <section class="hero-card">
-        <div class="hero-eyebrow">${escapeHtml(dUi.eyebrowPrefix)} • ${escapeHtml(lens.label)}</div>
+        <div class="hero-eyebrow">${escapeHtml(dUi.eyebrowPrefix)} • ${escapeHtml(wc.sidebarPill)}</div>
         <h2>${escapeHtml(dUi.heroTitle)}</h2>
         <p class="muted">${escapeHtml(dUi.heroDesc)}</p>
         <div class="hero-actions">
@@ -684,9 +834,9 @@
 
       <div class="grid-2">
         <div class="card">
-          <span class="badge indigo">${escapeHtml(lens.badge)}</span>
-          <h3 style="margin-top:0.5rem;">${escapeHtml(dUi.activeFocusPrefix)} ${escapeHtml(lens.label)}</h3>
-          <p class="muted">${escapeHtml(lens.description)}</p>
+          <span class="badge indigo">${escapeHtml(wc.dashPathBadge)}</span>
+          <h3 style="margin-top:0.5rem;">${escapeHtml(wc.dashPathTitle)}</h3>
+          <p class="muted">${escapeHtml(wc.dashPathDesc)}</p>
           <p><strong>${escapeHtml(dUi.recNextLabel)}</strong> ${escapeHtml(rec.number)}: ${escapeHtml(rec.title)} (${escapeHtml(rec.readTimeQuick)})</p>
           <button class="secondary-btn small" data-go-chapter="${rec.id}">${escapeHtml(dUi.openBtnPrefix)} ${escapeHtml(rec.number)} →</button>
         </div>
@@ -898,41 +1048,54 @@
     `;
   }
 
-  function renderCh1GuidedWizard(ch, ui, isDone, noteText) {
-    const step = Math.max(0, Math.min(5, Number(labState.ch1WizardStep) || 0));
+  const CHAPTER_ORDER = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6_1", "ch6_2"];
+
+  function getNextChapterObj(currentId, lang) {
+    const idx = CHAPTER_ORDER.indexOf(currentId);
+    if (idx === -1 || idx + 1 >= CHAPTER_ORDER.length) return null;
+    const nextBase = DATA.chapters.find(c => c.id === CHAPTER_ORDER[idx + 1]);
+    return nextBase ? getLocalizedChapter(nextBase, lang) : null;
+  }
+
+  function renderChapterGuidedWizard(ch, effectiveLang, ui, isDone, noteText) {
+    const wc = getWizardChrome(effectiveLang);
+    const mods = Array.isArray(ch.modules) ? ch.modules : [];
+    const totalSteps = mods.length + 2;
+    const maxStep = totalSteps - 1;
+    const step = Math.max(0, Math.min(maxStep, Number(labState.chWizardStep[ch.id]) || 0));
+    const customDots = (WIZARD_DOT_LABELS[ch.id] && WIZARD_DOT_LABELS[ch.id][effectiveLang]) || [];
     const stepLabels = [
-      "3-State Mystery",
-      "Loud Chorus",
-      "Step-Ladder",
-      "Grass & Devadatta",
-      "Football & Cloud",
-      "Modern & Try It"
-    ];
-    const stepTitles = [
-      "Step 1 · The Mystery: What Stays Awake When Everything Turns Off?",
-      "Step 2 · Why We Feel Restless Inside (The Loud Chorus Story)",
-      "Step 3 · How the World Appears (Two Bulbs & the Step-Ladder)",
-      "Step 4 · Peeling the 5 Coats & Meeting Devadatta at the Airport",
-      "Step 5 · Four Football Traps (v. 1.50) & Rain-Cloud Kindness",
-      "Step 6 · Chapter Wrap-Up: Modern World, Honest Critiques & Try It Yourself"
+      wc.hookDot,
+      ...mods.map((m, i) => customDots[i] || `Story ${i + 1}`),
+      wc.finaleDot
     ];
     const activeModTab = labState.chModTab[ch.id] || "science";
+    const nextCh = getNextChapterObj(ch.id, effectiveLang);
+    const fmt = (str, rep) => {
+      let out = str;
+      Object.entries(rep).forEach(([k, v]) => { out = out.replace(`{${k}}`, v); });
+      return out;
+    };
+
+    let currentStepHeading = wc.hookTitle;
+    if (step >= 1 && step <= mods.length) {
+      currentStepHeading = mods[step - 1].heading;
+    } else if (step === maxStep) {
+      currentStepHeading = fmt(wc.finaleTitle, { n: totalSteps });
+    }
 
     let bodyHtml = "";
     if (step === 0) {
       const tbl = ch.quickSummary && ch.quickSummary.stateTable;
-      bodyHtml = `
+      const hookQuestion = (ch.quickSummary && ch.quickSummary.question) || ch.tldr;
+      const hookBottom = (ch.quickSummary && ch.quickSummary.bottomLine) || "";
+      bodyHtml = ch.id === "ch1" ? `
         <div class="wizard-hook-banner">
-          <strong>Imagine three different worlds you visit every 24 hours:</strong>
-          <p style="margin:0.45rem 0 0;">
-            At 2:00 PM you are wide <strong>awake</strong> — smelling lunch, checking messages, worrying about tasks.
-            At 3:00 AM you might be running through a flying city in a <strong>dream</strong>, while your bedroom disappears completely.
-            An hour later, in <strong>deep dreamless sleep</strong>, both your body and all your thoughts switch off.
-            Yet the moment your alarm rings, you rub your eyes and say: <em>"Wow, I slept peacefully and didn't know a thing!"</em>
-          </p>
+          <strong>${escapeHtml(wc.ch1HookLead)}</strong>
+          <p style="margin:0.45rem 0 0;">${escapeHtml(wc.ch1HookBody)}</p>
         </div>
         <div class="skeptic-q-box">
-          <strong>The Big Clue:</strong> If everything — room, body, and thoughts — turned off during deep sleep, <em>who</em> quietly stayed there noticing how restful and silent it was?
+          <strong>${escapeHtml(wc.ch1Clue)}</strong>
         </div>
         ${tbl ? `
           <div class="table-wrap" style="margin:0.85rem 0;">
@@ -951,60 +1114,83 @@
           </div>
         ` : ""}
         <div class="wizard-takeaway-banner">
-          <strong>Key Takeaway:</strong> Whatever shows up and disappears — rooms, moods, even dreams — is a passing guest. Let's walk through four unforgettable stories from Swami Vidyaranya's 65 Sanskrit verses to test what actually stays steady inside you.
+          <strong>${escapeHtml(wc.keyTakeaway)}</strong> ${escapeHtml(wc.ch1Takeaway)}
         </div>
+      ` : `
+        <div class="wizard-hook-banner">
+          <strong>${escapeHtml(wc.hookLead)}:</strong>
+          <p style="margin:0.4rem 0 0; font-size:1.03rem;"><em>${escapeHtml(hookQuestion)}</em></p>
+        </div>
+        ${ch.tldr ? `
+          <div class="skeptic-q-box">
+            <p style="margin:0;">${escapeHtml(ch.tldr)}</p>
+          </div>
+        ` : ""}
+        <div class="card" style="margin:0.85rem 0; box-shadow:none; background:var(--bg-subtle);">
+          <strong style="font-size:0.93rem;">${escapeHtml(wc.storyPathPreview)}</strong>
+          <ol style="margin:0.45rem 0 0; padding-left:1.25rem; font-size:0.92rem;">
+            ${mods.map(m => `<li style="margin-bottom:0.3rem;">${escapeHtml(m.heading)}</li>`).join("")}
+          </ol>
+        </div>
+        ${hookBottom ? `
+          <div class="wizard-takeaway-banner">
+            <strong>${escapeHtml(wc.keyTakeaway)}</strong> ${escapeHtml(hookBottom)}
+          </div>
+        ` : ""}
       `;
-    } else if (step >= 1 && step <= 4) {
-      const mod = ch.modules[step - 1];
+    } else if (step >= 1 && step <= mods.length) {
+      const mod = mods[step - 1];
       const chkKey = `${ch.id}_${mod.id}`;
       const picked = state.microChecks[chkKey];
       const takeaways = (mod.analogies || []).map(a => a.takeaway).filter(Boolean);
       bodyHtml = `
         <div class="skeptic-q-box">
-          <strong>Start Here:</strong> <em>${escapeHtml(mod.skepticQuestion)}</em>
+          <strong>${escapeHtml(wc.startHere)}</strong> <em>${escapeHtml(mod.skepticQuestion)}</em>
         </div>
 
         <div class="module-visual-panel">
           ${mod.svgKey ? `
             <div class="svg-diagram-wrap">
-              ${renderCh1Diagram(mod.svgKey, "en")}
+              ${renderCh1Diagram(mod.svgKey, effectiveLang)}
             </div>
           ` : ""}
           ${(mod.analogies || []).map(a => `
             ${a.svgKey ? `
               <div class="svg-diagram-wrap">
-                ${renderCh1Diagram(a.svgKey, "en")}
+                ${renderCh1Diagram(a.svgKey, effectiveLang)}
               </div>
             ` : ""}
             <div class="analogy-deep-box">
-              <h4 style="margin:0 0 0.35rem; color:var(--primary); font-size:0.98rem;">Story Picture: ${escapeHtml(a.title)}</h4>
+              <h4 style="margin:0 0 0.35rem; color:var(--primary); font-size:0.98rem;">${escapeHtml(wc.storyPrefix)} ${escapeHtml(a.title)}</h4>
               <p style="margin:0 0 0.55rem; font-size:0.94rem;">${escapeHtml(a.story)}</p>
               <div class="mapping-box">
                 <div class="tiny-muted" style="font-weight:700; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:0.25rem;">${escapeHtml(ui.mappingLabel || "How It Maps:")}</div>
-                <ul style="margin:0; padding-left:1.15rem; font-size:0.9rem;">
-                  ${(a.mapping || []).map(mp => `<li style="margin-bottom:0.22rem;">${escapeHtml(mp)}</li>`).join("")}
-                </ul>
+                ${Array.isArray(a.mapping) ? `
+                  <ul style="margin:0; padding-left:1.15rem; font-size:0.9rem;">
+                    ${a.mapping.map(mp => `<li style="margin-bottom:0.22rem;">${escapeHtml(mp)}</li>`).join("")}
+                  </ul>
+                ` : `<p style="margin:0; font-size:0.9rem;">${escapeHtml(a.mapping || "")}</p>`}
               </div>
             </div>
           `).join("")}
         </div>
 
         <div class="module-logic-deep">
-          <h4 style="margin:0.25rem 0 0.45rem; font-size:0.96rem;">Walking Through the Idea:</h4>
+          <h4 style="margin:0.25rem 0 0.45rem; font-size:0.96rem;">${escapeHtml(wc.walkthrough)}</h4>
           <ul style="margin:0 0 0.75rem; padding-left:1.2rem;">
-            ${(mod.logicPoints || []).map(lp => `<li style="margin-bottom:0.4rem; font-size:0.93rem;">${escapeHtml(lp)}</li>`).join("")}
+            ${(mod.logicPoints || []).map(lp => `<li style="margin-bottom:0.4rem; font-size:0.93rem;">${typeof lp === "string" ? escapeHtml(lp) : `<strong>${escapeHtml(lp.label)}:</strong> ${escapeHtml(lp.text)}`}</li>`).join("")}
           </ul>
         </div>
 
         ${takeaways.length ? `
           <div class="wizard-takeaway-banner">
-            <strong>Key Takeaway:</strong> ${takeaways.map(t => escapeHtml(t)).join(" ")}
+            <strong>${escapeHtml(wc.keyTakeaway)}</strong> ${takeaways.map(t => escapeHtml(t)).join(" ")}
           </div>
         ` : ""}
 
         ${mod.verseHighlight ? `
           <div class="verse-card">
-            <div class="badge primary">Original Sanskrit · ${escapeHtml(mod.verseHighlight.ref)}</div>
+            <div class="badge primary">${escapeHtml(wc.versePrefix)} · ${escapeHtml(mod.verseHighlight.ref)}</div>
             <div class="sanskrit-dev">${escapeHtml(mod.verseHighlight.sanskrit)}</div>
             <div class="translit">${escapeHtml(mod.verseHighlight.translit)}</div>
             <div><strong>${escapeHtml(ui.meaningLabel)}</strong> ${escapeHtml(mod.verseHighlight.meaning)}</div>
@@ -1013,7 +1199,7 @@
 
         ${(mod.keyTerms || []).length ? `
           <div style="margin:0.65rem 0 0.25rem;">
-            <span class="tiny-muted" style="margin-right:0.4rem;">Flashcards:</span>
+            <span class="tiny-muted" style="margin-right:0.4rem;">${escapeHtml(wc.flashcards)}</span>
             ${(mod.keyTerms || []).map(k => `<button class="term-chip" data-term-jump="${escapeHtml(k.search || k)}">${escapeHtml(k.label || k)}</button>`).join("")}
           </div>
         ` : ""}
@@ -1021,7 +1207,7 @@
         ${mod.check ? `
           <div class="module-quiz-box">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.35rem;">
-              <span class="badge indigo">Quick Check · Step ${step + 1}</span>
+              <span class="badge indigo">${escapeHtml(fmt(wc.quickCheck, { x: step + 1 }))}</span>
             </div>
             <h4 style="margin:0.2rem 0 0.5rem; font-size:0.95rem;">${escapeHtml(mod.check.question)}</h4>
             <div class="quiz-options">
@@ -1044,7 +1230,7 @@
       `;
     } else {
       bodyHtml = `
-        <p class="muted" style="margin:0 0 0.9rem;">Now that you know the whole Chapter 1 story, let's zoom out: see how modern science, psychology, and ethics view these ideas, check honest questions a skeptic should ask, and try one 10-second test tomorrow morning.</p>
+        <p class="muted" style="margin:0 0 0.9rem;">${escapeHtml(wc.finaleIntro)}</p>
 
         <div class="card" id="chModSection" style="margin-bottom:1.1rem; box-shadow:none;">
           <h4 style="margin:0 0 0.6rem;">${escapeHtml(ui.modernTitle)}</h4>
@@ -1069,8 +1255,15 @@
           ${ch.experiment ? `
             <div class="card" style="border-left:4px solid var(--teal); box-shadow:none;">
               <span class="badge teal">${escapeHtml(ch.experiment.title)}</span>
-              <p style="margin:0.65rem 0 0.5rem; font-size:0.94rem;">${escapeHtml(ch.experiment.prompt)}</p>
-              <p class="tiny-muted" style="margin:0; font-size:0.86rem; color:var(--text);"><strong>${escapeHtml(ui.takeawayLabel || "Why It Works:")}</strong> ${escapeHtml(ch.experiment.whyItWorks)}</p>
+              ${Array.isArray(ch.experiment.steps) ? `
+                <ol style="margin:0.65rem 0 0; padding-left:1.25rem; font-size:0.93rem;">
+                  ${ch.experiment.steps.map(st => `<li style="margin-bottom:0.35rem;">${escapeHtml(st)}</li>`).join("")}
+                </ol>
+              ` : `
+                <p style="margin:0.65rem 0 0.5rem; font-size:0.94rem;">${escapeHtml(ch.experiment.prompt || "")}</p>
+                ${ch.experiment.hint ? `<p class="tiny-muted" style="margin:0 0 0.45rem; font-size:0.86rem;"><strong>${escapeHtml(wc.hintLabel)}</strong> ${escapeHtml(ch.experiment.hint)}</p>` : ""}
+                <p class="tiny-muted" style="margin:0; font-size:0.86rem; color:var(--text);"><strong>${escapeHtml(ui.takeawayLabel || "Why It Works:")}</strong> ${escapeHtml(ch.experiment.whyItWorks || ch.experiment.reveal || "")}</p>
+              `}
             </div>
           ` : ""}
           <div class="card" style="box-shadow:none;">
@@ -1087,15 +1280,15 @@
     }
 
     return `
-      ${renderChapterTopBars(ch, "en")}
+      ${renderChapterTopBars(ch, effectiveLang)}
 
-      <div class="card wizard-shell" data-lang="en">
+      <div class="card wizard-shell" data-lang="${escapeHtml(effectiveLang)}">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.85rem;">
           <div>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.4rem;">
               <span class="badge primary">${escapeHtml(ch.number)}</span>
               <span class="badge">${escapeHtml(ch.verses)}</span>
-              <span class="badge teal">Guided Story · Step ${step + 1} of 6</span>
+              <span class="badge teal">${escapeHtml(fmt(wc.guidedBadge, { x: step + 1, n: totalSteps }))}</span>
             </div>
             <h2 style="margin-bottom:0.15rem;">${escapeHtml(ch.title)} — <span class="muted" style="font-weight:400;">${escapeHtml(ch.subtitle)}</span></h2>
           </div>
@@ -1104,14 +1297,14 @@
           </button>
         </div>
 
-        <div class="wizard-stepper" role="tablist" aria-label="Chapter 1 Guided Steps">
+        <div class="wizard-stepper" style="--wiz-cols:${totalSteps};" role="tablist" aria-label="${escapeHtml(ch.title)}">
           ${stepLabels.map((lbl, idx) => {
-            const modForStep = idx >= 1 && idx <= 4 ? ch.modules[idx - 1] : null;
+            const modForStep = idx >= 1 && idx <= mods.length ? mods[idx - 1] : null;
             const modSolved = modForStep && modForStep.check && state.microChecks[`${ch.id}_${modForStep.id}`] === modForStep.check.correctIndex;
-            const cls = `wizard-step-dot ${idx === step ? "active" : ""} ${(modSolved || (idx === 5 && isDone)) ? "done" : ""}`;
+            const cls = `wizard-step-dot ${idx === step ? "active" : ""} ${(modSolved || (idx === maxStep && isDone)) ? "done" : ""}`;
             return `
               <button class="${cls}" data-wiz-step="${idx}" aria-selected="${idx === step ? "true" : "false"}">
-                <span class="wizard-dot-num">${(modSolved || (idx === 5 && isDone)) ? "✓" : idx + 1}</span>
+                <span class="wizard-dot-num">${(modSolved || (idx === maxStep && isDone)) ? "✓" : idx + 1}</span>
                 <span>${escapeHtml(lbl)}</span>
               </button>
             `;
@@ -1119,16 +1312,18 @@
         </div>
 
         <div class="wizard-step-stage">
-          <h3 style="margin:0 0 0.75rem; font-size:1.18rem;">${escapeHtml(stepTitles[step])}</h3>
+          <h3 style="margin:0 0 0.75rem; font-size:1.18rem;">${escapeHtml(currentStepHeading)}</h3>
           ${bodyHtml}
         </div>
 
         <div class="wizard-footer-nav">
-          <button id="wizPrevBtn" class="secondary-btn" ${step === 0 ? "disabled style=\"opacity:0.45; cursor:not-allowed;\"" : ""}>← Previous Step</button>
-          <span class="tiny-muted">Step ${step + 1} of 6 • Use ← / → arrow keys</span>
-          ${step < 5
-            ? `<button id="wizNextBtn" class="primary-btn">Next: ${escapeHtml(stepLabels[step + 1])} →</button>`
-            : `<button id="wizNextChapterBtn" class="primary-btn">Complete Ch. 1 & Continue to Chapter 2 →</button>`}
+          <button id="wizPrevBtn" class="secondary-btn" ${step === 0 ? "disabled style=\"opacity:0.45; cursor:not-allowed;\"" : ""}>${escapeHtml(wc.prevBtn)}</button>
+          <span class="tiny-muted">${escapeHtml(fmt(wc.stepCounter, { x: step + 1, n: totalSteps }))}</span>
+          ${step < maxStep
+            ? `<button id="wizNextBtn" class="primary-btn">${escapeHtml(wc.nextPrefix)} ${escapeHtml(stepLabels[step + 1])} →</button>`
+            : nextCh
+              ? `<button id="wizNextChapterBtn" data-next-ch="${escapeHtml(nextCh.id)}" class="primary-btn">${escapeHtml(fmt(wc.continueNext, { cur: ch.number, next: nextCh.number }))}</button>`
+              : `<button id="wizNextChapterBtn" data-next-ch="__labs__" class="primary-btn">${escapeHtml(fmt(wc.finishFinal, { cur: ch.number }))}</button>`}
         </div>
       </div>
     `;
@@ -1145,8 +1340,8 @@
     const localizedLensLabel = (ui.lensNames && ui.lensNames[lens.id]) || lens.label;
     const noteText = state.notes[ch.id] || "";
 
-    if (ch.id === "ch1" && effectiveLang === "en" && Array.isArray(ch.modules) && ch.modules.length >= 4) {
-      return renderCh1GuidedWizard(ch, ui, isDone, noteText);
+    if (Array.isArray(ch.modules) && ch.modules.length > 0) {
+      return renderChapterGuidedWizard(ch, effectiveLang, ui, isDone, noteText);
     }
 
     let lensSnippet = (ch.modernContext && ch.modernContext.science) || "";
@@ -2064,19 +2259,6 @@
   // ==================== MODAL & GLOBAL EVENTS ====================
   function renderPersonalizeModal() {
     updateShellStrings();
-    const meta = getLocalizedMeta();
-    const lensBox = document.getElementById("lensChoices");
-    if (lensBox) {
-      lensBox.innerHTML = meta.lenses.map(l => `
-        <button class="choice-chip ${state.lens === l.id ? "selected" : ""}" data-modal-lens="${l.id}">
-          <strong>${escapeHtml(l.label)}</strong>
-          <span>${escapeHtml(l.badge)}</span>
-        </button>
-      `).join("");
-    }
-    document.querySelectorAll("#paceChoices .choice-chip").forEach(btn => {
-      btn.classList.toggle("selected", btn.dataset.pace === state.pace);
-    });
   }
 
   function openPersonalizeModal() {
@@ -2258,8 +2440,14 @@
       });
     });
 
+    const getActiveMaxWizStep = () => {
+      const ch = DATA.chapters.find(c => c.id === state.activeChapterId);
+      return ch && Array.isArray(ch.modules) ? ch.modules.length + 1 : 0;
+    };
+
     const setWizardStep = (nextStep) => {
-      labState.ch1WizardStep = Math.max(0, Math.min(5, nextStep));
+      const max = getActiveMaxWizStep();
+      labState.chWizardStep[state.activeChapterId] = Math.max(0, Math.min(max, nextStep));
       render();
       const wiz = document.querySelector(".wizard-shell");
       if (wiz) wiz.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2270,20 +2458,29 @@
     });
 
     document.getElementById("wizPrevBtn")?.addEventListener("click", () => {
-      setWizardStep((labState.ch1WizardStep || 0) - 1);
+      setWizardStep((labState.chWizardStep[state.activeChapterId] || 0) - 1);
     });
 
     document.getElementById("wizNextBtn")?.addEventListener("click", () => {
-      setWizardStep((labState.ch1WizardStep || 0) + 1);
+      setWizardStep((labState.chWizardStep[state.activeChapterId] || 0) + 1);
     });
 
-    document.getElementById("wizNextChapterBtn")?.addEventListener("click", () => {
-      if (!state.completedChapters.includes("ch1")) {
-        state.completedChapters.push("ch1");
-      }
-      saveState();
-      navigateTo("chapters", "ch2");
-    });
+    const nextChBtn = document.getElementById("wizNextChapterBtn");
+    if (nextChBtn) {
+      nextChBtn.addEventListener("click", () => {
+        if (!state.completedChapters.includes(state.activeChapterId)) {
+          state.completedChapters.push(state.activeChapterId);
+        }
+        saveState();
+        const target = nextChBtn.dataset.nextCh;
+        if (target === "__labs__") {
+          navigateTo("labs");
+        } else if (target) {
+          labState.chWizardStep[target] = 0;
+          navigateTo("chapters", target);
+        }
+      });
+    }
 
     const noteArea = document.getElementById("chapterNoteArea");
     if (noteArea) {
@@ -2587,22 +2784,8 @@
       render();
     });
 
-    document.getElementById("personalizeModal")?.addEventListener("click", e => {
-      const lensBtn = e.target.closest("[data-modal-lens]");
-      if (lensBtn) {
-        state.lens = lensBtn.dataset.modalLens;
-        saveState();
-        renderPersonalizeModal();
-      }
-      const paceBtn = e.target.closest("[data-pace]");
-      if (paceBtn) {
-        state.pace = paceBtn.dataset.pace;
-        saveState();
-        renderPersonalizeModal();
-      }
-    });
-
     document.getElementById("exportNotesBtn")?.addEventListener("click", exportStudyBackup);
+    document.getElementById("exportModalBtn")?.addEventListener("click", exportStudyBackup);
 
     const importBtn = document.getElementById("importBtn");
     const importInput = document.getElementById("importFileInput");
@@ -2639,15 +2822,19 @@
     });
 
     document.addEventListener("keydown", e => {
-      if (state.activeView !== "chapters" || state.activeChapterId !== "ch1" || getEffectiveChapterLang("ch1") !== "en") return;
+      if (state.activeView !== "chapters") return;
+      const ch = DATA.chapters.find(c => c.id === state.activeChapterId);
+      if (!ch || !Array.isArray(ch.modules) || ch.modules.length === 0) return;
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
       if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
-      if (e.key === "ArrowRight" && (labState.ch1WizardStep || 0) < 5) {
-        labState.ch1WizardStep = (labState.ch1WizardStep || 0) + 1;
+      const cur = labState.chWizardStep[ch.id] || 0;
+      const max = ch.modules.length + 1;
+      if (e.key === "ArrowRight" && cur < max) {
+        labState.chWizardStep[ch.id] = cur + 1;
         render();
         document.querySelector(".wizard-shell")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else if (e.key === "ArrowLeft" && (labState.ch1WizardStep || 0) > 0) {
-        labState.ch1WizardStep = (labState.ch1WizardStep || 0) - 1;
+      } else if (e.key === "ArrowLeft" && cur > 0) {
+        labState.chWizardStep[ch.id] = cur - 1;
         render();
         document.querySelector(".wizard-shell")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }

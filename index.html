@@ -52,13 +52,13 @@
         </div>
       </div>
 
-      <!-- Personalized Profile Pill -->
+      <!-- Progress & Study Mode Widget -->
       <div class="profile-widget" id="profileWidget">
         <div class="profile-widget-top">
-          <span class="profile-label" id="sidebarLensLabel">Active Study Lens</span>
-          <button id="openPersonalizeBtn" class="text-link-btn">Customize</button>
+          <span class="profile-label" id="sidebarLensLabel">Guided Study Mode</span>
+          <button id="openPersonalizeBtn" class="text-link-btn">Backup / Reset</button>
         </div>
-        <div id="activeLensBadge" class="active-lens-pill">Quick &amp; Clear Overview</div>
+        <div id="activeLensBadge" class="active-lens-pill">Guided Story + Original Sanskrit</div>
         <div class="progress-wrap">
           <div class="progress-meta">
             <span id="sidebarProgressLabel">Course Progress</span>
@@ -115,42 +115,26 @@
     </main>
   </div>
 
-  <!-- Personalization Modal -->
+  <!-- Backup & Study Data Modal -->
   <div id="personalizeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="personalizeTitle">
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h2 id="personalizeTitle">Personalize Your Study Experience</h2>
-          <p class="muted" id="personalizeSub">Tailor chapter highlights, reading pace, and focus areas. Saved automatically in your browser.</p>
+          <h2 id="personalizeTitle">Study Data &amp; Backup</h2>
+          <p class="muted" id="personalizeSub">All chapters follow one guided storytelling path with visuals and original Sanskrit verses. Your notes and quiz scores save locally in this browser.</p>
         </div>
         <button id="closePersonalizeBtn" class="icon-btn" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
-        <div class="form-group">
-          <label class="group-label" id="modalStep1Label">1. Choose Your Primary Lens</label>
-          <div id="lensChoices" class="choice-grid"></div>
-        </div>
-        <div class="form-group">
-          <label class="group-label" id="modalStep2Label">2. Study Depth &amp; Pace</label>
-          <div id="paceChoices" class="pace-grid">
-            <button class="choice-chip" data-pace="quick">
-              <strong id="paceQuickTitle">Quick Overview</strong>
-              <span id="paceQuickDesc">TL;DR + Key Takeaways + Analogies (~7–10 min/book)</span>
-            </button>
-            <button class="choice-chip" data-pace="deep">
-              <strong id="paceDeepTitle">Deep Scholarly</strong>
-              <span id="paceDeepDesc">Full verse walkthroughs, Sanskrit, Modern Context &amp; Critiques</span>
-            </button>
-          </div>
-        </div>
         <div class="form-group inline-actions">
+          <button id="exportModalBtn" class="secondary-btn small">Export Progress JSON</button>
           <button id="importBtn" class="secondary-btn small">Import Backup JSON</button>
           <input id="importFileInput" type="file" accept="application/json" class="hidden" />
           <button id="resetProgressBtn" class="danger-btn small">Reset All Progress</button>
         </div>
       </div>
       <div class="modal-footer">
-        <button id="savePersonalizeBtn" class="primary-btn">Apply Preferences</button>
+        <button id="savePersonalizeBtn" class="primary-btn">Done</button>
       </div>
     </div>
   </div>

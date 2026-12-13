@@ -1236,7 +1236,7 @@ textarea.notes-area {
 
 .wizard-stepper {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--wiz-cols, 6), minmax(0, 1fr));
   gap: 0.45rem;
   margin: 0.9rem 0 1.1rem;
   padding: 0.6rem;
