@@ -1285,5 +1285,451 @@ window.VEDANTA_DATA.chapters = [
         "Look gently at that urge like one dewdrop catching sunlight—noticing you are the steady sky watching the habit script boot up, so you get to choose rather than obey automatically."
       ]
     }
+  },
+  {
+    id: "ch7",
+    number: "Chapter 7",
+    pdfFile: "Ch. 7 · Tripti Deepa",
+    title: "Tripti Deepa",
+    subtitle: "The Lamp of Contentment & The Forgotten Tenth Man",
+    verses: "298 Sanskrit Verses (7.1–7.298)",
+    readTimeQuick: "7 min",
+    readTimeDeep: "22 min",
+    tldr: "Answers why learning Vedanta in theory doesn't automatically stop emotional worry—mapping 7 step-by-step stages from confusion to unshakeable inner contentment (Tripti तृप्ति) through the famous story of the Ten Travelers.",
+    quickSummary: {
+      question: "Even after I understand these ideas in my head, why do I still get anxious or feel like something is missing?",
+      points: [
+        { label: "1. The Tenth Man Parable (vv. 7.22–7.27)", text: "Ten friends swim across a river, count only nine, and weep until someone points out the counter forgot himself: 'YOU are the tenth!'" },
+        { label: "2. Hearing vs. Direct Seeing (Paroksha vs. Aparoksha)", text: "Believing a wise friend ('the 10th man lives') only brings relief when you personally recognize 'Oh—it's ME!'." },
+        { label: "3. Seven Stages to Fullness (vv. 7.33–7.34)", text: "Tracks three stages that tangle us (not looking, blocking, panic story) and four that free us (hearing, seeing directly, grief ending, deep contentment)." },
+        { label: "4. Unshakeable Contentment (v. 7.1)", text: "Unpacks the Brihadaranyaka Upanishad line: once you see you lack nothing inside, desiring what should you tear yourself apart?" }
+      ],
+      bottomLine: "Bottom Line: Hearing truth second-hand brings hope, but seeing directly that 'I am not the missing thing' dissolves endless chasing into quiet contentment."
+    },
+    lensCues: [
+      { title: "Insight vs. Embodied Relief", text: "Separates indirect intellectual belief (Paroksha परोक्ष) from first-person recognition (Aparoksha अपरोक्ष)." },
+      { title: "Ending the Missing-Piece Panic", text: "Shows how forgetting yourself creates false anxiety—like counting nine friends and mourning a tenth who is standing right there." },
+      { title: "Freedom From Status Hunger", text: "Explores how inner fullness (Tripti तृप्ति) cools toxic envy and endless accumulation." }
+    ],
+    modules: [
+      {
+        id: "m1",
+        title: "The Ten Travelers & Why You Forgot to Count Yourself",
+        verseRange: "Verses 7.22–7.27",
+        skepticQuestion: "If my quiet witnessing Awareness was never actually lost, why do I walk around feeling like something vital is missing?",
+        points: [
+          {
+            label: "The Counting Mistake We All Make",
+            text: "Swami Vidyaranya tells one of India's favorite folk stories to explain human restlessness. You spend all day looking outward—counting grades, followers, bank balances, or approval—and leave out the one Observer doing all the counting."
+          },
+          {
+            label: "How Not Looking Turns Into Panic",
+            text: "First comes hiding the obvious fact (Avarana आवरण — 'I only see nine friends; the tenth isn't here!'). Next comes inventing a dramatic sorrow story (Vikshepa विक्षेप — 'He must have drowned in the river!'). No amount of extra counting around the circle fixes a missing counter."
+          },
+          {
+            label: "Theory vs. Seeing It Yourself",
+            text: "When a kind passerby says, 'Stop crying, the tenth friend is alive!', you calm down slightly because you trust a reliable person—that is indirect belief, called Paroksha (परोक्ष). Only when she walks you down the line and taps your chest—'1, 2, ... 9, and YOU are 10!'—does direct recognition happen, called Aparoksha (अपरोक्ष)."
+          }
+        ],
+        svg: "tenthman",
+        analogy: {
+          title: "Ten Friends Crossing a Monsoon River (vv. 7.24–7.27)",
+          story: "Ten nervous friends swim across a fast river together. Safe on the opposite bank, one boy counts to check if everyone survived: '1, 2, 3... 9!' He panics because he forgot to count himself. Every friend counts the group—and each gets 9! Sitting on the wet grass weeping for the 'lost tenth friend', a village elder walks by, counts one through nine, and points to the boy counting: 'Tap your own shoulder—YOU are the tenth!'",
+          mapping: [
+            "'I only count 9!' → Avarana (आवरण, overlooking the quiet Witness while counting outer objects)",
+            "Sitting down weeping → Vikshepa (विक्षेप, anxious emotional story built on a false gap)",
+            "'Trust me, he's alive!' → Paroksha (परोक्ष, helpful indirect book/teacher knowledge)",
+            "'Wait—I am #10!' → Aparoksha (अपरोक्ष, direct first-person realization that ends panic)"
+          ],
+          takeaway: "You don't cross the river a second time to rescue a missing self—you simply stop leaving the Counter off your list."
+        },
+        verse: {
+          ref: "Verses 7.24 & 7.27",
+          sanskrit: "न भाति नास्ति दशम इति स्वं दशमं तदा । ... त्वमेव दशमोऽसीति गणयित्वा प्रदर्शितः । अपरोक्षतया ज्ञात्वा हृष्यत्येव न रोदिति ॥",
+          translit: "na bhāti nāsti daśama iti svaṁ daśamaṁ tadā | ... tvam eva daśamo 'sīti gaṇayitvā pradarśitaḥ | aparokṣatayā jñātvā hṛṣyaty eva na roditi ||",
+          meaning: "'The tenth does not appear, he does not exist'—thinking so is covering truth (Avarana); when counted and shown 'You yourself are the tenth!', direct knowing (Aparoksha) brings joy and ends all weeping."
+        },
+        keyTerms: [
+          { label: "Tenth Man / Paroksha vs. Aparoksha", search: "Tenth" },
+          { label: "Avarana & Vikshepa (आवरण-विक्षेप)", search: "Avarana" }
+        ],
+        quiz: {
+          question: "In Chapter 7's Ten Travelers story (vv. 7.24–7.27), what finally stops the travelers from crying over their 'missing' friend?",
+          options: [
+            "Hiring divers to search the river again",
+            "Seeing directly ('Aparoksha') that the person doing the counting was the tenth friend all along",
+            "Agreeing to stop counting forever",
+            "Reading a rulebook about swimming"
+          ],
+          correctIndex: 1,
+          explanation: "Hearing 'he is alive' (Paroksha) only gives second-hand hope; realizing 'I am #10' directly (Aparoksha) removes the illusion of loss."
+        }
+      },
+      {
+        id: "m2",
+        title: "Seven Steps From Restless Chasing to Deep Contentment",
+        verseRange: "Verses 7.1, 7.33–7.34",
+        skepticQuestion: "Even if I recognize myself as the Witness, wouldn't ordinary life still poke at me with old doubts and fears?",
+        points: [
+          {
+            label: "Mapping the Seven Stages (Sapta-Avastha सप्तावस्था)",
+            text: "Verses 7.33–7.34 summarize the mind's whole journey in 7 crystal-clear steps. Steps 1–3 tie us in knots: (1) Ajnana (अज्ञान — never asking who is aware), (2) Avarana (आवरण — 'awareness feels hidden'), and (3) Vikshepa (विक्षेप — 'I am small, needy, and incomplete!')."
+          },
+          {
+            label: "The Four Freeing Stages",
+            text: "Steps 4–7 untie those knots one by one: (4) Paroksha (परोक्ष — grasping the logic from teachers or books), (5) Aparoksha (अपरोक्ष — catching the truth first-hand inside experience), (6) Duhkha-nivritti (दुःखनिवृत्ति — panic and sorrow losing their grip), and (7) Niramkusha Tripti (निरङ्कुश तृप्ति — unshakeable inner contentment)."
+          },
+          {
+            label: "The Great Question of Verse 7.1",
+            text: "All 298 verses of Chapter 7 unpack one classic Upanishad line: if you genuinely know your fundamental Awareness as whole and complete—'I am That'—then chasing what extra prize, and worrying for whose ego-gain, should you burn yourself out over passing body ups and downs?"
+          }
+        ],
+        svg: "sevenstages",
+        analogy: {
+          title: "The Crown-Prince Who Forgot Who He Was",
+          story: "Imagine a royal toddler separated during a storm and raised in a quiet forest village believing he is helpless and poor. One day an old counselor recognizes his royal signet ring and says, 'Your father is actually a king!' (Stage 4: hearing truth). Only when the young man walks into the palace mirror-hall and recognizes his own family does his nagging feeling of being an unloved outsider vanish into quiet peace (Stages 5–7: Tripti).",
+          mapping: [
+            "Three Binding Steps (1–3) → Believing you are missing your birthright and panicking for approval",
+            "Four Freeing Steps (4–7) → Hearing the clue, checking it yourself, watching sorrow fade, and resting satisfied (Tripti तृप्ति)"
+          ],
+          takeaway: "Inner contentment (Tripti तृप्ति) is not getting everything you crave—it is seeing clearly that your deepest core never lacked anything in the first place."
+        },
+        verse: {
+          ref: "Verse 7.1 (citing Brihadaranyaka 4.4.12)",
+          sanskrit: "आत्मानं चेद्विजानीयादयमस्मीति पूरुषः । किमिच्छन् कस्य कामाय शरीरमनुसंज्वरेत् ॥",
+          translit: "ātmānaṁ ced vijānīyād ayam asmīti pūruṣaḥ | kim icchan kasya kāmāya śarīram anusaṁjvaret ||",
+          meaning: "If a person truly recognizes the Self directly as 'This is who I am', desiring what missing object and for whose sake should they burn with anxiety over changing bodily events?"
+        },
+        keyTerms: [
+          { label: "Tripti (तृप्ति / Contentment)", search: "Tripti" },
+          { label: "Jivanmukta & Prarabdha", search: "Jivanmukta" }
+        ],
+        quiz: {
+          question: "In Verses 7.33–7.34's Seven Stages of Awareness, what separates Stages 1–3 from Stages 4–7?",
+          options: [
+            "Stages 1–3 are easy hobbies; Stages 4–7 require moving to a mountain",
+            "Stages 1–3 bind us in worry (ignorance, hiding, fear-story), while Stages 4–7 loosen grief through hearing, direct seeing, and steady contentment (Tripti)",
+            "Stages 4–7 erase all five senses physically",
+            "There is no Stage 7"
+          ],
+          correctIndex: 1,
+          explanation: "Verses 7.33–7.34 explain that 3 stages create bondage while 4 progressive stages unlock direct clarity and contentment (Tripti)."
+        }
+      }
+    ],
+    modernContext: {
+      science: "Explains the classic 'knowledge vs. feeling gap' in cognitive science: reading why stage fright is irrational (Paroksha परोक्ष) rarely calms a racing heart until your brain directly experiences safety in the moment (Aparoksha अपरोक्ष — predictive-processing update).",
+      psychology: "Ch. 7 shows why constant achievement rarely satisfies for long: if an internal sense of 'the tenth man is missing' stays unexamined, every trophy temporarily distracts from the gap rather than healing it. Spotting the Counter ends comparison-driven exhaustion.",
+      ethics: "Real inner contentment (Tripti तृप्ति) doesn't mean apathy—it removes anxious hoarding and status jealousy ('I need to win so I feel like somebody'), making generosity and calm problem-solving natural."
+    },
+    criticalPause: [
+      "Insight Alone Doesn't Cure Clinical Depression or Pain (v. 7.1): Asking 'why burn over the body?' inspires philosophical steadiness, yet shouldn't dismiss biological illness, grief therapy, or medical care when someone is suffering.",
+      "High Ideal vs. Slow Habit Unlearning: Describing Stage 6–7 ('grief permanently ends at direct seeing') reads almost instantaneous in verses 7.27–7.34, even though later verses in Ch. 7 itself admit old emotional habits fade gradually through repeated practice."
+    ],
+    experiment: {
+      title: "Try This Today: Catch Your 'Missing 10th' Count",
+      steps: [
+        "Notice the next time today you feel subtly behind, left out, or anxious ('Once I finish X or get Y, I'll finally feel okay').",
+        "Pause for 10 seconds and ask cleanly: 'Wait—is something wrong right now, or am I counting everything except the calm Witness experiencing this moment?'",
+        "Notice whether remembering 'the Counter is already here' drops the emergency level even slightly before you take your next practical step."
+      ]
+    }
+  },
+  {
+    id: "ch10",
+    number: "Chapter 10",
+    pdfFile: "Ch. 10 · Nataka Deepa",
+    title: "Nataka Deepa",
+    subtitle: "The Theatre Stage Lamp & Daily Witness Practice",
+    verses: "21–26 Sanskrit Verses (10.1–10.26)",
+    readTimeQuick: "5 min",
+    readTimeDeep: "14 min",
+    tldr: "One of the shortest yet most beloved chapters in the Panchadashi: compares quiet Awareness to a bright theatre stage lamp (Nataka Deepa नाटकदीप) that lights heroes, villains, cheering crowds, and empty seats equally without getting ruffled by the drama.",
+    quickSummary: {
+      question: "How do I stay calm in the middle of messy everyday work, arguments, and moods without running away to a cave?",
+      points: [
+        { label: "1. Inside the Dance Hall (vv. 10.10–10.14)", text: "Ego is the bossy Patron, moods/thoughts are the spinning Dancer, senses are the musicians, and Awareness is the quiet Stage Lamp." },
+        { label: "2. Lighting All Roles Equally (v. 10.11)", text: "The stage lamp doesn't cheer when the hero enters or switch off when the villain shouts—it illuminates everything cleanly." },
+        { label: "3. Bright Even When the Hall Empties (v. 10.12)", text: "When actors walk offstage during deep sleep, the overhead lamp still shines quietly by itself." }
+      ],
+      bottomLine: "Bottom Line: You don't have to stop life's play to find peace—shift identity from the bruised actor onto the steady Stage Lamp lighting every scene."
+    },
+    lensCues: [
+      { title: "Consciousness as Neutral Light", text: "Distinguishes the spotlight (Awareness) from the moving actors illuminated underneath it (ego, choices, and sense data)." },
+      { title: "Staying Grounded Under Pressure", text: "Gives an instant mental reset during embarrassment, conflict, or test panic: step up to the overhead Stage Lamp." },
+      { title: "Fair Witnessing vs. Coldness", text: "Explores how impartial clarity lets you act fairly without taking ego bait—while keeping empathy alive." }
+    ],
+    modules: [
+      {
+        id: "m1",
+        title: "Patron, Dancer, Musicians & One Steady Stage Lamp",
+        verseRange: "Verses 10.9–10.14",
+        skepticQuestion: "When someone criticizes me or things go wrong, my ego and emotions fire instantly—how can witnessing feel calm instead of chaotic?",
+        points: [
+          {
+            label: "Meet the Cast Inside Your Own Head",
+            text: "Swami Vidyaranya walks you into a candlelit classical theatre hall and assigns roles cleanly (v. 10.14): your bossy ego-sense ('I want praise! Me first!' = Ahamkara अहङ्कार) is the **Patron** sitting in the front row; your quick-shifting intellect and moods (Mati / Buddhi मति) are the **Dancer** spinning on stage; and your eyes, ears, and outer sights (Akshani अक्षणि) are the **Musicians & Audience**."
+          },
+          {
+            label: "The One Cast Member Nobody Mentions",
+            text: "Without one strong **Stage Lamp** (Nataka Deepa नाटकदीप) hanging silently above the center of the stage, the Patron wouldn't see a single step, the Dancer couldn't spot her props, and the musicians wouldn't read a note!"
+          },
+          {
+            label: "Equal Light With Zero Sides Taken",
+            text: "Notice what the lamp does—and doesn't do (vv. 10.10–10.11): it lights 'I see, I hear, I smell, I taste, I touch' impartially, never flinching if the Dancer trips or swelling with pride when the Patron claps."
+          }
+        ],
+        svg: "stagelamp",
+        analogy: {
+          title: "The Overhead Stage Lamp at a Busy Play (vv. 10.10–10.14)",
+          story: "Imagine a crowded school theater production. Up front, the sponsor frets about ticket sales; center-stage, the lead dancer races from joy to tragic heartbreak; musicians keep beat on the side. Meanwhile, the bright overhead stage lamp calmly lights up the hero, the villain, the spilled water cup, and the applause equally—never catching a bruise when characters fight or soaking wet when they cry.",
+          mapping: [
+            "Worried Sponsor/Patron → Ego ('I / Me / My image' — Ahamkara अहङ्कार)",
+            "Fast-Changing Dancer → Intellect & Moods (Mati / Buddhi मति)",
+            "Musicians & Crowd → Senses & Outer Experiences",
+            "Overhead Stage Lamp → Quiet Witnessing Awareness (Sakshi साक्षी) lighting all scenes untouched"
+          ],
+          takeaway: "Notice the difference between being the panicked actor arguing over lines and the calm Stage Lamp watching the whole play unfold."
+        },
+        verse: {
+          ref: "Verses 10.11 & 10.14",
+          sanskrit: "नृत्यशालास्थितो दीपः प्रभुं सभ्यांश्च नर्तकीम् । दीपयेदविशेषेण ... अहङ्कारः प्रभुः सभ्या विषया नर्तकी मतिः । तालादिधारिण्यक्षाणि दीपः साक्ष्यवभासकः ॥",
+          translit: "nṛtyaśālāsthito dīpaḥ prabhuṁ sabhyāṁś ca nartakīm | dīpayed aviśeṣeṇa ... ahaṅkāraḥ prabhuḥ sabhyā viṣayā nartakī matiḥ | tālādidhāriṇy akṣāṇi dīpaḥ sākṣy avabhāsakaḥ ||",
+          meaning: "Just as a lamp placed in a dance hall lights the patron, audience, and dancer alike without partiality—ego is the patron, objects are the audience, intellect is the dancer, senses keep the beat, and the Witness is the illuminating lamp."
+        },
+        keyTerms: [
+          { label: "Nataka Deepa (Stage Lamp)", search: "Nataka" },
+          { label: "Sakshi (साक्षी / Witness)", search: "Sakshi" }
+        ],
+        quiz: {
+          question: "In Swami Vidyaranya's Theatre Stage Lamp allegory (v. 10.14), what represents your fast-changing intellect/moods and your ego?",
+          options: [
+            "Both are represented by the overhead lamp",
+            "Ego ('I/mine') is the front-row Patron and intellect/moods are the spinning Dancer—both lit cleanly by the calm Stage Lamp (Sakshi)",
+            "Moods are the building walls and ego is the lamp",
+            "The lamp turns off whenever the dancer gets angry"
+          ],
+          correctIndex: 1,
+          explanation: "Verse 10.14 maps the ego to the patron (Prabhu), objects to the audience, intellect/moods to the dancer (Nartaki), senses to musicians, and Sakshi to the Stage Lamp."
+        }
+      },
+      {
+        id: "m2",
+        title: "Bright During the Show, Steady When the Hall Empties",
+        verseRange: "Verses 10.12 & 10.21",
+        skepticQuestion: "If my awareness is like a lamp, doesn't it shut off when my ego, thoughts, and daytime scenes disappear in deep sleep?",
+        points: [
+          {
+            label: "Three Different Shows Under One Light",
+            text: "Look at what happens at the end of a performance: the Patron goes home, the Dancer steps offstage, and the chairs sit empty. Does the stage lamp vanish just because nobody is dancing under it? No—it quietly illuminates the empty stage just as effortlessly (v. 10.11–10.12)!"
+          },
+          {
+            label: "Why Deep Sleep Isn't Darkness to the Lamp",
+            text: "Across Act 1 (waking work drama), Act 2 (night dream theater), and Intermission (deep sleep when ego and intellect rest), the Witness shines evenly on every actor—and still shines calmly by itself even when the cast steps away (v. 10.12)."
+          },
+          {
+            label: "How Space & Mind Fit Inside Awareness",
+            text: "Chapter 10 closes (v. 10.21) by reversing our usual picture: instead of imagining your awareness trapped inside a tiny skull, ask how space, time, and rooms ever appear to you—only inside the clear light of noticing Awareness!"
+          }
+        ],
+        svg: "showtimes",
+        analogy: {
+          title: "11:00 PM After Every Audience Member Walks Out (v. 10.12)",
+          story: "Walk past an auditorium at 8:00 PM during an intense play and the overhead work light illuminates a hundred people crying and cheering. Walk back at 11:30 PM when every seat is empty and quiet—if you peek through the door, that same steady overhead light is shining peacefully on the clean empty floorboards, waiting for zero applause.",
+          mapping: [
+            "8:00 PM packed play → Busy waking & dream dramas ('I must fix this! Look at me!')",
+            "11:30 PM empty stage → Deep sleep / quiet stillness where ego and plans rest",
+            "Same calm overhead light → Self-shining Witness (Swayam Prabha स्वयम्प्रभा) never flickering out"
+          ],
+          takeaway: "Whether your mind's stage is crowded with noise or quiet between thoughts, steady Awareness stays unstained and whole."
+        },
+        verse: {
+          ref: "Verse 10.12",
+          sanskrit: "अहङ्कारं धियं साक्षी विषयानपि भासयेत् । अहङ्काराद्यभावेऽपि स्वयं भात्येव पूर्ववत् ॥",
+          translit: "ahaṅkāraṁ dhiyaṁ sākṣī viṣayān api bhāsayet | ahaṅkārādy abhāve 'pi svayaṁ bhāty eva pūrvavat ||",
+          meaning: "The Witness illuminates the ego, the intellect, and sense objects alike; even when ego and thoughts are absent (as in deep sleep), it shines on by itself just as before."
+        },
+        keyTerms: [
+          { label: "Swayam Prabha (स्वयम्प्रभा)", search: "Swayam" },
+          { label: "Turiya (तुरीय)", search: "Turiya" }
+        ],
+        quiz: {
+          question: "According to Verse 10.12, what happens to the Witness-Lamp when ego and restless thoughts pause in deep sleep?",
+          options: [
+            "It completely breaks down until morning coffee",
+            "Like a theatre lamp shining calmly on an empty stage after the crowd leaves, Awareness shines steadily on by itself",
+            "It transforms into one of the chairs",
+            "It starts arguing with the patron"
+          ],
+          correctIndex: 1,
+          explanation: "Verse 10.12 states that even in the absence of ego and thinking activity (ahankārādy-abhāve 'pi), the self-luminous Witness continues shining just as before."
+        }
+      }
+    ],
+    modernContext: {
+      science: "Highlights the difference between neural signal processing (what is dancing on the brain's stage) and conscious subjective awareness itself—helping researchers keep observable mental contents clear from the first-person observer lighting them up.",
+      psychology: "Used directly in modern mindfulness and Acceptance & Commitment Therapy (ACT) under 'self-as-context' or 'taking the balcony view': stepping out of the panicky actor role up into the Stage Lamp softens panic, shame, and stage fright in seconds.",
+      ethics: "Because the Stage Lamp lights everyone in the hall fairly rather than clinging to one ego, cultivating Witness awareness softens 'us vs. them' defensiveness—helping leaders, teachers, and friends listen without ego bruisedness."
+    },
+    criticalPause: [
+      "Don't Confuse Stage-Lamp Calm With Heartless Indifference: If someone misreads v. 10.11 ('lights patron and dancer equally') as 'never intervene when someone is treated unfairly', witness awareness turns into cold passivity. Caring action belongs on stage while keeping ego calm above.",
+      "Deep-Sleep Verification Debate Returns (v. 10.12): As in Ch. 1, skeptics ask whether 'it shines in dreamless sleep' is felt directly or inferred upon waking up from bodily/clock continuity."
+    ],
+    experiment: {
+      title: "Try This Today: Flip On the Stage Lamp During One Stressful Moment",
+      steps: [
+        "Pick one moment today when you feel awkward, annoyed, or rushed (like a tough question in class or a tense message).",
+        "Mentally zoom up 10 feet above your chair like the overhead Stage Lamp looking cleanly down on the Patron ('my worried ego'), the Dancer ('my racing thought'), and the room.",
+        "Notice how taking 2 calm breaths from that wider 'lamp view' doesn't stop you from answering smartly—it simply stops the panic from driving."
+      ]
+    }
+  },
+  {
+    id: "ch11",
+    number: "Chapter 11",
+    pdfFile: "Ch. 11 · Yogananda",
+    title: "Yogananda",
+    subtitle: "Nature of Inner Bliss & Completing the Sat-Chit-Ananda Journey",
+    verses: "134 Sanskrit Verses (11.1–11.134 · plus Ch. 15 Spark Capstone)",
+    readTimeQuick: "7 min",
+    readTimeDeep: "20 min",
+    tldr: "Opens the third and final part of the Panchadashi (Ananda — Calm Joy): unpacks three flavors of happiness (v. 11.11) and proves why even fleeting everyday treats only spark joy by briefly silencing craving so built-in inner peace reflects through a still mind (vv. 11.65, 11.88).",
+    quickSummary: {
+      question: "Why do I feel great for a few minutes after getting something I wanted—and why does that rush always fade right back into restlessness?",
+      points: [
+        { label: "1. Three Flavors of Joy (v. 11.11)", text: "Splits joy into built-in foundational peace (Brahmananda ब्रह्मानन्द), calm stillness peace (Vasanananda वासनानन्द), and short treat-joy (Vishayananda विषयानन्द)." },
+        { label: "2. Why Treats Silence Craving for 3 Seconds (v. 11.88)", text: "Getting a prize or favorite food pauses nagging wanting; in that quiet pause, your own inner calm reflects briefly—which Ch. 15 compares to a single bright spark." },
+        { label: "3. Choppy Pond vs. Still Mirror (vv. 11.12, 11.65)", text: "Like sunlight shattering on choppy waves vs. shining cleanly on calm pond water, steady stillness lets built-in joy appear clearly." }
+      ],
+      bottomLine: "Bottom Line: Happiness isn't hiding inside toys, grades, or snacks—outer rewards only pause restlessness long enough for you to taste the calm peace already built inside you."
+    },
+    lensCues: [
+      { title: "Why Pleasure Fades Fast", text: "Explains the dopamine craving-loop cleanly: excitement drops once wanting stops briefly—revealing baseline calm underneath." },
+      { title: "Breaking the Hedonic Treadmill", text: "Stops blaming external objects when happiness fades, shifting focus from endless chasing to settling the mind." },
+      { title: "Consciousness-Centered Wellbeing", text: "Reduces frantic consumerism by spotting that true sufficiency lives in inner quietness rather than next week's purchase." }
+    ],
+    modules: [
+      {
+        id: "m1",
+        title: "One Sun, Two Reflections: Three Flavors of Happiness",
+        verseRange: "Verses 11.1, 11.11 & 11.88 (with Ch. 15 Capstone)",
+        skepticQuestion: "Come on—eating delicious mango or winning a race clearly puts pleasure IN me! Why say outer treats only reflect inner calm?",
+        points: [
+          {
+            label: "The Three-Way Happiness Map (v. 11.11)",
+            text: "Opening Part 3 of the Panchadashi (Ananda आनन्द), Swami Vidyaranya divides all human happiness into three connected layers: (1) **Brahmananda** (ब्रह्मानन्द — built-in, worry-free Awareness itself), (2) **Vasanananda** (वासनानन्द — the gentle leftover peace experienced during deep rest or quiet absorption), and (3) **Vishayananda** (विषयानन्द — fleeting thrill when getting an outer object you wished for)."
+          },
+          {
+            label: "Why the Exact Same Treat Stops Thrilling You",
+            text: "Test Vidyaranya's logic on your favorite dessert: if joy were locked inside the dessert itself, the first bite, fifth bite, and fiftieth bite should taste equally heavenly! Instead, bite #1 pauses your nagging craving—making your mind quiet for three seconds so your own built-in peace shines through—while bite #20 feels heavy once a new annoyance starts."
+          },
+          {
+            label: "Closing Ch. 15's Spark Into One Clear Rule",
+            text: "Both Verse 11.88 here and Chapter 15 (*Vishayananda*) arrive at one unforgettable wrap-up to the entire 15-chapter text: every little spark of earthly pleasure is just a quick echo or reflection of the unshakeable calm inside settled Awareness."
+          }
+        ],
+        svg: "threejoys",
+        analogy: {
+          title: "Scratching an Itch vs. Putting Down a Heavy Backpack",
+          story: "Imagine carrying a 20-kg backpack uphill for two hours while staring at a shiny water bottle at the top. The instant you reach the summit and drop the bag to take one sip, a wave of relief floods through you! Did the plastic bottle manufacture peace out of thin air—or did reaching the goal finally shut off the loud craving and heavy weight so your body's natural comfort returned for a few calm moments?",
+          mapping: [
+            "Heavy uphill craving ('I need that! Hurry!') → Restless mental noise hiding calm peace",
+            "Brief pause after getting the prize (Vishayananda विषयानन्द) → Temporary silence letting your own inner joy shine",
+            "Natural ease without carrying the backpack (Brahmananda ब्रह्मानन्द) → Built-in peace that doesn't depend on chasing"
+          ],
+          takeaway: "Outer achievements don't pour joy into an empty mind—they momentarily silence craving so you taste your own natural fullness (v. 11.88)."
+        },
+        verse: {
+          ref: "Verse 11.11",
+          sanskrit: "आनन्दस्त्रिविधो ब्रह्मानन्दो विद्यासुखं तथा । विषयानन्द इत्यादौ ब्रह्मानन्दो विविच्यते ॥",
+          translit: "ānandas trividho brahmānando vidyāsukhaṁ tathā | viṣayānanda ity ādau brahmānando vivicyate ||",
+          meaning: "Joy is experienced in three ways: infinite foundational peace (Brahmananda), the quiet happiness born of clear stillness/wisdom (Vasanananda / Vidyasukha), and fleeting object-pleasure (Vishayananda)."
+        },
+        keyTerms: [
+          { label: "Threefold Ananda (Ch. 11)", search: "Threefold" },
+          { label: "Pancha Kosha (पञ्चकोश)", search: "Pancha Kosha" }
+        ],
+        quiz: {
+          question: "According to Chapter 11 (vv. 11.11, 11.88), why does getting a wish or treat (Vishayananda) actually feel peaceful?",
+          options: [
+            "Because joy is physically trapped inside smartphones and snacks",
+            "Because attaining the wish briefly quiets nagging desire, letting a reflection of your built-in inner calm shine through",
+            "Because deep meditation destroys all pleasant things",
+            "Because everyone feels thrilled eating their twentieth bowl of dessert"
+          ],
+          correctIndex: 1,
+          explanation: "When craving pauses upon getting an object, the settled mind briefly reflects built-in peace (Brahmananda)—showing outer pleasure is a temporary echo, not the root source."
+        }
+      },
+      {
+        id: "m2",
+        title: "Choppy Pond Waves vs. Calm Mirror: Why Stillness Tastes Peaceful",
+        verseRange: "Verses 11.12, 11.65 & 11.88",
+        skepticQuestion: "Wait—why call meditation 'Yogananda' if Chapter 1 already said peace doesn't depend on special trances?",
+        points: [
+          {
+            label: "Bhrigu Peels Deeper Layers (v. 11.12)",
+            text: "Citing young Bhrigu learning from his father Varuna in the Taittiriya Upanishad, Verse 11.12 traces how inquiry sets aside body, breath, busy moods, and analytical intellect until it notices how peaceful awareness turns **inward** (Antarmukha अन्तःमुख, v. 11.65)."
+          },
+          {
+            label: "Two Mirrors of One Reality",
+            text: "Notice why you wake from deep sleep saying 'I slept so peacefully'—even with zero toys, movies, or compliments around! In sleep and deep meditative absorption (Samadhi समाधि / quiet focus), outward chasing settles like wind dying down over a pond (Vasanananda वासनानन्द)."
+          },
+          {
+            label: "Meditation Polishes the Mirror Instead of Creating the Sun",
+            text: "So Vidyaranya reconciles inquiry and Yoga practice cleanly: meditation doesn't manufacture inner joy from scratch; it calms choppy desire-waves so clear understanding can see and rest in built-in stillness permanently (v. 11.88)."
+          }
+        ],
+        svg: "stillpond",
+        analogy: {
+          title: "Sun Over Choppy Pond vs. Morning Glass-Still Lake (v. 11.65)",
+          story: "Walk beside a garden pond at noon while kids throw pebbles in nonstop: the sun's bright disc fractures into a hundred jagged dancing flashes. Wait two minutes until everyone rests and the ripples fade to glass—suddenly one whole, steady sun beams cleanly back up from the still water. The sun in the sky never changed by a millimeter; only the water calmed down.",
+          mapping: [
+            "Sun steady overhead → Built-in calm Awareness (Brahmananda ब्रह्मानन्द)",
+            "Pebbles tossing choppy ripples → Anxious wishes, scrolling, and comparison ('What's next?!')",
+            "Calm glass-still lake → Quiet Yoga/mindfulness focus letting inner joy reflect clearly (Vasanananda वासनानन्द)"
+          ],
+          takeaway: "Calm practice doesn't invent peace—it stills choppy mental ripples so existing clarity and ease shine clearly."
+        },
+        verse: {
+          ref: "Verse 11.88",
+          sanskrit: "इत्थं विषयानन्दो वासानन्दश्च बोधयति । ब्रह्मानन्दात् स्वयंभाताद् द्वे रूपे ब्रह्मणः सदा ॥",
+          translit: "itthaṁ viṣayānando vāsanānandaś ca bodhayati | brahmānandāt svayaṁbhātād dve rūpe brahmaṇaḥ sadā ||",
+          meaning: "Thus both fleeting object-pleasure (Vishayananda) and restful stillness-joy (Vasanananda) are simply two gentle reflections pointing back to self-shining infinite inner peace (Brahmananda)."
+        },
+        keyTerms: [
+          { label: "Sravana / Manana / Nididhyasana", search: "Sravana" },
+          { label: "Dharma Megham (धर्ममेघ)", search: "Dharma Megham" }
+        ],
+        quiz: {
+          question: "What happens when restless craving slows down in deep focus or stillness (vv. 11.65, 11.88)?",
+          options: [
+            "Meditation invents brand-new happiness out of nothing",
+            "Like choppy pond ripples settling into a calm mirror, your existing inner peace shines cleanly as quiet joy (Vasanananda)",
+            "You forget who your family is permanently",
+            "Peace disappears unless a prize arrives"
+          ],
+          correctIndex: 1,
+          explanation: "Just as settling water reflects the already-present sun clearly, calming mental ripples lets built-in inner peace reflect cleanly."
+        }
+      }
+    ],
+    modernContext: {
+      science: "Matches neuroscience findings on the brain's reward system: dopamine fires during *anticipation/chasing* rather than lasting satisfaction, creating a 'hedonic treadmill' where excitement fades fast once acquired—exactly predicting Vidyaranya's Vishayananda mechanism.",
+      psychology: "Explains why retail therapy, endless doomscrolling, and trophy-chasing leave young and old alike curiously restless afterward: they trigger brief craving-pauses without addressing baseline restlessness, whereas mindfulness settles the pond directly.",
+      ethics: "If joy comes from calming craving rather than hoarding endless objects, ecological moderation and contentment become deeply liberating rather than feeling like joyless sacrifice."
+    },
+    criticalPause: [
+      "Sleep Calmness vs. Active Bliss Inference (v. 11.65): Calling deep dreamless sleep a reflection of blissful Awareness works beautifully inside Vedanta, yet sleep researchers note deep non-REM sleep involves muted cortical awareness that we mostly appreciate retroactively upon waking.",
+      "Avoid Dismissing Healthy Earthly Joys: While Ch. 11 warns against expecting eternal peace from objects, warm friendships, music, good food, and creative play remain healthy human goods—the insight only frees us from clinging desperately to them."
+    ],
+    experiment: {
+      title: "Try This Today: The 5-Second Post-Reward Pause",
+      steps: [
+        "Notice the next small pleasure you get today—your first sip of tea/coffee, a solved problem, or a nice compliment.",
+        "Wait 5 quiet seconds before immediately checking your phone or chasing the next thing.",
+        "Feel clearly what actually happened inside: craving stopped buzzing for 5 seconds, and quiet calm surfaced from within you—not inside the cup or message!"
+      ]
+    }
   }
 ];

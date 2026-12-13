@@ -10,7 +10,7 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
       .replace(/'/g, "&#39;");
   }
 
-  const L = {
+  const ALL_LANGS = {
     en: {
       // Ch 1
       cTitle: "INSIDE ONE HALL · FATHER WATCHING THE CHOIR",
@@ -117,7 +117,35 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
       ch62tTitle: "TINY SEED → BANYAN · SLEEP DEWDROPS · THREADS IN CLOTH (vv. 6.143–165)",
       ch62tSeed: "Tiny Seed → Giant Tree",
       ch62tDew: "Mist Drops hold Sleep Seeds (Vāsanās)",
-      ch62tCloth: "Woven Threads = Antaryāmī (v. 6.165)"
+      ch62tCloth: "Woven Threads = Antaryāmī (v. 6.165)",
+      // Ch 7
+      ch7mTitle: "THE TEN TRAVELERS & THE FORGOTTEN 10TH MAN (vv. 7.24–7.27)",
+      ch7mCount: "Counted 9 friends on shore · Forgot self (#10)!",
+      ch7mStages: ["1. Āvaraṇa ('Missing!')", "2. Vikṣepa (Weeping)", "3. Parokṣa ('He lives!')", "4. Aparokṣa ('YOU are #10!')"],
+      ch7sTitle: "SEVEN STAGES OF AWARENESS (vv. 7.33–7.34) — FROM WORRY TO CONTENTMENT",
+      ch7sBind: "3 Binding Steps: Ignorance → Hiding → Anxious Story",
+      ch7sFree: "4 Freeing Steps: Hearing → Direct Seeing → End of Grief → Unshakeable Tṛpti (Contentment)",
+      // Ch 10
+      ch10lTitle: "THE THEATRE STAGE LAMP (NĀṬAKA DĪPA · vv. 10.10–10.14)",
+      ch10lLamp: "Steady Witness Lamp (Sākṣī)",
+      ch10lKing: "Patron (Ego 'I')",
+      ch10lDancer: "Dancer (Intellect & Moods)",
+      ch10lCrowd: "Musicians & Crowd (Senses & World)",
+      ch10lNote: "Lights the busy show AND the empty stage equally without getting scratched!",
+      ch10tTitle: "THREE SHOWTIMES, ONE CALM STAGE LIGHT (v. 10.12)",
+      ch10tWake: "Act 1: Waking Drama",
+      ch10tDream: "Act 2: Dream Theater",
+      ch10tSleep: "Intermission: Empty Stage (Sleep)",
+      ch10tBottom: "Actors come and leave · The Stage Lamp shines calmly through all three!",
+      // Ch 11
+      ch11jTitle: "THREE FLAVORS OF JOY FROM ONE SUN (vv. 11.11 & 11.88)",
+      ch11jSun: "Brahmānanda (Built-In Calm Sun)",
+      ch11jVas: "Vāsanānanda (Peaceful Sleep / Stillness Echo)",
+      ch11jVis: "Viṣayānanda (Brief Object-Joy = Quiet Craving)",
+      ch11jNote: "Outer treats don't manufacture happiness—getting them pauses craving for a second so inner calm shines!",
+      ch11pTitle: "CHOPPY POND vs. STILL WATER REFLECTING INNER PEACE (v. 11.65)",
+      ch11pChoppy: "Racing Wishes & Craving (Choppy Surface → Broken Light)",
+      ch11pCalm: "Settled Quiet Focus (Still Water → Clear Calm Reflection)"
     },
     hi: {
       cTitle: "एक ही हॉल में · समूह-गान देखते पिता",
@@ -333,9 +361,9 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
       ch62tDew: "दवबिंदूत झोपेच्या सवयी (वासना)",
       ch62tCloth: "विणलेले धागे = अन्तर्यामी (6.165)"
     }
-  }[lang] || {};
+  };
 
-  const t = L.cLoud ? L : {};
+  const t = Object.assign({}, ALL_LANGS.en, ALL_LANGS[lang] || {});
   const markerDef = `
     <defs>
       <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -843,6 +871,125 @@ window.VEDANTA_DATA.renderChapterDiagram = function (svgKey, lang) {
         ${[52, 72, 92, 112].map(y => `<line x1="462" y1="${y}" x2="592" y2="${y}" stroke="var(--teal)" stroke-width="1.5"/>`).join("")}
         ${[482, 512, 542, 572].map(x => `<line x1="${x}" y1="46" x2="${x}" y2="120" stroke="var(--teal)" stroke-width="1.5"/>`).join("")}
         <text x="527" y="154" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">${esc(t.ch62tCloth)}</text>
+      </svg>
+    `;
+  }
+
+  // ---------- CH 7: TRIPTI DEEPA ----------
+  if (svgKey === "tenthman") {
+    return `
+      <svg viewBox="0 0 640 215" width="100%" role="img" aria-label="${esc(t.ch7mTitle)}">
+        ${markerDef}
+        <text x="320" y="18" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="700">${esc(t.ch7mTitle)}</text>
+        <rect x="16" y="30" width="608" height="76" rx="10" fill="rgba(13,148,136,0.06)" stroke="var(--border)"/>
+        ${[0,1,2,3,4,5,6,7,8].map(i => `
+          <circle cx="${46 + i * 44}" cy="56" r="10" fill="var(--indigo-soft)" stroke="var(--indigo)" stroke-width="1.6"/>
+          <text x="${46 + i * 44}" y="60" text-anchor="middle" fill="var(--indigo)" font-size="9.5" font-weight="700">${i + 1}</text>
+        `).join("")}
+        <circle cx="525" cy="56" r="16" fill="rgba(180,83,9,0.16)" stroke="var(--primary)" stroke-width="2.2"/>
+        <text x="525" y="60" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700">YOU (#10)</text>
+        <text x="320" y="94" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="600">${esc(t.ch7mCount)}</text>
+        ${(t.ch7mStages || []).map((st, idx) => {
+          const x = 16 + idx * 154;
+          const isFinal = idx === 3;
+          return `
+            <rect x="${x}" y="122" width="144" height="74" rx="9" fill="${isFinal ? "rgba(13,148,136,0.14)" : "var(--bg-subtle)"}" stroke="${isFinal ? "var(--teal)" : "var(--border)"}" stroke-width="${isFinal ? "2" : "1.2"}"/>
+            <text x="${x + 72}" y="162" text-anchor="middle" fill="${isFinal ? "var(--teal)" : "var(--text)"}" font-size="10" font-weight="700">${esc(st)}</text>
+          `;
+        }).join("")}
+      </svg>
+    `;
+  }
+
+  if (svgKey === "sevenstages") {
+    return `
+      <svg viewBox="0 0 640 190" width="100%" role="img" aria-label="${esc(t.ch7sTitle)}">
+        ${markerDef}
+        <text x="320" y="20" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="700">${esc(t.ch7sTitle)}</text>
+        <rect x="18" y="38" width="278" height="132" rx="10" fill="rgba(159,18,57,0.06)" stroke="var(--rose)" stroke-width="1.5"/>
+        <text x="157" y="64" text-anchor="middle" fill="var(--rose)" font-size="11" font-weight="700">1. Ignorance → 2. Hiding → 3. Worry Story</text>
+        <text x="157" y="106" text-anchor="middle" fill="var(--text)" font-size="10.5">"I am incomplete &amp; something is missing!"</text>
+        <text x="157" y="144" text-anchor="middle" fill="var(--muted)" font-size="10">${esc(t.ch7sBind)}</text>
+        <line x1="300" y1="104" x2="340" y2="104" stroke="var(--teal)" stroke-width="2.4" marker-end="url(#arr-t)"/>
+        <rect x="346" y="38" width="276" height="132" rx="10" fill="rgba(13,148,136,0.10)" stroke="var(--teal)" stroke-width="2"/>
+        <text x="484" y="64" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">4. Hearing → 5. Direct Seeing → 6–7. Tṛpti</text>
+        <text x="484" y="106" text-anchor="middle" fill="var(--text)" font-size="10.5">"Wait—I was never lost! Worry ends."</text>
+        <text x="484" y="144" text-anchor="middle" fill="var(--teal)" font-size="10" font-weight="600">${esc(t.ch7sFree)}</text>
+      </svg>
+    `;
+  }
+
+  // ---------- CH 10: NATAKA DEEPA ----------
+  if (svgKey === "stagelamp") {
+    return `
+      <svg viewBox="0 0 640 232" width="100%" role="img" aria-label="${esc(t.ch10lTitle)}">
+        <text x="320" y="18" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="700">${esc(t.ch10lTitle)}</text>
+        <circle cx="320" cy="64" r="24" fill="rgba(245,158,11,0.25)" stroke="var(--primary)" stroke-width="2.4"/>
+        <text x="320" y="68" text-anchor="middle" fill="var(--primary)" font-size="10" font-weight="700">LAMP</text>
+        <text x="320" y="104" text-anchor="middle" fill="var(--primary)" font-size="10.5" font-weight="700">${esc(t.ch10lLamp)}</text>
+        <line x1="302" y1="84" x2="120" y2="132" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="320" y1="88" x2="320" y2="132" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="338" y1="84" x2="520" y2="132" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <rect x="20" y="132" width="184" height="52" rx="9" fill="var(--indigo-soft)" stroke="var(--indigo)"/>
+        <text x="112" y="162" text-anchor="middle" fill="var(--indigo)" font-size="10.5" font-weight="700">${esc(t.ch10lKing)}</text>
+        <rect x="228" y="132" width="184" height="52" rx="9" fill="rgba(245,158,11,0.1)" stroke="var(--primary)"/>
+        <text x="320" y="162" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">${esc(t.ch10lDancer)}</text>
+        <rect x="436" y="132" width="184" height="52" rx="9" fill="rgba(13,148,136,0.1)" stroke="var(--teal)"/>
+        <text x="528" y="162" text-anchor="middle" fill="var(--teal)" font-size="10.5" font-weight="700">${esc(t.ch10lCrowd)}</text>
+        <rect x="20" y="196" width="600" height="26" rx="6" fill="var(--bg-subtle)" stroke="var(--border)"/>
+        <text x="320" y="213" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="600">${esc(t.ch10lNote)}</text>
+      </svg>
+    `;
+  }
+
+  if (svgKey === "showtimes") {
+    return `
+      <svg viewBox="0 0 640 190" width="100%" role="img" aria-label="${esc(t.ch10tTitle)}">
+        <text x="320" y="18" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="700">${esc(t.ch10tTitle)}</text>
+        <rect x="18" y="34" width="192" height="104" rx="10" fill="rgba(245,158,11,0.09)" stroke="var(--primary)"/>
+        <text x="114" y="88" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">${esc(t.ch10tWake)}</text>
+        <rect x="224" y="34" width="192" height="104" rx="10" fill="var(--indigo-soft)" stroke="var(--indigo)"/>
+        <text x="320" y="88" text-anchor="middle" fill="var(--indigo)" font-size="11" font-weight="700">${esc(t.ch10tDream)}</text>
+        <rect x="430" y="34" width="192" height="104" rx="10" fill="rgba(13,148,136,0.10)" stroke="var(--teal)" stroke-width="1.8"/>
+        <text x="526" y="88" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">${esc(t.ch10tSleep)}</text>
+        <rect x="18" y="148" width="604" height="30" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
+        <text x="320" y="167" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">${esc(t.ch10tBottom)}</text>
+      </svg>
+    `;
+  }
+
+  // ---------- CH 11: YOGANANDA ----------
+  if (svgKey === "threejoys") {
+    return `
+      <svg viewBox="0 0 640 225" width="100%" role="img" aria-label="${esc(t.ch11jTitle)}">
+        ${markerDef}
+        <text x="320" y="18" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="700">${esc(t.ch11jTitle)}</text>
+        <rect x="170" y="32" width="300" height="44" rx="10" fill="rgba(245,158,11,0.16)" stroke="var(--primary)" stroke-width="2"/>
+        <text x="320" y="58" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="700">${esc(t.ch11jSun)}</text>
+        <line x1="250" y1="76" x2="165" y2="114" stroke="var(--teal)" stroke-width="2" marker-end="url(#arr-t)"/>
+        <line x1="390" y1="76" x2="475" y2="114" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-p)"/>
+        <rect x="20" y="118" width="286" height="58" rx="10" fill="rgba(13,148,136,0.12)" stroke="var(--teal)" stroke-width="1.8"/>
+        <text x="163" y="151" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">${esc(t.ch11jVas)}</text>
+        <rect x="334" y="118" width="286" height="58" rx="10" fill="var(--indigo-soft)" stroke="var(--indigo)" stroke-width="1.8"/>
+        <text x="477" y="151" text-anchor="middle" fill="var(--indigo)" font-size="11" font-weight="700">${esc(t.ch11jVis)}</text>
+        <rect x="20" y="186" width="600" height="28" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
+        <text x="320" y="204" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="600">${esc(t.ch11jNote)}</text>
+      </svg>
+    `;
+  }
+
+  if (svgKey === "stillpond") {
+    return `
+      <svg viewBox="0 0 640 190" width="100%" role="img" aria-label="${esc(t.ch11pTitle)}">
+        <text x="320" y="18" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="700">${esc(t.ch11pTitle)}</text>
+        <rect x="18" y="34" width="290" height="136" rx="10" fill="rgba(159,18,57,0.06)" stroke="var(--rose)"/>
+        <path d="M 48 92 Q 78 72, 108 92 T 168 92 T 228 92 T 278 92" fill="none" stroke="var(--rose)" stroke-width="2.2"/>
+        <path d="M 58 112 Q 88 92, 118 112 T 178 112 T 238 112" fill="none" stroke="var(--rose)" stroke-width="1.8" opacity="0.65"/>
+        <text x="163" y="150" text-anchor="middle" fill="var(--rose)" font-size="10" font-weight="700">${esc(t.ch11pChoppy)}</text>
+        <rect x="332" y="34" width="290" height="136" rx="10" fill="rgba(13,148,136,0.12)" stroke="var(--teal)" stroke-width="2"/>
+        <circle cx="477" cy="76" r="18" fill="rgba(245,158,11,0.3)" stroke="var(--primary)" stroke-width="2"/>
+        <line x1="368" y1="112" x2="586" y2="112" stroke="var(--teal)" stroke-width="2.2"/>
+        <text x="477" y="150" text-anchor="middle" fill="var(--teal)" font-size="10" font-weight="700">${esc(t.ch11pCalm)}</text>
       </svg>
     `;
   }

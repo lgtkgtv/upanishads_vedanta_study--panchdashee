@@ -293,6 +293,14 @@
     ["Vasanas", "वासना"],
     ["Vasana", "वासना"],
     ["Upadhis", "उपाधि"],
+    ["Tripti", "तृप्ति"],
+    ["Nataka Deepa", "नाटकदीप"],
+    ["Brahmananda", "ब्रह्मानन्द"],
+    ["Vasanananda", "वासनानन्द"],
+    ["Vishayananda", "विषयानन्द"],
+    ["Paroksha", "परोक्ष"],
+    ["Samvadi Bhrama", "संवादि भ्रम"],
+    ["Duhkha-nivritti", "दुःखनिवृत्ति"],
     ["Upadhi", "उपाधि"],
     ["Avarana", "आवरण"],
     ["Vikshepa", "विक्षेप"],
@@ -683,6 +691,21 @@
       en: ["Three Glasses", "Dewdrops & Cloth"],
       hi: ["तीन चश्मे", "ओस व ताने-बाने"],
       mr: ["तीन चष्मे", "दवबिंदू व धागे"]
+    },
+    ch7: {
+      en: ["Tenth Man", "Seven Stages"],
+      hi: ["दसवाँ पथिक", "सात अवस्थाएँ"],
+      mr: ["दहावा प्रवासी", "सात अवस्था"]
+    },
+    ch10: {
+      en: ["Stage Lamp", "Empty Hall"],
+      hi: ["रंगमंच दीपक", "खाली सभागार"],
+      mr: ["नाट्यगृह दिवा", "रिकामे सभागृह"]
+    },
+    ch11: {
+      en: ["Three Joys", "Still Pond"],
+      hi: ["तीन सुख", "शांत तालाब"],
+      mr: ["तीन आनंद", "शांत तळे"]
     }
   };
 
@@ -757,7 +780,7 @@
   }
 
   function getRecommendedNextChapter() {
-    const seq = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6_1", "ch6_2"];
+    const seq = CHAPTER_ORDER;
     const nextId = seq.find(id => !state.completedChapters.includes(id)) || seq[0];
     return DATA.chapters.find(c => c.id === nextId) || DATA.chapters[0];
   }
@@ -870,7 +893,7 @@
             <div class="card" style="display:flex; flex-direction:column; gap:0.55rem;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <span class="badge ${isDone ? "teal" : "primary"}">${escapeHtml(ch.number)}</span>
-                <span class="tiny-muted">${isDone ? escapeHtml(dUi.completedBadge) : escapeHtml(state.pace === "quick" ? ch.readTimeQuick : ch.readTimeDeep)}</span>
+                <span class="tiny-muted">${isDone ? escapeHtml(dUi.completedBadge) : escapeHtml(ch.readTimeQuick)}</span>
               </div>
               <h4 style="margin:0;">${escapeHtml(ch.title)}</h4>
               <div class="tiny-muted">${escapeHtml(ch.verses)} • <code>${escapeHtml(ch.pdfFile)}</code></div>
@@ -882,6 +905,23 @@
           `;
         }).join("")}
       </div>
+
+      ${meta.remainingDigest ? `
+        <div class="card" id="remainingDigestSection" style="margin-top:1.35rem; margin-bottom:1.35rem; border-left:4px solid var(--indigo);">
+          <span class="badge indigo">${escapeHtml(meta.remainingDigest.badge)}</span>
+          <h3 style="margin-top:0.45rem; margin-bottom:0.3rem;">${escapeHtml(meta.remainingDigest.title)}</h3>
+          <p class="muted" style="margin:0 0 0.85rem; font-size:0.93rem;">${escapeHtml(meta.remainingDigest.subtitle)}</p>
+          <div class="grid-2" style="gap:0.85rem;">
+            ${meta.remainingDigest.items.map(it => `
+              <div style="padding:0.8rem 0.95rem; background:var(--bg-subtle); border-radius:var(--radius-sm); border:1px solid var(--border);">
+                <div class="tiny-muted" style="font-weight:700; color:var(--primary); margin-bottom:0.2rem;">${escapeHtml(it.ch)}</div>
+                <strong style="display:block; margin-bottom:0.25rem; font-size:0.95rem;">${escapeHtml(it.title)}</strong>
+                <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">${escapeHtml(it.idea)}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      ` : ""}
 
       <div class="section-header">
         <div>
@@ -1048,7 +1088,7 @@
     `;
   }
 
-  const CHAPTER_ORDER = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6_1", "ch6_2"];
+  const CHAPTER_ORDER = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6_1", "ch6_2", "ch7", "ch10", "ch11"];
 
   function getNextChapterObj(currentId, lang) {
     const idx = CHAPTER_ORDER.indexOf(currentId);

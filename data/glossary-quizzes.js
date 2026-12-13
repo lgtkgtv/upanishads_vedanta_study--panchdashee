@@ -40,7 +40,11 @@ window.VEDANTA_DATA.glossary = [
   { term: "Baadhit Ahamkara", devanagari: "बाधित अहङ्कार", book: "Chs. 2, 4", short: "'Burnt-Paper' Ego (Outline Without Grip)", detail: "Even after wisdom, a sage uses ordinary 'I/me' words outwardly without selfish sting—like a burned rope or paper ash keeping its shape with zero tensile grip." },
   { term: "Husk & Grain", devanagari: "पलाल एवं धान्य", book: "Chs. 4, 5", short: "Keep Insight, Drop Empty Verbal Pride", detail: "In v. 4.46 and Ch. 5, books and debates serve like protective grain husks until realization ripens—boasting about philosophy afterward is selling empty husks." },
   { term: "Hiranyagarbha & Virat", devanagari: "हिरण्यगर्भ एवं विराट्", book: "Ch. 6", short: "Subtle Cosmic Blueprint & Visible World", detail: "Stages 3 and 4 of Ch. 6's painted cloth: Cosmic Subtle Mind holding all plans before shapes appear (Hiranyagarbha), and the full visible physical universe (Virat)." },
-  { term: "Vasanas & Antaryami", devanagari: "वासना एवं अन्तर्यामी", book: "Ch. 6", short: "Habit Seeds & Threads Through Cloth", detail: "Unseen latent habit seeds resting quietly in deep sleep (Vasanas), guided lawfully by Cosmic Order running through every fiber like threads in cloth (Antaryami v. 6.165)." }
+  { term: "Vasanas & Antaryami", devanagari: "वासना एवं अन्तर्यामी", book: "Ch. 6", short: "Habit Seeds & Threads Through Cloth", detail: "Unseen latent habit seeds resting quietly in deep sleep (Vasanas), guided lawfully by Cosmic Order running through every fiber like threads in cloth (Antaryami v. 6.165)." },
+  { term: "Tenth Man / Paroksha vs. Aparoksha", devanagari: "दशम / परोक्ष बनाम अपरोक्ष", book: "Ch. 7", short: "Hearing a Fact vs. Seeing It Directly", detail: "In Ch. 7's 10 Travelers parable (vv. 7.24–7.27), hearing 'the 10th man lives' gives indirect confidence (Paroksha); realizing 'YOU are the 10th' (Aparoksha) ends grief instantly." },
+  { term: "Tripti (Contentment)", devanagari: "तृप्ति (निरङ्कुश तृप्ति)", book: "Ch. 7", short: "Worry-Free Fullness After Direct Seeing", detail: "The seventh stage of awareness (vv. 7.33–7.34): once self-forgetting drops away, craving quietens into unshakeable inner sufficiency ('What more could I pine for?')." },
+  { term: "Nataka Deepa (Stage Lamp)", devanagari: "नाटकदीप / साक्षी", book: "Ch. 10", short: "Calm Witness Lighting Every Act Equally", detail: "Verses 10.10–10.14 compare Awareness to a lamp high above a dance stage illuminating actor, king, audience, and empty hall equally without joining the drama." },
+  { term: "Threefold Ananda (Ch. 11)", devanagari: "ब्रह्मानन्द / वासनानन्द / विषयानन्द", book: "Chs. 11, 15", short: "Three Flavors of Joy From One Calm Source", detail: "Verse 11.11 splits joy into built-in infinite peace (Brahmananda), peaceful stillness/sleep rest (Vasanananda), and fleeting pleasure when gaining a wish pauses craving (Vishayananda)." }
 ];
 
 window.VEDANTA_DATA.quizzes = [
@@ -211,5 +215,47 @@ window.VEDANTA_DATA.quizzes = [
     ],
     correct: 1,
     explanation: "Verses 4.52–4.56 strongly warn against pretending to be the detached Witness simply to justify selfish indulgence."
+  },
+  {
+    id: "q13",
+    category: "Core Philosophy",
+    book: "Ch. 7",
+    question: "In Chapter 7's Ten Travelers parable (vv. 7.24–7.27), what marks the jump from indirect Paroksha knowledge to direct Aparoksha freedom?",
+    options: [
+      "Counting all ten rivers twice",
+      "Hearing 'Your tenth friend is fine' vs. seeing for yourself 'Wait—I am the tenth person I was counting around!'",
+      "Running back across the river alone",
+      "Reading ten books without checking yourself"
+    ],
+    correct: 1,
+    explanation: "Paroksha ('the 10th exists') gives hopeful theory, whereas Aparoksha ('You ARE the 10th!') instantly ends grief because what you hunted was never missing."
+  },
+  {
+    id: "q14",
+    category: "Core Philosophy",
+    book: "Ch. 10",
+    question: "Why does Chapter 10 (vv. 10.11–10.14) compare witnessing Awareness to a theatre stage lamp?",
+    options: [
+      "Because the stage lamp picks its favorite actor and gets upset when the villain wins",
+      "Because it lights the patron (ego), dancer (mind), and musicians (senses) equally—and keeps shining calmly even when the hall empties in deep sleep",
+      "Because the lamp only turns on during comedies",
+      "Because electricity wasn't invented yet"
+    ],
+    correct: 1,
+    explanation: "The stage lamp illuminates busy dramas and empty intermissions without taking damage or needing the actors' permission."
+  },
+  {
+    id: "q15",
+    category: "Modern & Psychological",
+    book: "Ch. 11",
+    question: "According to Chapter 11 (vv. 11.11, 11.88), why does getting a coveted treat or prize (Vishayananda) make us feel happy for a few moments?",
+    options: [
+      "Because permanent happiness is chemically trapped inside toys or gadgets",
+      "Because reaching a goal briefly quiets the mind's nagging craving, letting your own natural inner peace reflect before the next wish starts",
+      "Because joy only happens while sleeping",
+      "Because Vidyaranya says treats create eternal peace"
+    ],
+    correct: 1,
+    explanation: "Outer objects pause desire temporarily; in that brief calm ripple, you glimpse a reflection of built-in inner stillness (Brahmananda)."
   }
 ];
