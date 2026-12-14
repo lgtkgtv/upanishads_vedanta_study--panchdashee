@@ -818,3 +818,65 @@ body {
     animation: none !important;
   }
 }
+
+/* Clean Full-Screen Video Capture Mode (?video=1 / #video=1) — Slide Stage Only */
+body.video-capture-mode {
+  background: var(--bg-stage);
+  overflow: hidden;
+}
+body.video-capture-mode .deck-topbar,
+body.video-capture-mode .notes-drawer,
+body.video-capture-mode .deck-nav-bar,
+body.video-capture-mode .audio-progress-track {
+  display: none !important;
+}
+body.video-capture-mode .stage-workspace {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+  width: 100vw;
+  height: 100vh;
+}
+body.video-capture-mode .stage-main-grid {
+  grid-template-columns: 1fr;
+  gap: 0;
+  width: 100vw;
+  height: 100vh;
+}
+body.video-capture-mode .stage-left-col {
+  width: 100vw;
+  height: 100vh;
+}
+body.video-capture-mode .slide-stage {
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  min-height: 100vh;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  box-shadow: inset 0 0 64px rgba(152, 108, 52, 0.14);
+  padding: 2rem 2.8rem 1.45rem;
+}
+body.video-capture-mode .slide-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+}
+body.video-capture-mode .story-line,
+body.video-capture-mode .doc-card p,
+body.video-capture-mode .story-callout {
+  font-size: 1.06rem;
+}
+body.video-capture-mode .art-frame img {
+  max-height: 315px;
+}
+body.video-capture-mode .takeaway-band {
+  padding: 0.72rem 1.05rem;
+}
+body.video-capture-mode .takeaway-text {
+  font-size: 1.06rem;
+}
+body.video-capture-mode .slide-stage.animate-in * {
+  animation: none !important;
+}

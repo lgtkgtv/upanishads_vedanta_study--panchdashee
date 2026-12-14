@@ -76,6 +76,10 @@
 
   function readInitialHashAndPrefs() {
     const hash = window.location.hash || "";
+    const qs = window.location.search || "";
+    if (/video=1/i.test(hash) || /video=1/i.test(qs)) {
+      document.body.classList.add("video-capture-mode");
+    }
     const langMatch = hash.match(/lang=(en|hi|mr)/i);
     if (langMatch) {
       deckState.lang = langMatch[1].toLowerCase();
