@@ -34,7 +34,7 @@ All Sanskrit terms, verse citations, and analogies (*Dṛṣṭāntas* दृष
   5. Four Logic Traps (v. 1.50) Visualizer & Fair-Debate (*Vaada / Jalpa / Vithanda*) Classifier
   6. **Panchadashi × Bhagavad Gita × Patanjali Ashtanga Yoga** Side-by-Side Comparison Lab
 - **44 Sanskrit Flashcards & 15 Practice Quizzes**: Dual Roman + Devanagari (देवनागरी) terminology cards, adaptive quizzes, and browser-saved personal study notes (`localStorage`).
-- **25-Slide Trilingual Story Edition & Video (`slides/`)**: English, हिन्दी, and मराठी visual presentation with bespoke manuscript artwork, animated SVG diagrams, **▶ Play Mode** with spoken voiceover audio (`slides/audio/*.mp3` + Web Speech), and downloadable **1280×720 narrated MP4 video (`slides/panchadashi_story_en.mp4`)** (`slides-version1/` preserved as an archive baseline alongside git tag `v1-en-baseline`).
+- **32-Slide Progressive Trilingual Story Edition & Synced Video (`slides/`)**: English, हिन्दी, and मराठी sentence-by-sentence progressive visual walkthrough modeled on *#chapters*, featuring bespoke manuscript artwork, animated SVG logic diagrams, a persistent 15-chapter staircase HUD, live synced captions, mastered documentary narration (`slides/audio/*.mp3` + Web Speech), and downloadable **1280×720 narrated MP4 video (`slides/panchadashi_story_en.mp4`)** (`slides-version1/` preserved as an archive baseline alongside git tag `v1-en-baseline`).
 
 ## Running & Publishing on GitHub Pages
 

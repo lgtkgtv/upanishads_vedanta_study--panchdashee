@@ -16,7 +16,7 @@
       <div class="topbar-left">
         <a id="backStudioLink" href="../index.html" class="topbar-back">← Study Studio</a>
         <div class="topbar-title-group">
-          <span id="topbarBadge" class="topbar-badge">STORY EDITION · 25 SLIDES</span>
+          <span id="topbarBadge" class="topbar-badge">GUIDED STORY · 32 SLIDES</span>
         </div>
       </div>
 
@@ -31,11 +31,11 @@
         <!-- Audio & Play Controls -->
         <button id="playPauseBtn" class="tb-btn play-btn" title="Auto-play narrated presentation (P)">▶ Play</button>
         <button id="speedBtn" class="tb-btn mono-btn" title="Audio playback speed">1.0×</button>
-        <a id="mp4DownloadLink" href="panchadashi_story_en.mp4" download="panchadashi_story_en.mp4" class="tb-btn mp4-link" title="Download full 25-slide narrated MP4 video">⬇ MP4</a>
+        <a id="mp4DownloadLink" href="panchadashi_story_en.mp4" download="panchadashi_story_en.mp4" class="tb-btn mp4-link" title="Download full narrated progressive MP4 video">⬇ MP4</a>
 
         <!-- View Controls -->
-        <button id="viewModeGridBtn" class="tb-btn" title="View all 25 slides (G)">▦ Grid</button>
-        <button id="toggleSubsBtn" class="tb-btn active" title="Toggle Key Takeaway banner (C)">★ Takeaway</button>
+        <button id="viewModeGridBtn" class="tb-btn" title="View all 32 slides (G)">▦ Grid</button>
+        <button id="toggleSubsBtn" class="tb-btn active" title="Toggle Live Captions &amp; Takeaway (C)">💬 Captions</button>
         <button id="toggleNotesBtn" class="tb-btn active" title="Toggle Story Script panel (S)">📖 Script</button>
         <button id="fullscreenBtn" class="tb-btn" title="Presentation fullscreen (F)">⛶ Full</button>
       </div>
@@ -78,20 +78,21 @@
         <div class="timeline-center">
           <div id="timelineDots" class="timeline-dots" role="tablist" aria-label="Slide timeline"></div>
           <div class="timeline-meta">
-            <span id="slideCounterLabel" class="mono-meta">Slide 1 / 25</span>
-            <span id="slideTimeLabel" class="mono-meta">Sleep Riddle</span>
-            <span id="keysHintLabel" class="mono-meta keyboard-hint">Keys: ← / → or Space · G Grid · C Takeaway · S Script · P Play · F Fullscreen</span>
+            <span id="slideCounterLabel" class="mono-meta">Slide 1 / 32</span>
+            <span id="beatCounterLabel" class="mono-meta beat-pill">Beat 1 / 3</span>
+            <span id="slideTimeLabel" class="mono-meta">Why Panchadashi?</span>
+            <span id="keysHintLabel" class="mono-meta keyboard-hint">Keys: ← / → or Space (step beat/slide) · P Play · C Captions · G Grid · S Script · F Full</span>
           </div>
         </div>
         <button id="nextSlideBtn" class="nav-arrow-btn primary" aria-label="Next slide">Next →</button>
       </div>
     </main>
 
-    <!-- Storyboard Grid Mode (All 25 Slides at Once) -->
-    <section id="gridMode" class="grid-workspace hidden" aria-label="All 25 Slides Storyboard">
+    <!-- Storyboard Grid Mode (All 32 Slides at Once) -->
+    <section id="gridMode" class="grid-workspace hidden" aria-label="All 32 Slides Storyboard">
       <div class="grid-header-row">
         <div>
-          <h2 id="gridHeading">All 25 Slides — Storyboard Overview</h2>
+          <h2 id="gridHeading">All 32 Slides — Progressive Storyboard</h2>
           <p id="gridSubheading" class="muted-text">One big idea per slide in plain language. Click any card to jump directly into Story Mode.</p>
         </div>
         <button id="backToStageBtn" class="nav-arrow-btn primary">Return to Active Slide</button>
@@ -101,7 +102,9 @@
   </div>
 
   <script src="deck-data.js"></script>
+  <script src="deck-renderers.js"></script>
   <script src="deck-i18n.js"></script>
+  <script src="deck-timings.js"></script>
   <script src="slides.js"></script>
 </body>
 </html>

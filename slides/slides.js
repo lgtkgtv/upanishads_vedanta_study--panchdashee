@@ -4,13 +4,15 @@
   const BASE_DECK = window.PANCHADASHI_DECK || [];
   const I18N_SLIDES = window.PANCHADASHI_DECK_I18N || {};
   const UI_STR = window.PANCHADASHI_DECK_UI || {};
+  const DECK_TIMINGS = window.PANCHADASHI_DECK_TIMINGS || [];
 
   const SPEEDS = [1.0, 1.15, 0.9];
 
   const deckState = {
     idx: 0,
+    beatIdx: 0,
     lang: "en",
-    showTakeaway: true,
+    showCaptions: true,
     showScript: true,
     mode: "stage",
     isPlaying: false,
@@ -32,12 +34,22 @@
     if (deckState.lang === "en") return base;
     const trList = I18N_SLIDES[deckState.lang];
     const tr = trList && trList[idx];
-    return tr ? Object.assign({}, base, tr) : base;
+    if (!tr) return base;
+    const mergedBeats = base.beats.map((b, bi) => {
+      const tb = tr.beats && tr.beats[bi];
+      return tb ? Object.assign({}, b, tb) : b;
+    });
+    return Object.assign({}, base, tr, { beats: mergedBeats });
   }
 
   function clampIdx(i) {
     if (!BASE_DECK.length) return 0;
     return Math.max(0, Math.min(BASE_DECK.length - 1, i));
+  }
+
+  function clampBeat(slide, b) {
+    const maxB = slide && slide.beats ? slide.beats.length - 1 : 0;
+    return Math.max(0, Math.min(maxB, b));
   }
 
   function escapeHtml(str) {
@@ -50,6 +62,12 @@
 
   function stripHtml(html) {
     return String(html || "").replace(/<[^>]*>/g, "");
+  }
+
+  function getFullNarration(slide) {
+    if (!slide) return "";
+    if (slide.narration) return slide.narration;
+    return (slide.beats || []).map((b) => b.speech).join(" ");
   }
 
   function estimateWordCount(text) {
@@ -70,11 +88,13 @@
     const num = deckState.idx + 1;
     if (window.history && window.history.replaceState) {
       const langPart = deckState.lang === "en" ? "" : `lang=${deckState.lang}&`;
-      window.history.replaceState(null, "", `#${langPart}slide=${num}`);
+      const buildPart = deckState.beatIdx > 0 ? `&build=${deckState.beatIdx}` : "";
+      const videoPart = document.body.classList.contains("video-capture-mode") ? "&video=1" : "";
+      window.history.replaceState(null, "", `#${langPart}slide=${num}${buildPart}${videoPart}`);
     }
   }
 
-  function readInitialHashAndPrefs() {
+  function applyHashFromBrowser() {
     const hash = window.location.hash || "";
     const qs = window.location.search || "";
     if (/video=1/i.test(hash) || /video=1/i.test(qs)) {
@@ -101,6 +121,17 @@
         deckState.idx = n - 1;
       }
     }
+
+    const buildMatch = hash.match(/build=(\d+)/i);
+    if (buildMatch) {
+      const b = parseInt(buildMatch[1], 10);
+      if (!isNaN(b)) {
+        const sl = getSlide(deckState.idx);
+        deckState.beatIdx = clampBeat(sl, b);
+      }
+    } else {
+      deckState.beatIdx = 0;
+    }
   }
 
   function stopPlayback() {
@@ -126,13 +157,24 @@
     if (fill) fill.style.width = "0%";
   }
 
-  function startPlaybackForCurrentSlide() {
+  function resolveBeatFromTime(slideIdx, currentSec, beatsLen) {
+    const tInfo = DECK_TIMINGS[slideIdx];
+    if (tInfo && Array.isArray(tInfo.beatStarts) && tInfo.beatStarts.length === beatsLen) {
+      let matched = 0;
+      for (let i = 0; i < tInfo.beatStarts.length; i++) {
+        if (currentSec + 0.08 >= tInfo.beatStarts[i]) matched = i;
+      }
+      return matched;
+    }
+    return 0;
+  }
+
+  function startPlaybackForCurrentSlide(seekToBeatIdx) {
     stopPlayback();
     if (!deckState.isPlaying) return;
 
     const slide = getSlide(deckState.idx);
     if (!slide) return;
-
     const rate = SPEEDS[deckState.speedIdx] || 1.0;
     const track = document.getElementById("audioProgressTrack");
     const fill = document.getElementById("audioProgressFill");
@@ -146,23 +188,36 @@
       audio.playbackRate = rate;
       activeAudio = audio;
 
+      const tInfo = DECK_TIMINGS[deckState.idx];
+      if (typeof seekToBeatIdx === "number" && tInfo && tInfo.beatStarts && tInfo.beatStarts[seekToBeatIdx] > 0) {
+        audio.addEventListener("loadedmetadata", () => {
+          try {
+            audio.currentTime = tInfo.beatStarts[seekToBeatIdx];
+          } catch { /* ignore */ }
+        }, { once: true });
+      }
+
       audio.addEventListener("timeupdate", () => {
         if (!deckState.isPlaying || activeAudio !== audio) return;
         if (audio.duration && isFinite(audio.duration) && fill) {
-          const pct = Math.min(100, (audio.currentTime / audio.duration) * 100);
-          fill.style.width = `${pct}%`;
+          fill.style.width = `${Math.min(100, (audio.currentTime / audio.duration) * 100)}%`;
+        }
+        const nextBeat = resolveBeatFromTime(deckState.idx, audio.currentTime, slide.beats.length);
+        if (nextBeat !== deckState.beatIdx) {
+          deckState.beatIdx = nextBeat;
+          renderStage();
         }
       });
 
       audio.addEventListener("ended", () => {
         if (!deckState.isPlaying || activeAudio !== audio) return;
-        advanceOrFinish();
+        advanceSlideInPlay();
       });
 
       audio.addEventListener("error", () => {
         if (!deckState.isPlaying || activeAudio !== audio) return;
         activeAudio = null;
-        startSpeechOrTimerFallback(slide.narration, rate);
+        startFallbackBeatCycle(slide, rate);
       });
 
       const p = audio.play();
@@ -170,68 +225,86 @@
         p.catch(() => {
           if (!deckState.isPlaying) return;
           activeAudio = null;
-          startSpeechOrTimerFallback(slide.narration, rate);
+          startFallbackBeatCycle(slide, rate);
         });
       }
     } else {
-      startSpeechOrTimerFallback(slide.narration, rate);
+      startFallbackBeatCycle(slide, rate);
     }
   }
 
-  function startSpeechOrTimerFallback(text, rate) {
-    const words = String(text || "").trim().split(/\s+/).filter(Boolean).length;
-    const estMs = Math.max(4500, Math.round((words / 2.35 / rate) * 1000));
+  function startFallbackBeatCycle(slide, rate) {
+    const beats = slide.beats || [];
+    const fullText = getFullNarration(slide);
+    const words = fullText.trim().split(/\s+/).filter(Boolean).length;
+    const totalMs = Math.max(5500, Math.round((words / 2.3 / rate) * 1000));
     const fill = document.getElementById("audioProgressFill");
     const startTs = Date.now();
 
+    // Proportional beat schedule from speech word counts
+    const beatWords = beats.map((b) => Math.max(4, String(b.speech || "").split(/\s+/).length));
+    const totalW = beatWords.reduce((a, c) => a + c, 0);
+    const startsMs = [];
+    let acc = 0;
+    beatWords.forEach((w) => {
+      startsMs.push((acc / totalW) * totalMs);
+      acc += w;
+    });
+
     progressInterval = setInterval(() => {
-      if (!deckState.isPlaying || !fill) return;
-      const pct = Math.min(100, ((Date.now() - startTs) / estMs) * 100);
-      fill.style.width = `${pct}%`;
+      if (!deckState.isPlaying) return;
+      const elapsed = Date.now() - startTs;
+      if (fill) fill.style.width = `${Math.min(100, (elapsed / totalMs) * 100)}%`;
+      let matched = 0;
+      for (let i = 0; i < startsMs.length; i++) {
+        if (elapsed >= startsMs[i]) matched = i;
+      }
+      if (matched !== deckState.beatIdx) {
+        deckState.beatIdx = matched;
+        renderStage();
+      }
     }, 150);
 
     if (window.speechSynthesis && typeof SpeechSynthesisUtterance !== "undefined") {
       try {
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
+        const utter = new SpeechSynthesisUtterance(fullText);
         utter.lang = deckState.lang === "hi" ? "hi-IN" : (deckState.lang === "mr" ? "mr-IN" : "en-US");
         utter.rate = rate;
         let finished = false;
         const done = () => {
           if (finished) return;
           finished = true;
-          if (deckState.isPlaying) advanceOrFinish();
+          if (deckState.isPlaying) advanceSlideInPlay();
         };
         utter.onend = done;
         utter.onerror = () => {
           if (!finished && deckState.isPlaying) {
-            activeTimer = setTimeout(done, Math.max(2000, estMs - (Date.now() - startTs)));
+            activeTimer = setTimeout(done, Math.max(1500, totalMs - (Date.now() - startTs)));
           }
         };
         window.speechSynthesis.speak(utter);
-        // Safety watchdog if browser speech fails silently on offline device
         utterWatchdog = setTimeout(() => {
-          if (!finished && deckState.isPlaying && !window.speechSynthesis.speaking) {
-            done();
-          }
-        }, estMs + 3500);
+          if (!finished && deckState.isPlaying && !window.speechSynthesis.speaking) done();
+        }, totalMs + 3500);
         return;
       } catch {
-        // fall through to timer
+        // fall through
       }
     }
 
     activeTimer = setTimeout(() => {
-      if (deckState.isPlaying) advanceOrFinish();
-    }, estMs);
+      if (deckState.isPlaying) advanceSlideInPlay();
+    }, totalMs);
   }
 
-  function advanceOrFinish() {
+  function advanceSlideInPlay() {
     if (deckState.idx < BASE_DECK.length - 1) {
       deckState.idx += 1;
+      deckState.beatIdx = 0;
       renderStage();
       syncUrlHash();
-      startPlaybackForCurrentSlide();
+      startPlaybackForCurrentSlide(0);
     } else {
       deckState.isPlaying = false;
       stopPlayback();
@@ -246,7 +319,7 @@
     }
     syncPlayUi();
     if (deckState.isPlaying) {
-      startPlaybackForCurrentSlide();
+      startPlaybackForCurrentSlide(deckState.beatIdx);
     } else {
       stopPlayback();
     }
@@ -256,7 +329,7 @@
     deckState.speedIdx = (deckState.speedIdx + 1) % SPEEDS.length;
     document.getElementById("speedBtn").textContent = `${SPEEDS[deckState.speedIdx]}×`;
     if (deckState.isPlaying) {
-      startPlaybackForCurrentSlide();
+      startPlaybackForCurrentSlide(deckState.beatIdx);
     }
   }
 
@@ -296,12 +369,40 @@
     syncPlayUi();
   }
 
-  function goToSlide(newIdx) {
+  function goToSlide(newIdx, targetBeat) {
     deckState.idx = clampIdx(newIdx);
+    const sl = getSlide(deckState.idx);
+    deckState.beatIdx = clampBeat(sl, typeof targetBeat === "number" ? targetBeat : 0);
     renderStage();
     syncUrlHash();
     if (deckState.isPlaying) {
-      startPlaybackForCurrentSlide();
+      startPlaybackForCurrentSlide(deckState.beatIdx);
+    }
+  }
+
+  function stepForward() {
+    const slide = getSlide(deckState.idx);
+    const maxB = slide && slide.beats ? slide.beats.length - 1 : 0;
+    if (deckState.beatIdx < maxB) {
+      deckState.beatIdx += 1;
+      renderStage();
+      syncUrlHash();
+      if (deckState.isPlaying) startPlaybackForCurrentSlide(deckState.beatIdx);
+    } else if (deckState.idx < BASE_DECK.length - 1) {
+      goToSlide(deckState.idx + 1, 0);
+    }
+  }
+
+  function stepBackward() {
+    if (deckState.beatIdx > 0) {
+      deckState.beatIdx -= 1;
+      renderStage();
+      syncUrlHash();
+      if (deckState.isPlaying) startPlaybackForCurrentSlide(deckState.beatIdx);
+    } else if (deckState.idx > 0) {
+      const prevSlide = getSlide(deckState.idx - 1);
+      const lastBeat = prevSlide && prevSlide.beats ? prevSlide.beats.length - 1 : 0;
+      goToSlide(deckState.idx - 1, lastBeat);
     }
   }
 
@@ -309,56 +410,80 @@
     const slide = getSlide(deckState.idx);
     if (!slide) return;
     const ui = getUi();
+    deckState.beatIdx = clampBeat(slide, deckState.beatIdx);
 
     const stage = document.getElementById("slideStage");
     stage.setAttribute("data-accent", slide.accent || "gold");
-    stage.classList.remove("animate-in");
-    stage.innerHTML = `
-      <div class="slide-header-block">
-        <div class="slide-eyebrow-row">
-          <div class="slide-eyebrow">${slide.eyebrow}</div>
-          <span class="slide-step-pill">${escapeHtml(slide.stepLabel || `Slide ${deckState.idx + 1}`)}</span>
-        </div>
-        <h2 class="slide-title">${slide.title}</h2>
-      </div>
-      <div class="slide-body">
-        ${slide.renderBody()}
-      </div>
-      ${deckState.showTakeaway ? `
-        <div class="takeaway-band">
-          <span class="takeaway-tag">${escapeHtml(ui.takeawayTag)}</span>
-          <span class="takeaway-text">${escapeHtml(slide.takeaway)}</span>
-        </div>` : ""}
-      <div class="watermark-sigil">ॐ</div>
-    `;
-    void stage.offsetWidth;
-    stage.classList.add("animate-in");
+    stage.innerHTML = window.RENDER_PANCHADASHI_STAGE(slide, deckState.beatIdx, {
+      showCaptions: deckState.showCaptions,
+      takeawayTag: ui.takeawayTag || "Key Takeaway"
+    });
 
-    // Bottom metadata
+    // Clickable progressive beats in interactive stage
+    stage.querySelectorAll("[data-beat]").forEach((el) => {
+      el.style.cursor = "pointer";
+      el.addEventListener("click", () => {
+        const b = parseInt(el.getAttribute("data-beat"), 10);
+        if (!isNaN(b) && b !== deckState.beatIdx) {
+          deckState.beatIdx = b;
+          renderStage();
+          syncUrlHash();
+          if (deckState.isPlaying) startPlaybackForCurrentSlide(b);
+        }
+      });
+    });
+
+    // Bottom counters
+    const totalBeats = slide.beats ? slide.beats.length : 1;
     document.getElementById("slideCounterLabel").textContent = formatUi(ui.slideOf, {
       i: deckState.idx + 1,
       n: BASE_DECK.length
     });
+    const beatEl = document.getElementById("beatCounterLabel");
+    if (beatEl) {
+      beatEl.textContent = `${ui.beatLabelWord || "Beat"} ${deckState.beatIdx + 1} / ${totalBeats}`;
+    }
     document.getElementById("slideTimeLabel").textContent = slide.beatLabel || "";
 
-    // Story Script panel
-    document.getElementById("narrationText").textContent = slide.narration || "";
-    document.getElementById("scriptStatsBadge").textContent = estimateWordCount(slide.narration);
+    // Side script drawer with synced sentence highlighting
+    const narrationBox = document.getElementById("narrationText");
+    narrationBox.innerHTML = (slide.beats || [])
+      .map((b, bi) => {
+        const cls = bi === deckState.beatIdx ? "active-spoken" : bi < deckState.beatIdx ? "past-spoken" : "";
+        return `<span class="narration-beat-span ${cls}" data-jump-beat="${bi}">${escapeHtml(b.speech)}</span>`;
+      })
+      .join(" ");
+
+    narrationBox.querySelectorAll("[data-jump-beat]").forEach((sp) => {
+      sp.style.cursor = "pointer";
+      sp.addEventListener("click", () => {
+        const b = parseInt(sp.getAttribute("data-jump-beat"), 10);
+        if (!isNaN(b)) {
+          deckState.beatIdx = b;
+          renderStage();
+          syncUrlHash();
+          if (deckState.isPlaying) startPlaybackForCurrentSlide(b);
+        }
+      });
+    });
+
+    document.getElementById("scriptStatsBadge").textContent = estimateWordCount(getFullNarration(slide));
     document.getElementById("retentionNoteText").textContent = slide.retentionNote || "";
     document.getElementById("sourceBasisText").textContent = slide.sourceBasis || "";
 
-    // Nav buttons
-    document.getElementById("prevSlideBtn").disabled = deckState.idx === 0;
+    // Nav button state
+    document.getElementById("prevSlideBtn").disabled = deckState.idx === 0 && deckState.beatIdx === 0;
     const nextBtn = document.getElementById("nextSlideBtn");
-    if (deckState.idx === BASE_DECK.length - 1) {
+    const isVeryEnd = deckState.idx === BASE_DECK.length - 1 && deckState.beatIdx >= totalBeats - 1;
+    if (isVeryEnd) {
       nextBtn.textContent = ui.finishBtn;
       nextBtn.disabled = true;
     } else {
-      nextBtn.textContent = ui.nextBtn;
+      nextBtn.textContent = deckState.beatIdx < totalBeats - 1 ? (ui.nextBeatBtn || "Next Step →") : ui.nextBtn;
       nextBtn.disabled = false;
     }
 
-    // Timeline dots
+    // Timeline dots (jump directly to slide start)
     const dotsEl = document.getElementById("timelineDots");
     dotsEl.innerHTML = BASE_DECK.map((_, idx) => {
       const s = getSlide(idx);
@@ -373,7 +498,7 @@
 
     dotsEl.querySelectorAll(".t-dot").forEach((dot) => {
       dot.addEventListener("click", () => {
-        goToSlide(parseInt(dot.getAttribute("data-slide-idx"), 10));
+        goToSlide(parseInt(dot.getAttribute("data-slide-idx"), 10), 0);
       });
     });
 
@@ -404,7 +529,7 @@
       card.addEventListener("click", () => {
         const target = parseInt(card.getAttribute("data-grid-idx"), 10);
         setMode("stage");
-        goToSlide(target);
+        goToSlide(target, 0);
       });
     });
   }
@@ -431,13 +556,13 @@
     renderStage();
     if (deckState.mode === "grid") renderGrid();
     if (deckState.isPlaying) {
-      startPlaybackForCurrentSlide();
+      startPlaybackForCurrentSlide(deckState.beatIdx);
     }
   }
 
-  function toggleTakeaway() {
-    deckState.showTakeaway = !deckState.showTakeaway;
-    document.getElementById("toggleSubsBtn").classList.toggle("active", deckState.showTakeaway);
+  function toggleCaptions() {
+    deckState.showCaptions = !deckState.showCaptions;
+    document.getElementById("toggleSubsBtn").classList.toggle("active", deckState.showCaptions);
     renderStage();
   }
 
@@ -457,20 +582,26 @@
   }
 
   function bindEvents() {
-    document.getElementById("prevSlideBtn").addEventListener("click", () => goToSlide(deckState.idx - 1));
-    document.getElementById("nextSlideBtn").addEventListener("click", () => goToSlide(deckState.idx + 1));
+    document.getElementById("prevSlideBtn").addEventListener("click", stepBackward);
+    document.getElementById("nextSlideBtn").addEventListener("click", stepForward);
     document.getElementById("playPauseBtn").addEventListener("click", togglePlay);
     document.getElementById("speedBtn").addEventListener("click", cycleSpeed);
     document.getElementById("viewModeGridBtn").addEventListener("click", () => {
       setMode(deckState.mode === "grid" ? "stage" : "grid");
     });
     document.getElementById("backToStageBtn").addEventListener("click", () => setMode("stage"));
-    document.getElementById("toggleSubsBtn").addEventListener("click", toggleTakeaway);
+    document.getElementById("toggleSubsBtn").addEventListener("click", toggleCaptions);
     document.getElementById("toggleNotesBtn").addEventListener("click", toggleScript);
     document.getElementById("fullscreenBtn").addEventListener("click", toggleFullscreen);
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
+    });
+
+    window.addEventListener("hashchange", () => {
+      applyHashFromBrowser();
+      syncToolbarUi();
+      renderStage();
     });
 
     document.addEventListener("keydown", (e) => {
@@ -480,20 +611,20 @@
       if (e.key === "ArrowRight" || e.key === "PageDown") {
         e.preventDefault();
         if (deckState.mode === "grid") setMode("stage");
-        goToSlide(deckState.idx + 1);
+        stepForward();
       } else if (e.key === " ") {
         if (tag === "BUTTON" || tag === "A") return;
         e.preventDefault();
         if (deckState.mode === "grid") setMode("stage");
-        goToSlide(deckState.idx + 1);
+        stepForward();
       } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
         e.preventDefault();
         if (deckState.mode === "grid") setMode("stage");
-        goToSlide(deckState.idx - 1);
+        stepBackward();
       } else if (e.key === "g" || e.key === "G") {
         setMode(deckState.mode === "grid" ? "stage" : "grid");
       } else if (e.key === "c" || e.key === "C") {
-        toggleTakeaway();
+        toggleCaptions();
       } else if (e.key === "s" || e.key === "S") {
         toggleScript();
       } else if (e.key === "p" || e.key === "P") {
@@ -502,16 +633,16 @@
         toggleFullscreen();
       } else if (e.key === "Home") {
         e.preventDefault();
-        goToSlide(0);
+        goToSlide(0, 0);
       } else if (e.key === "End") {
         e.preventDefault();
-        goToSlide(BASE_DECK.length - 1);
+        goToSlide(BASE_DECK.length - 1, 0);
       }
     });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    readInitialHashAndPrefs();
+    applyHashFromBrowser();
     bindEvents();
     syncToolbarUi();
     renderStage();
